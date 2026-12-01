@@ -1,0 +1,4 @@
+*.pdf binary
+*.bcf binary
+*.tsv whitespace=-blank-at-eol
+*.csi binary

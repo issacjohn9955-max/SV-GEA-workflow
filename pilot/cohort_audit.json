@@ -1,0 +1,24 @@
+{
+  "region": "1:1-10000000",
+  "coordinate_rule": "VCF POS, 1-based inclusive",
+  "retained_registry": 1534,
+  "joint_vcf_header_samples": 1503,
+  "individual_call_headers_verified": 31,
+  "individual_call_site_keys_match": 31,
+  "window_records": 1452,
+  "environment_aligned": 1488,
+  "environment_groups": 83,
+  "pilot_dispositions": {
+    "pilot_included": 1484,
+    "hold_environment": 46,
+    "hold_small_group": 4
+  },
+  "pilot_joint_samples": 1453,
+  "pilot_individual_calls": 31,
+  "pilot_groups": 81,
+  "pilot_spatial_blocks": 31,
+  "block_degrees": 5,
+  "min_group": 3,
+  "min_global_dp_gq_eligible_fraction": 0.5001136363636364,
+  "window_site_key_sha256": "ffec47c74202da166d0e771c9d2099d57c6b7c0d496028fddae6fa6377b348b3"
+}

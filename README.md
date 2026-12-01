@@ -1,0 +1,71 @@
+# Chicken SV–environment workflow
+
+[中文](#中文) · [English](#english) · [真实 10 Mb 试跑 / Observed pilot](pilot/README.md)
+
+## 中文
+
+本仓库从实测鸡 SV 分型和冻结的环境表出发，运行 **偏 RDA、LFMM2、偏秩相关及机器学习**。随附第 1 号染色体 `1:1–10,000,000` 的实测试跑输入、参数、校验和和参考输出，可以直接在另一台服务器复跑。公开试跑数据用替代样本 ID。
+
+### 审核与入组
+
+| 状态 | 个体数 | 处理 |
+| --- | ---: | --- |
+| 2026-11-26 审核后保留 | 1,534 | 1,503 个联合 VCF 样本列和 31 个独立 call |
+| 有五项环境值 | 1,488 | 环境对上 83 个区域代理点，五项数值独立重提一致 |
+| 公共原鸡待定位 | 46 | 暂不纳入主 GEA。保留原始分型和待核状态 |
+| 两个只有 2 只的环境组 | 4 | 不满足共同试跑的每组至少 3 只阈值 |
+| 10 Mb 实测共同试跑 | **1,484** | 1,453 个联合 VCF 样本加 31 个独立 call，共 81 个环境组 |
+
+环境值来自 WorldClim 2.1 的 1970–2000 年 5 弧分数据。BIO3 是等温性，BIO15 是降水季节性，BIO18 是最暖季降水，wind 为 12 月风速均值，srad 为 12 月平均太阳辐射换算成 W/m²。区域代理点的气候与采样地证据分开解释。 [WorldClim 数据](https://www.worldclim.org/data/worldclim21.html)
+
+### 分析设计
+
+- **共同输入和 PCA。** VCF/BCF 按 ALT 拆列，保留部分或完全缺失的 GT。等位剂量按 `2 × ALT 拷贝数 / 成功判读倍性` 计算。群体频率使用成功判读的 ALT 拷贝数除以判读倍性。关联模型以实测 GT 为输入。PCA 的缺失项仅在中心化工作矩阵中投影到该位点观测均值。
+- **PC3、PC5、PC10。** 三者分别代表同一套 PCA 的前 3、5、10 轴。偏 RDA、LFMM2 和偏相关用这三个规格进行敏感性分析。试跑 PCA 仅由同一 10 Mb 窗口计算。正式全基因组推断应预先确定结构校正方式并评估局部 PC 对结果的影响。
+- **偏 RDA。** 按环境坐标组拟合完整、可变的等位频率，五个环境共同入模。以 SV PC、经纬度为条件项，输出整体、分环境边际与排序轴置换检验。试跑使用同一组 5° 区块内的 199 次置换。整体与轴通过门控后，载荷尾部用于候选筛查。 [vegan 置换说明](https://vegandevs.github.io/vegan/reference/anova.cca.html)
+- **LFMM2。** 基于 LEA 拟合个体剂量与五个环境，试跑固定潜在维数 `K=5`。显式 PC 和经纬度另外入模。输出各环境的条件关联、名义与校准 P、BH q、有效分母及基因组控制系数。共享气候的个体仍需按环境组结构解读。 [LFMM2 原始论文](https://doi.org/10.1093/molbev/msz008)
+- **偏秩相关。** 逐环境检验组等位频率，以 SV PC 和经纬度为协变量。各位点使用实际可估的组。每个环境和 PC 规格内单独做 BH 校正。
+- **机器学习。** 用组等位频率预测区域代理气候，比较训练均值、地理、SV、地理+SV 四个核岭基线。外层留出地理区块，内层按训练区块选超参数。每一折只由训练组确定特征可用性、均值、方差、缩放和缺值投影。ML 不使用通过全样本计算的 PC 或关联显著位点。指标描述留出区块的预测表现。 [空间分块交叉验证](https://doi.org/10.1111/ecog.02881)
+
+### 复跑
+
+Linux 下需要 Python 3.10+、`requirements.txt` 所列包、bcftools，以及安装 LEA、vegan、permute、jsonlite 的 R。LEA 可用 Bioconductor 安装。用 `SV_R_LIBRARY` 指定额外 R 库。
+
+```bash
+python3 -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 scripts/workflow.py example/run.json runs/synthetic
+bash start.sh pilot/run.json runs/chr1_10mb
+bash status.sh runs/chr1_10mb
+```
+
+`start.sh` 用 setsid 和 nohup 启动后台任务，使用 tmux 展示状态。每次最长 6 小时，失败最多尝试 3 次，间隔 60 秒。各阶段记录输入、软件及 SHA-256，已验收的阶段可复用。修改输入、软件、配置或源码时用新输出目录。
+
+运行结束后，使用下面的命令对照入组、模型和机器学习的参考输出。
+
+```bash
+python3 tests/verify_pilot.py runs/chr1_10mb
+```
+
+### 文件索引
+
+| 路径 | 用途 |
+| --- | --- |
+| [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
+| [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
+| [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用准确的联合宽表 BCF/VCF 和匹配的至多一行一个体、一行一环境组的 TSV |
+| [example/](example/) | 可快速验证程序和依赖的模拟示例 |
+| [tests/](tests/) | 试跑结果对照、气候重提及原始窗 GT 对照 |
+| [docs/](docs/) | [LFMM2 和 RDA 操作与原理 PDF](docs/SV_PC_LFMM2_RDA_操作与原理.pdf) |
+
+正式分析输入细节、试跑窗口和结果口径见 [pilot/README.md](pilot/README.md)。仓库使用条款见 [LICENSE](LICENSE)。
+
+## English
+
+This repository runs partial RDA, LFMM2, partial rank correlation and kernel ridge prediction on observed chicken SV calls. The bundled chromosome 1 pilot covers VCF positions **1–10,000,000 inclusive**. It includes an indexed, GT-only BCF with pseudonymous sample IDs, aligned environment inputs, provenance checks and reference results for rerunning the analysis on another server.
+
+The curated set contains 1,534 retained animals. It comprises 1,503 joint VCF samples and 31 separate calls. The 31 supplementary calls have the same ordered site keys across this window. All five climate values were independently checked at the 83 representative coordinates for 1,488 individuals. The common pilot uses 1,484 individuals and 81 groups. The 46 unresolved wild-origin locations and four individuals in two groups with fewer than three members stay outside the current common analysis set.
+
+Three association methods each run with the first 3, 5 or 10 of the same SV PCs. RDA and partial rank correlation operate on group allele frequencies. LFMM2 uses complete observed individual dosage columns, jointly models the environmental predictors and fixes the latent dimension at K=5. The pilot PCs come from the 10 Mb window. The prediction workflow uses leave-one-spatial-block-out evaluation with grouped inner tuning and training-only feature preprocessing. The reference run is a regional reproducibility check.
+
+Run `bash start.sh pilot/run.json runs/chr1_10mb`, monitor with `bash status.sh runs/chr1_10mb`, and compare with `python3 tests/verify_pilot.py runs/chr1_10mb`. The dependencies, entry points and additional files are listed above. See the [pilot guide](pilot/README.md) for the exact cohort and file-level contract.

@@ -1,0 +1,17 @@
+{
+  "groups": 81,
+  "outer_unit": "block",
+  "n_holdouts": 31,
+  "settings": {
+    "outer_unit": "block",
+    "min_train_group_fraction": 0.9,
+    "inner_folds": 4,
+    "marker_cap": 5000,
+    "alphas": [
+      0.01,
+      0.1,
+      1,
+      10
+    ]
+  }
+}
