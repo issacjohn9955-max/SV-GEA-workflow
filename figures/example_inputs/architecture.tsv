@@ -1,0 +1,15 @@
+track	start	end	label
+LINE / CR1	0	90	5′
+LINE / CR1	110	730	ORF
+LINE / CR1	745	900	3′
+LTR / ERV	0	100	LTR
+LTR / ERV	125	770	Internal
+LTR / ERV	795	895	LTR
+SINE	30	330	Core
+SINE	330	435	Tail
+DNA / TIR	20	100	TIR
+DNA / TIR	125	595	Internal
+DNA / TIR	620	700	TIR
+Alternate SV	35	145	Flank
+Alternate SV	175	660	Inserted segment
+Alternate SV	685	870	Flank

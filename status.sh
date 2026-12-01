@@ -15,4 +15,7 @@ if status.exists():
 else:
     print("Not started")
 PY
+if [[ -f "$out/figure_status" ]]; then
+    printf 'Figures: %s\n' "$(cat "$out/figure_status")"
+fi
 if [[ -f "$out/worker.log" ]]; then tail -8 "$out/worker.log"; fi

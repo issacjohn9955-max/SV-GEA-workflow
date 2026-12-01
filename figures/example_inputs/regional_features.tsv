@@ -1,0 +1,4 @@
+start	end	strand	label
+1080000	1170000	+	Gene A
+1140000	1220000	-	Gene B
+1227000	1280000	+	Gene C

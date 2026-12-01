@@ -50,6 +50,10 @@ LFMM2 discoveries are locus–environment rows at per-environment BH q < 0.05. G
 
 The 46 environment holds contain 16 records localized to a subnational place that still needs a climate point, 5 with multiple candidate counties, 11 zoo records without confirmed city or facility, 10 private-collection records without a precise site and 4 Sri Lanka records with conflicting sources. Keep the source genotype and review these location classes separately before assigning an environmental group.
 
+## Publication figures
+
+The [pilot figure gallery](figures/gallery.pdf) and [individual figures](figures/) were rendered from the completed statistical outputs and sample audit. Use the [plotting guide](../figures/README.md) to rebuild them or change the PC, climate variable, and focal SV.
+
 ## Complete output and curation audit
 
 - [Complete first-run output](results/) contains all 12 stages, including full per-locus association tables, RDA scores and loadings, nested ML predictions, input preparation and the executed progress log. [Output map](results/README.md)

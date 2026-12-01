@@ -47,6 +47,16 @@ bash status.sh runs/chr1_10mb
 python3 tests/verify_pilot.py runs/chr1_10mb
 ```
 
+### 论文图和诊断图
+
+[绘图说明](figures/README.md)列出原有图型对应关系、输入表和命令。已发布的 [真实试跑图册](pilot/figures/gallery.pdf)包含队列、环境、SV PCA、关联扫描、QQ、RDA 及空间预测结果。[补充图型样图册](figures/extension_gallery.pdf)展示区域 LD、TE、树与祖源等可选输出。
+
+```bash
+python3 figures/render.py --run pilot/results --audit pilot/environment_audit --out runs/chr1_plots
+```
+
+用 `SV_RENDER_FIGURES=1` 启动 `start.sh` 可在统计步骤后自动生成图件。
+
 ### 文件索引
 
 | 路径 | 用途 |
@@ -54,6 +64,7 @@ python3 tests/verify_pilot.py runs/chr1_10mb
 | [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
 | [pilot/results/](pilot/results/) | 首次实测的全部 12 阶段结果，包含全位点关联、排序载荷和 ML 留出预测 |
 | [pilot/environment_audit/](pilot/environment_audit/) | 1,534 个保留个体的分型与环境对照、83 个代理点、50 个暂挂、223 个上游排除及证据核对 |
+| [figures/](figures/) · [pilot/figures/](pilot/figures/) | 论文绘图模块、输入示例、历史图型索引和实测试跑图集 |
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
 | [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |
 | [example/](example/) | 可快速验证程序和依赖的模拟示例 |
@@ -71,3 +82,5 @@ The curated set contains 1,534 retained animals. It comprises 1,503 joint VCF sa
 Three association methods each run with the first 3, 5 or 10 of the same SV PCs. RDA and partial rank correlation operate on group allele frequencies. LFMM2 uses complete observed individual dosage columns, jointly models the environmental predictors and fixes the latent dimension at K=5. The pilot PCs come from the 10 Mb window. The prediction workflow uses leave-one-spatial-block-out evaluation with grouped inner tuning and training-only feature preprocessing. The reference run is a regional reproducibility check.
 
 Run `bash start.sh pilot/run.json runs/chr1_10mb`, monitor with `bash status.sh runs/chr1_10mb`, and compare with `python3 tests/verify_pilot.py runs/chr1_10mb`. The [complete results](pilot/results/) and [environment audit](pilot/environment_audit/) include the full model outputs and sample-level curation decisions. The dependencies, entry points and additional files are listed above. See the [pilot guide](pilot/README.md) for the exact cohort and file-level contract.
+
+The [plotting workflow](figures/README.md) includes the [observed pilot gallery](pilot/figures/gallery.pdf) and a [synthetic extension gallery](figures/extension_gallery.pdf).

@@ -1,0 +1,74 @@
+number	title	provenance	current_recipe	source
+01	Cross-method evidence and testability	observed	12_cross_method	Historical project gallery
+02	Representative origins and location evidence	observed	02_origins_map	Historical project gallery
+03	Candidate overlap across location and identity settings	observed	E07_scenario_overlap	Historical project gallery
+04	Sensitivity to structure and geographic adjustment	observed	09_pc_sensitivity	Historical project gallery
+05	Single-environment vs joint LFMM effects	synthetic	E05_lfmm_specifications	Historical project gallery
+06	Regional association, annotation, LD and conditional effect	synthetic	E04_regional_context	Historical project gallery
+07	Effects in held-out regions and external cohorts	synthetic	E06_external_validation	Historical project gallery
+08	Paired prediction of an origin-climate variable	synthetic	15_ml_spatial_cv	Historical project gallery
+09	Sampling groups and sample sizes	observed	01_cohort_flow	Historical project gallery
+10	Environmental correlation and covariate collinearity	observed	03_environment	Historical project gallery
+11	Background genetic structure (SV PCA)	observed	04_sv_pca	Historical project gallery
+12	Genome-wide partial-rank scan	observed	06_partial_rank_scan	Historical project gallery
+13	Focal SV: frequency, adjusted ranks and group influence	observed	13_focal_sv	Historical project gallery
+14	RDA axis tests and loading threshold sensitivity	observed	10_rda_ordination	Historical project gallery
+15	LFMM2 count and direction sensitivity to K	observed	E05_lfmm_specifications	Historical project gallery
+16	LFMM2 QQ and genomic-control diagnostics	observed	08_lfmm_qq	Historical project gallery
+17	Observed genotype availability	observed	05_callability	Historical project gallery
+18	Joint LFMM2 Manhattan scans	observed	07_lfmm_scan	Historical project gallery
+19	Local SV–BIO3 signals	observed	13_focal_sv	Historical project gallery
+20	Climate ranges by coordinate group	observed	03_environment	Historical project gallery
+21	Matched LFMM2 model comparison	synthetic	E05_lfmm_specifications	Historical project gallery
+22	Holdout predictions and paired incremental error	synthetic	15_ml_spatial_cv	Historical project gallery
+23	Five-model prediction metrics	synthetic	15_ml_spatial_cv	Historical project gallery
+24	Representative origins across the main cohort	observed	02_origins_map	Historical project gallery
+25	Partial RDA ordination and axis tests	observed	10_rda_ordination	Historical project gallery
+26	Cross-method evidence across analysis cohorts	observed	E07_scenario_overlap	Historical project gallery
+27	Partial-rank and LFMM2 statistics on matched SVs	observed	16_marginal_statistics	Historical project gallery
+F01	World map and China detail	Historical cohort	02_origins_map	https://github.com/issacjohn9955-max/Figures
+F02	Province counts	Historical cohort	E01_sampling_sites	https://github.com/issacjohn9955-max/Figures
+F03	Site map with regional detail	Historical cohort	E01_sampling_sites	https://github.com/issacjohn9955-max/Figures
+F04	Side-by-side marker PCA	Historical cohort	E02_matched_pca	https://github.com/issacjohn9955-max/Figures
+F05	TE PCA by climate zone	Historical cohort	E02_matched_pca	https://github.com/issacjohn9955-max/Figures
+F06	SNP PCA by climate zone	Historical cohort	E02_matched_pca	https://github.com/issacjohn9955-max/Figures
+F07	Tree and admixture alignment	Historical English revision	E03_tree_ancestry	https://github.com/issacjohn9955-max/Figures
+F08	Climate context and environment correlations	Historical English revision	03_environment	https://github.com/issacjohn9955-max/Figures
+F09	Ordination, environmental vectors and axis tests	Historical English revision	10_rda_ordination	https://github.com/issacjohn9955-max/Figures
+F10	Evidence across association methods	Historical English revision	12_cross_method	https://github.com/issacjohn9955-max/Figures
+F11	TE composition and family enrichment	Historical English revision	E08_te_enrichment	https://github.com/issacjohn9955-max/Figures
+F12	Genome-wide Circos with TE structures	Historical genome summary	E09_circular_genome	https://github.com/issacjohn9955-max/Figures
+F13	Association-statistic comparison	Historical cohort	12_cross_method	https://github.com/issacjohn9955-max/Figures
+F14	Environment-by-method radar	Historical cohort	09_pc_sensitivity	https://github.com/issacjohn9955-max/Figures
+F15	Association statistics with marginal views	Synthetic layout	16_marginal_statistics	https://github.com/issacjohn9955-max/Figures
+F16	Niche overlap and a null distribution	Historical layout	E10_niche_null	https://github.com/issacjohn9955-max/Figures
+F17	Unique and shared environmental associations	Historical cohort	17_pc_overlap	https://github.com/issacjohn9955-max/Figures
+F18	Isolation by distance and environment	Historical cohort	E11_isolation	https://github.com/issacjohn9955-max/Figures
+F19	Climate driver contribution	Historical cohort	E12_variable_importance	https://github.com/issacjohn9955-max/Figures
+Style 01	Original seven-track Circos	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 02	Circos with four TE architecture callouts	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 03	Five callouts, V2	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 04	Independent rounded connectors, V3	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 05	Enlarged modules and track-specific anchors, R2	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 06	Compact enlarged callout column, R3	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 07	Compact original-size callouts, R3 1x	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 08	TE coverage smoothing diagnostics	Upstream design example	E09_circular_genome	https://github.com/1577377232/Genomics-Figure-Styles
+Style 09	LINE / CR1 architecture	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 10	LTR / ERV architecture	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 11	Generic SINE architecture	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 12	TIR DNA transposon architecture	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 13	Four TE architectures	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 14	TEV coverage rule, original >80%	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 15	TEV coverage rule, V15 >50%	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 16	Simplified TEV rule, >80%	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 17	LINE composition typography	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 18	LTR composition typography	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 19	SINE composition typography	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 20	DNA composition typography	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 21	TEV composition typography	Upstream design example	E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles
+Style 22	Pangenome Spectrum	Upstream design example	06_partial_rank_scan / 07_lfmm_scan	https://github.com/1577377232/Genomics-Figure-Styles
+Style 23	Botanical Genome	Upstream design example	06_partial_rank_scan / 07_lfmm_scan	https://github.com/1577377232/Genomics-Figure-Styles
+Style 24	Chromatic NC	Upstream design example	06_partial_rank_scan / 07_lfmm_scan	https://github.com/1577377232/Genomics-Figure-Styles
+Style 25	Two-colour joint Manhattan	Upstream design example	06_partial_rank_scan / 07_lfmm_scan	https://github.com/1577377232/Genomics-Figure-Styles
+Style 26	Multivariate module style	Upstream design example	06_partial_rank_scan / 07_lfmm_scan	https://github.com/1577377232/Genomics-Figure-Styles
+Style 27	Locus pangenome overview and breakpoint zoom	Upstream design example	E04_regional_context / E13_architecture	https://github.com/1577377232/Genomics-Figure-Styles

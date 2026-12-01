@@ -1,0 +1,11 @@
+model	environment	importance
+RDA contribution	BIO3	0.31751227
+RDA contribution	BIO15	0.33722632
+RDA contribution	BIO18	0.26575596
+RDA contribution	Wind	0.11505635
+RDA contribution	Solar radiation	0.16354788
+Prediction gain	BIO3	0.28960437
+Prediction gain	BIO15	0.11817018
+Prediction gain	BIO18	0.12615661
+Prediction gain	Wind	0.27208712
+Prediction gain	Solar radiation	0.14842488

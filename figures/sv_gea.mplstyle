@@ -1,0 +1,19 @@
+font.family: DejaVu Sans
+font.size: 10
+axes.labelsize: 10
+axes.titlesize: 11
+axes.titleweight: bold
+axes.titlepad: 10
+axes.spines.top: False
+axes.spines.right: False
+axes.edgecolor: 566779
+axes.labelcolor: 263c51
+text.color: 183047
+xtick.color: 3d5468
+ytick.color: 3d5468
+legend.frameon: False
+figure.facecolor: white
+figure.dpi: 125
+savefig.dpi: 210
+pdf.fonttype: 42
+figure.constrained_layout.use: True
