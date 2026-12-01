@@ -1,5 +1,6 @@
 """Align a frozen cohort, compute one SV PCA and prepare method-specific matrices."""
 import argparse
+from datetime import datetime
 from functools import lru_cache
 import gzip
 import json
@@ -15,6 +16,11 @@ from design_diagnostics import diagnose, write_diagnostics
 
 PCS = [3, 5, 10]
 MARKER_BATCH = 2048
+GZIP_TABLE = {'method': 'gzip', 'compresslevel': 1, 'mtime': 0}
+
+
+def log(message):
+    print(f'[{datetime.now().astimezone().isoformat(timespec="seconds")}] {message}', flush=True)
 
 
 def load_config(path):
@@ -176,7 +182,9 @@ def pca(dose):
 
 
 def write_matrix(values, rows, columns, path):
-    pd.DataFrame(values,index=rows,columns=columns).to_csv(path,sep='\t',index=True,index_label='id')
+    compression = GZIP_TABLE if path.suffix == '.gz' else None
+    pd.DataFrame(values,index=rows,columns=columns).to_csv(
+        path,sep='\t',index=True,index_label='id',compression=compression)
 
 
 def make_group_frequencies(dose, ploidy, sample_groups, groups, min_called):
@@ -233,10 +241,12 @@ def prepare(config, out):
     if config['rda_blocked'] and prod(factorial(size) for size in groups.groupby('block').size()) < 20:
         raise ValueError('The RDA blocks allow fewer than 19 non-identity permutations.')
     ids=samples['sample'].tolist()
+    log(f'Validated {len(ids)} samples and {len(groups)} environment groups; reading genotype calls.')
     if config['genotype_format']=='vcf_bcf':
         dose,ploidy,catalog=query_bcf(config['genotype'],ids,config.get('bcftools','bcftools'))
     else:
         dose,ploidy,catalog=dosage_table(config['genotype'],ids)
+    log(f'Read {len(catalog)} ALT columns; computing PCA and group frequencies.')
     pcs,variance,variable=pca(dose)
     pc_names=[f'PC{i}' for i in range(1,11)]
     pc_frame=pd.DataFrame(pcs,index=ids,columns=pc_names)
@@ -252,11 +262,13 @@ def prepare(config, out):
     keep_lfmm=(called_individuals == len(ids))&variable
     if keep_lfmm.sum()<max(3,config['lfmm_k']) or keep_rda.sum()<2:
         raise ValueError('Too few eligible loci for LFMM2 or RDA.')
+    log(f'Writing method inputs: LFMM2 {keep_lfmm.sum()} ALT columns; RDA {keep_rda.sum()} ALT columns.')
     catalog.assign(pca_variable=variable,lfmm_complete_variable=keep_lfmm,rda_complete_group_variable=keep_rda,
                    called_individuals=called_individuals,usable_environment_groups=usable_groups
-                   ).to_csv(out/'marker_catalog.tsv.gz',sep='\t',index=False)
+                   ).to_csv(out/'marker_catalog.tsv.gz',sep='\t',index=False,compression=GZIP_TABLE)
     write_matrix(dose[:,keep_lfmm],ids,catalog.locus[keep_lfmm],out/'lfmm_dosage.tsv.gz')
     if config.get('lfmm_solver') == 'gram':
+        log('Computing shared LFMM2 Gram matrix.')
         gram = lfmm_gram(dose, np.flatnonzero(keep_lfmm))
         write_matrix(gram, ids, ids, out/'lfmm_gram.tsv.gz')
     write_matrix(f[:,keep_rda],groups.index,catalog.locus[keep_rda],out/'rda_frequency.tsv.gz')

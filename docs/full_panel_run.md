@@ -11,6 +11,8 @@ bash status.sh runs/panel_analysis
 
 准备阶段验证样本和环境组匹配，并在读分型前检查气候及已启用的地理变量是否有常数列、线性依赖。若启用区块置换，检查区块至少允许 19 个非恒等置换。PCA 后对 PC 3、5、10 的联合设计再次检查。以下文件都在 `prepared/` 下，并随阶段检查点校验。
 
+`worker.log` 记录分型读取、PCA 和频率计算、矩阵写入以及 Gram 计算的时间。准备阶段使用低压缩级别写出标准 gzip TSV，以减少大型矩阵的写入时间。Python 和 R 的读取命令照常使用。
+
 | 文件 | 检查内容 |
 | --- | --- |
 | `environment_correlations.tsv` | 环境组等权的气候变量 Pearson 相关矩阵 |
