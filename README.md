@@ -16,7 +16,7 @@
 | 两个只有 2 只的环境组 | 4 | 不满足共同试跑的每组至少 3 只阈值 |
 | 10 Mb 实测共同试跑 | **1,484** | 1,453 个联合 VCF 样本加 31 个独立 call，共 81 个环境组 |
 
-环境值来自 WorldClim 2.1 的 1970–2000 年 5 弧分数据。BIO3 是等温性，BIO15 是降水季节性，BIO18 是最暖季降水，wind 为 12 月风速均值，srad 为 12 月平均太阳辐射换算成 W/m²。区域代理点的气候与采样地证据分开解释。 [WorldClim 数据](https://www.worldclim.org/data/worldclim21.html)
+环境值来自 WorldClim 2.1 的 1970–2000 年 5 弧分数据。BIO3 是等温性，BIO15 是降水季节性，BIO18 是最暖季度降水量，wind 是全年 12 个月的常年风速均值，srad 是全年 12 个月的平均太阳辐射换算成 W/m²。区域代理点的气候与采样地证据分开解释。 [WorldClim 数据](https://www.worldclim.org/data/worldclim21.html)
 
 ### 分析设计
 
@@ -53,7 +53,7 @@ python3 tests/verify_pilot.py runs/chr1_10mb
 | --- | --- |
 | [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
-| [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用准确的联合宽表 BCF/VCF 和匹配的至多一行一个体、一行一环境组的 TSV |
+| [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |
 | [example/](example/) | 可快速验证程序和依赖的模拟示例 |
 | [tests/](tests/) | 试跑结果对照、气候重提及原始窗 GT 对照 |
 | [docs/](docs/) | [LFMM2 和 RDA 操作与原理 PDF](docs/SV_PC_LFMM2_RDA_操作与原理.pdf) |
