@@ -49,3 +49,10 @@ The fixture retained all 1,452 source records and yielded 1,313 variable, comple
 LFMM2 discoveries are locus–environment rows at per-environment BH q < 0.05. Genomic-control factors range from approximately 1.58 to 2.74 in this window. Check the complete environment-specific diagnostics and the genomic structure before interpreting a discovery. Climate proxies are repeated within a group. The predictive assessment reports held-out errors for 81 groups in 31 spatial blocks. For BIO3, the geography-plus-SV kernel obtained MAE 4.46 and pooled out-of-fold R² 0.614. For solar radiation the training-mean baseline outperformed the model kernels by RMSE. See the complete [ML metrics](expected/ml/metrics.tsv).
 
 The 46 environment holds contain 16 records localized to a subnational place that still needs a climate point, 5 with multiple candidate counties, 11 zoo records without confirmed city or facility, 10 private-collection records without a precise site and 4 Sri Lanka records with conflicting sources. Keep the source genotype and review these location classes separately before assigning an environmental group.
+
+## Complete output and curation audit
+
+- [Complete first-run output](results/) contains all 12 stages, including full per-locus association tables, RDA scores and loadings, nested ML predictions, input preparation and the executed progress log. [Output map](results/README.md)
+- [Environment and cohort audit](environment_audit/) contains all 1,534 retained dispositions, 83 proxy sites, 50 pilot holds, 47 reviewed wild-origin records and 223 prior exclusions, along with the independent climate and GT checks. [Audit map and interpretation](environment_audit/README.md)
+
+The [expected tables](expected/) remain the fixed comparison subset used by `tests/verify_pilot.py`. The full archive records the original first run.

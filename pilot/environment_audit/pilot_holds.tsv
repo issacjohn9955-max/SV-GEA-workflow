@@ -1,0 +1,51 @@
+sample	display_breed	genotype_storage	GT_header_verified	GT_call_rate	DP_GQ_rate	environment_disposition	geography_status	geography_precision	group	block	pilot_status	lon	lat	bio3	bio15	bio18	wind	srad
+P0006	锡兰原鸡	joint_vcf	True	0.976300505050505	0.8120075757575758	sri_lanka_source_conflict	已核对论文与公共样本名，环境点待细化	国家确定；省级线索未逐只确认			hold_environment							
+P0007	锡兰原鸡	joint_vcf	True	0.9741666666666666	0.8021717171717172	sri_lanka_source_conflict	已核对论文与公共样本名，环境点待细化	国家确定；省级线索未逐只确认			hold_environment							
+P0008	锡兰原鸡	joint_vcf	True	0.9758207070707071	0.7921590909090909	sri_lanka_source_conflict	已核对论文与公共样本名，环境点待细化	国家确定；省级线索未逐只确认			hold_environment							
+P0009	绿原鸡	joint_vcf	True	0.9782954545454545	0.7583459595959596	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P0010	锡兰原鸡	joint_vcf	True	0.969179292929293	0.7466540404040404	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P0011	灰原鸡	joint_vcf	True	0.9753282828282829	0.7819444444444444	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P0012	锡兰原鸡	joint_vcf	True	0.9762752525252525	0.8126136363636364	sri_lanka_source_conflict	已核对论文与公共样本名，环境点待细化	国家确定；省级线索未逐只确认			hold_environment							
+P0518	绿原鸡	joint_vcf	True	0.9812752525252525	0.5372095959595959	subnational_point_pending	已核对论文与公共样本名，环境点待细化	县/区域级			hold_environment							
+P0519	绿原鸡	joint_vcf	True	0.9811742424242424	0.5195075757575758	subnational_point_pending	已核对论文与公共样本名，环境点待细化	县/区域级			hold_environment							
+P0520	红原鸡	joint_vcf	True	0.9806313131313131	0.5259722222222222	multiple_candidate_counties	已核对论文与公共样本名，环境点待细化	岛屿确定；县仅到候选集合			hold_environment							
+P0521	红原鸡	joint_vcf	True	0.9813636363636363	0.5193181818181818	multiple_candidate_counties	已核对论文与公共样本名，环境点待细化	岛屿确定；县仅到候选集合			hold_environment							
+P0522	红原鸡	joint_vcf	True	0.9840656565656566	0.5149116161616162	multiple_candidate_counties	已核对论文与公共样本名，环境点待细化	岛屿确定；县仅到候选集合			hold_environment							
+P0523	红原鸡	joint_vcf	True	0.9962247474747474	0.7475757575757576	multiple_candidate_counties	已核对论文与公共样本名，环境点待细化	岛屿确定；县仅到候选集合			hold_environment							
+P0524	红原鸡	joint_vcf	True	0.993030303030303	0.752739898989899	multiple_candidate_counties	已核对论文与公共样本名，环境点待细化	岛屿确定；县仅到候选集合			hold_environment							
+P0720	红原鸡（spadiceus）	joint_vcf	True	0.9959722222222223	0.8579924242424243	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0721	红原鸡（murghi）	joint_vcf	True	0.9812121212121212	0.8148611111111111	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0722	红原鸡（murghi）	joint_vcf	True	0.9820454545454546	0.8427904040404041	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0723	红原鸡（murghi）	joint_vcf	True	0.9882575757575758	0.8930303030303031	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0724	红原鸡（gallus）	joint_vcf	True	0.9925883838383839	0.8048863636363637	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0725	红原鸡（gallus）	joint_vcf	True	0.9954292929292929	0.8380050505050505	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0726	红原鸡（gallus）	joint_vcf	True	0.9957954545454546	0.8414015151515152	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0727	绿原鸡	joint_vcf	True	0.9965025252525253	0.7856439393939394	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0728	绿原鸡	joint_vcf	True	0.9921085858585859	0.8157575757575758	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	地区＋动物园类型			hold_environment							
+P0729	灰原鸡	joint_vcf	True	0.9866035353535354	0.8348358585858586	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0730	灰原鸡	joint_vcf	True	0.9832954545454545	0.8205934343434343	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0731	灰原鸡	joint_vcf	True	0.9946212121212121	0.8335732323232323	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0732	红原鸡（gallus）	joint_vcf	True	0.9960984848484848	0.8517929292929293	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0733	灰原鸡	joint_vcf	True	0.9941414141414141	0.8211363636363637	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0734	灰原鸡	joint_vcf	True	0.9960353535353536	0.8608712121212121	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0735	锡兰原鸡	joint_vcf	True	0.9935858585858586	0.8162626262626262	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0736	锡兰原鸡	joint_vcf	True	0.9932954545454545	0.806060606060606	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0737	红原鸡（spadiceus）	joint_vcf	True	0.9819065656565656	0.8088762626262627	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0738	红原鸡（spadiceus）	joint_vcf	True	0.977979797979798	0.7996085858585859	subnational_point_pending	已核对论文与公共样本名，环境点待细化	邦/地区级			hold_environment							
+P0739	红原鸡（spadiceus）	joint_vcf	True	0.9967424242424242	0.8681439393939394	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0740	红原鸡（spadiceus）	joint_vcf	True	0.9903282828282828	0.8738005050505051	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0741	红原鸡（spadiceus）	joint_vcf	True	0.9893434343434343	0.8644949494949495	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0742	红原鸡（spadiceus）	joint_vcf	True	0.9946338383838383	0.8448232323232323	subnational_point_pending	已核对论文与公共样本名，环境点待细化	城市/区域级			hold_environment							
+P0743	红原鸡（bankiva）	joint_vcf	True	0.9963510101010101	0.8666035353535354	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P0744	红原鸡（bankiva）	joint_vcf	True	0.9976641414141414	0.8815909090909091	zoo_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋动物园类型			hold_environment							
+P1211	贵州普定高脚鸡	joint_vcf	True	0.9398106060606061	0.585239898989899	regional_proxy_available	已有区域代表点	沿用既有品种/地区代表点	E043	G57_23	hold_small_group	105.7339	26.3769	31.2412491	75.01548	578.0	1.73066669	148.86767
+P1212	贵州普定高脚鸡	joint_vcf	True	0.9461489898989899	0.612260101010101	regional_proxy_available	已有区域代表点	沿用既有品种/地区代表点	E043	G57_23	hold_small_group	105.7339	26.3769	31.2412491	75.01548	578.0	1.73066669	148.86767
+P1225	贵州长顺绿壳蛋鸡	joint_vcf	True	0.9393055555555555	0.5890782828282828	regional_proxy_available	已有区域代表点	沿用既有品种/地区代表点	E044	G57_23	hold_small_group	106.3806	25.9987	30.8812332	73.5183563	587.0	1.81149998	150.217014
+P1226	贵州长顺绿壳蛋鸡	joint_vcf	True	0.9290782828282829	0.5684343434343434	regional_proxy_available	已有区域代表点	沿用既有品种/地区代表点	E044	G57_23	hold_small_group	106.3806	25.9987	30.8812332	73.5183563	587.0	1.81149998	150.217014
+P1366	绿原鸡	joint_vcf	True	0.9712626262626263	0.7509974747474748	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1367	绿原鸡	joint_vcf	True	0.9534722222222223	0.6088131313131313	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1368	锡兰原鸡	joint_vcf	True	0.9790530303030303	0.7597348484848485	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1369	灰原鸡	joint_vcf	True	0.9560858585858586	0.6353661616161617	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1370	锡兰原鸡	joint_vcf	True	0.9544949494949495	0.6291161616161616	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1371	灰原鸡	joint_vcf	True	0.9779040404040404	0.7658964646464647	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							
+P1372	锡兰原鸡	joint_vcf	True	0.9770580808080808	0.8072348484848485	private_collection_site_unconfirmed	已核对论文与公共样本名，环境点待细化	国家＋私人收藏			hold_environment							

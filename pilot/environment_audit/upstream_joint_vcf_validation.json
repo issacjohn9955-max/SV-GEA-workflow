@@ -1,0 +1,10 @@
+{
+"status":"PASS",
+"samples":1503,
+"records":79200,
+"sample_site_combinations":119037600,
+"sample_payload_differences":0,
+"graph_or_fixed_field_errors":0,
+"INFO_AC_AN_AF_NS_DP_errors":0,
+"invalid_GT":0
+}

@@ -1,0 +1,37 @@
+{
+  "config_sha256": "b6df30db6a80691a966ad9eeff55c7ce8c016303ac7d442ee3eb6f82690e9644",
+  "files": {
+    "genotype": {
+      "path": "pilot/window.gt.bcf",
+      "sha256": "9e59d07dca1089beefbfaf30c315c6bc9666217ef20996bf030134c16301cad1"
+    },
+    "samples": {
+      "path": "pilot/samples.tsv",
+      "sha256": "e94327fb15a9adc0a325ab4c30cf8ce62d082bdb4d66300866837ab5201f199f"
+    },
+    "groups": {
+      "path": "pilot/groups.tsv",
+      "sha256": "ca7c178fe9224ab22a6d3c6218f23b3e836dee547a7844beb2232f3b791be82b"
+    }
+  },
+  "software": {
+    "R": "R version 4.5.3 (2026-03-11) \nLEA 3.19.8 \nvegan 2.7.6 \npermute 0.9.10 \njsonlite 2.0.0 \n",
+    "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "rscript": "Rscript",
+    "bcftools": "bcftools 1.24\nUsing htslib 1.23.1\nCopyright (C) 2026 Genome Research Ltd.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "scripts": {
+    "freeze_curated_window.py": "c19c6a6928b337def22d58c02b233e67c68a078d4d4b8b9d7dc6fbc1221d1620",
+    "ml_predict.py": "76631fc9def2348a57302001844bd36f5dea51ef087b903ffc30e4023c855f09",
+    "models.R": "2fc8cd216a7efe81713233970d16e38bb7801cc265236540167c5539563589b4",
+    "partial_correlation.py": "75f6da556bf569b8579d39e0119f97facfbb2c481f76d03d3cb992a98a8a2c8b",
+    "partial_rank.py": "2c6e93b47dcf1b68cbb8a60ff2df00b0ea8d25e9ff16416e0ed21e95e508f136",
+    "prepare.py": "88e5e6a653a1487422908f257083c2e467d22c6b9696671648a4d2cd996f739c",
+    "summarize.py": "a2214b322d227dfcf1a79f962301163b2543d897b2ed6904dad8cc2e7e51f891",
+    "workflow.py": "e16895a63d8b061b763b90c9b502f4cc1f6a5d8d77cabc5ab1c6d6434e440f1d"
+  }
+}

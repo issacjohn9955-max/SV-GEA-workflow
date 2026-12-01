@@ -1,0 +1,23 @@
+{
+  "files": {
+    "associations.tsv.gz": {
+      "bytes": 175594,
+      "sha256": "716dafa2b0c09bde883e966a4177b33d99eef5fbfc196dd9b46865dd20c583db"
+    },
+    "diagnostics.tsv": {
+      "bytes": 310,
+      "sha256": "4b7204aa1908f60abeb44caa4ed913b3f404eed45be619f97a03e23bac3d9b2b"
+    },
+    "discoveries.tsv": {
+      "bytes": 1750,
+      "sha256": "579e0ec76d2be0547404ddb3c789702548a4617849e5b989459be5c0b0a6621f"
+    },
+    "session_info.txt": {
+      "bytes": 768,
+      "sha256": "c57868ebafd86a9d6ace9bebbce56c8cc5624000cbe8631783f0eb8d38d2752b"
+    }
+  },
+  "inputs": {
+    "prepared": "337a9e4ba365d38daee93a817c004d8cef5d309e5193c308db8f3c4df931e838"
+  }
+}
