@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "records": 79195,
+  "excluded_discordant_rows": 5,
+  "samples": 1484,
+  "groups": 81,
+  "joint_samples_included": 1453,
+  "supplementary_samples_included": 31,
+  "verified_gt_fields": 117525380,
+  "ordered_genotype_sha256": "524b5f7a67bbe3311af22474708ab2a69e5f64c5d1ee03648d8304fcaae7a0e9",
+  "run_date_local": "2026-12-02",
+  "whole_panel_association_run": false,
+  "bcftools": "bcftools 1.24",
+  "assembly_script_sha256": "ab21811f3a0e6d5a43d1efc36e57f51e503f3e9c0d58253a1d078be71c203713",
+  "verified_file_sha256": {
+    "strict_common.gt.bcf": "dabd6c44cd035b625f76d1b59df55a5a3f7b5729f34ed6538d232429ae565380",
+    "samples.tsv": "e94327fb15a9adc0a325ab4c30cf8ce62d082bdb4d66300866837ab5201f199f",
+    "run.json": "9d6b8c3fa43951579c89c5d50435963793ddbfa7922d4692a115dc618e137de8",
+    "strict_common.gt.bcf.csi": "c8b610b87a0148b63f1188421dfcbcb5c9b21377471eaacf86200f4c4a2ab509",
+    "groups.tsv": "ca7c178fe9224ab22a6d3c6218f23b3e836dee547a7844beb2232f3b791be82b"
+  },
+  "pilot_window_replay": {
+    "status": "IDENTICAL",
+    "region": "1:1-10000000",
+    "records": 1452,
+    "samples": 1484,
+    "site_and_ordered_gt_sha256": "102cc00881403f7df13e2faa59fe2f3004dbb63a94dcb76ce36b78a01bb35c56",
+    "ordered_sample_header_sha256": "dbd38640fee9c4000eb166419e8cdfd6ade3c9114ed71cb0b0cca55aa1960cc9"
+  }
+}

@@ -57,6 +57,10 @@ python3 figures/render.py --run pilot/results --audit pilot/environment_audit --
 
 用 `SV_RENDER_FIGURES=1` 启动 `start.sh` 可在统计步骤后自动生成图件。
 
+### 全面板核对与本地输入准备
+
+[全面板预检与组装](preflight/README.md)扩展了 31 个后补 call 的验证。79,200 条原始记录中有 5 条 ALT 表示存在差异，严格共有范围为 79,195 条。脚本可据此在本地生成与环境表对齐的 GT-only BCF 和正式分析配置。
+
 ### 文件索引
 
 | 路径 | 用途 |
@@ -65,6 +69,7 @@ python3 figures/render.py --run pilot/results --audit pilot/environment_audit --
 | [pilot/results/](pilot/results/) | 首次实测的全部 12 阶段结果，包含全位点关联、排序载荷和 ML 留出预测 |
 | [pilot/environment_audit/](pilot/environment_audit/) | 1,534 个保留个体的分型与环境对照、83 个代理点、50 个暂挂、223 个上游排除及证据核对 |
 | [figures/](figures/) · [pilot/figures/](pilot/figures/) | 论文绘图模块、输入示例、历史图型索引和实测试跑图集 |
+| [preflight/](preflight/) | 31 个后补 call 的全面板核对、严格共有位点和本地 BCF 组装 |
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
 | [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |
 | [example/](example/) | 可快速验证程序和依赖的模拟示例 |
@@ -84,3 +89,5 @@ Three association methods each run with the first 3, 5 or 10 of the same SV PCs.
 Run `bash start.sh pilot/run.json runs/chr1_10mb`, monitor with `bash status.sh runs/chr1_10mb`, and compare with `python3 tests/verify_pilot.py runs/chr1_10mb`. The [complete results](pilot/results/) and [environment audit](pilot/environment_audit/) include the full model outputs and sample-level curation decisions. The dependencies, entry points and additional files are listed above. See the [pilot guide](pilot/README.md) for the exact cohort and file-level contract.
 
 The [plotting workflow](figures/README.md) includes the [observed pilot gallery](pilot/figures/gallery.pdf) and a [synthetic extension gallery](figures/extension_gallery.pdf).
+
+The [full-panel preflight](preflight/README.md) documents the 31 supplementary calls and the strict 79,195-record local assembly.
