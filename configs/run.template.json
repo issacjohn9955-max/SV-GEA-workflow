@@ -13,11 +13,12 @@
     "srad"
   ],
   "lfmm_k": 5,
+  "lfmm_solver": "gram",
   "permutations": 999,
   "seed": 20261123,
   "min_called_per_group": 3,
   "adjust_geography": true,
-  "rda_blocked": false,
+  "rda_blocked": true,
   "alpha": 0.05,
   "loading_z": 3,
   "ml": {

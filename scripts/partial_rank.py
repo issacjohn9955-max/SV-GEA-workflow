@@ -13,9 +13,14 @@ def partial_rank(y,x,cov,min_groups=8,relative_tolerance=1e-10,return_diagnostic
  assert y.ndim==x.ndim==cov.ndim==2 and len(y)==len(x)==len(cov)
  shape=(y.shape[1],x.shape[1]);rhos=np.full(shape,np.nan);p=rhos.copy();ns=np.zeros(y.shape[1],int)
  reasons=np.full(shape,'insufficient_observed_groups',dtype='U40');dfs=np.full(y.shape[1],np.nan);ranks=np.zeros(y.shape[1],int)
- masks=np.isfinite(y);_,patterns=np.unique(np.packbits(masks.T,axis=1),axis=0,return_inverse=True)
- for pattern in np.unique(patterns):
-  cols=np.flatnonzero(patterns==pattern);valid=masks[:,cols[0]]&np.isfinite(x).all(1)&np.isfinite(cov).all(1);n=int(valid.sum());ns[cols]=n
+ masks=np.isfinite(y)
+ _,patterns,sizes=np.unique(np.packbits(masks.T,axis=1),axis=0,return_inverse=True,return_counts=True)
+ ordered=np.argsort(patterns,kind='stable')
+ complete_design=np.isfinite(x).all(1)&np.isfinite(cov).all(1)
+ offset=0
+ for size in sizes:
+  cols=ordered[offset:offset+size];offset+=size
+  valid=masks[:,cols[0]]&complete_design;n=int(valid.sum());ns[cols]=n
   if n<min_groups:continue
   c=cov[valid].copy()
   if c.shape[1]:

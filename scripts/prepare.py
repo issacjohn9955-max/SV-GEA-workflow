@@ -1,7 +1,9 @@
 """Align a frozen cohort, compute one SV PCA and prepare method-specific matrices."""
 import argparse
+from functools import lru_cache
 import gzip
 import json
+from math import factorial, prod
 from pathlib import Path
 import re
 import subprocess
@@ -9,7 +11,10 @@ import subprocess
 import numpy as np
 import pandas as pd
 
+from design_diagnostics import diagnose, write_diagnostics
+
 PCS = [3, 5, 10]
+MARKER_BATCH = 2048
 
 
 def load_config(path):
@@ -20,6 +25,8 @@ def load_config(path):
         raise ValueError('kind must be observed or synthetic.')
     if config['genotype_format'] not in ('dosage_tsv', 'vcf_bcf'):
         raise ValueError('genotype_format must be dosage_tsv or vcf_bcf.')
+    if config.get('lfmm_solver', 'lea') not in ('lea', 'gram'):
+        raise ValueError('lfmm_solver must be lea or gram.')
     variables = config['environments']
     if not variables or len(set(variables)) != len(variables) or any(
         re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', v) is None or
@@ -78,12 +85,27 @@ def dosage_table(path, ids):
     return dose, None, pd.DataFrame({'locus':header[1:]})
 
 
+@lru_cache(maxsize=4096)
+def decode_gt(call, n_alts):
+    parts = re.split(r'[/|]', call)
+    if '.' in parts:
+        return (0, *([np.nan] * n_alts))
+    alleles = tuple(map(int, parts))
+    if not 1 <= len(alleles) <= 2 or not all(0 <= a <= n_alts for a in alleles):
+        raise ValueError('unsupported called GT')
+    return (len(alleles), *(2 * alleles.count(a) / len(alleles) for a in range(1, n_alts + 1)))
+
+
 def query_bcf(path, ids, executable):
     samples = subprocess.check_output([executable,'query','-l',str(path)],text=True).splitlines()
     if len(set(samples))!=len(samples) or not set(ids)<=set(samples):
         raise ValueError('BCF sample IDs are duplicated or a requested sample is absent.')
-    idx = [samples.index(s) for s in ids]
+    positions = {sample: i for i, sample in enumerate(samples)}
+    idx = None if samples == ids else [positions[s] for s in ids]
     dosage, ploidy, catalog = [], [], []
+    dose_batch = np.empty((MARKER_BATCH, len(ids)), dtype=np.float32)
+    ploidy_batch = np.empty_like(dose_batch, dtype=np.uint8)
+    used = 0
     query = [executable,'query','-f',r'%CHROM\t%POS\t%END\t%ID\t%REF\t%ALT[\t%GT]\n',str(path)]
     with subprocess.Popen(query,stdout=subprocess.PIPE,text=True) as proc:
         try:
@@ -94,38 +116,43 @@ def query_bcf(path, ids, executable):
                 if alt == '.':
                     continue
                 alts = alt.split(',')
-                calls = np.full((len(alts),len(idx)), np.nan, dtype=np.float32)
-                copy_number = np.zeros(len(idx), dtype=np.uint8)
-                for row,i in enumerate(idx):
-                    parts = re.split(r'[/|]',gt[i])
-                    if '.' in parts:
-                        continue
-                    alleles = list(map(int,parts))
-                    if not 1<=len(alleles)<=2 or not all(0<=a<=len(alts) for a in alleles):
-                        raise ValueError(f'Unsupported called GT at record {number}.')
-                    copy_number[row]=len(alleles)
-                    calls[:,row]=np.bincount(alleles,minlength=len(alts)+1)[1:]*2/len(alleles)
+                selected = gt if idx is None else [gt[i] for i in idx]
+                codes = {call: i for i, call in enumerate(set(selected))}
+                try:
+                    lookup = np.asarray([decode_gt(call, len(alts)) for call in codes], dtype=np.float32)
+                except ValueError as exc:
+                    raise ValueError(f'Unsupported called GT at record {number}.') from exc
+                decoded = lookup[np.fromiter((codes[call] for call in selected),
+                                             dtype=np.intp, count=len(ids))].T
                 for j,alt_seq in enumerate(alts,1):
                     catalog.append((f'SV{number:09d}_A{j}',chrom,pos,end,record,ref,alt_seq,j))
-                    dosage.append(calls[j-1])
-                    ploidy.append(copy_number)
+                    dose_batch[used] = decoded[j]
+                    ploidy_batch[used] = decoded[0]
+                    used += 1
+                    if used == MARKER_BATCH:
+                        dosage.append(dose_batch.copy())
+                        ploidy.append(ploidy_batch.copy())
+                        used = 0
         except BaseException:
             proc.kill()
             raise
         if proc.wait()!=0:
             raise RuntimeError('bcftools query failed.')
-    if not dosage:
+    if used:
+        dosage.append(dose_batch[:used].copy())
+        ploidy.append(ploidy_batch[:used].copy())
+    if not catalog:
         raise ValueError('No ALT allele columns found.')
     markers=pd.DataFrame(catalog,columns=['locus','chrom','position','end','record_id','ref','alt','alt_index'])
-    return np.stack(dosage,axis=1),np.stack(ploidy,axis=1),markers
+    return np.concatenate(dosage).T, np.concatenate(ploidy).T, markers
 
 
 def pca(dose):
     n,m=dose.shape
     gram=np.zeros((n,n))
     valid_marker=np.zeros(m,dtype=bool)
-    for start in range(0,m,2048):
-        block=dose[:,start:start+2048].astype(float)
+    for start in range(0,m,MARKER_BATCH):
+        block=dose[:,start:start+MARKER_BATCH].astype(float, order='C')
         counts=np.isfinite(block).sum(axis=0)
         means=np.divide(np.nansum(block,axis=0),counts,out=np.zeros(block.shape[1]),where=counts>0)
         block-=means
@@ -167,6 +194,15 @@ def make_group_frequencies(dose, ploidy, sample_groups, groups, min_called):
     return freqs
 
 
+def lfmm_gram(dose, markers):
+    gram = np.zeros((len(dose), len(dose)))
+    for start in range(0, len(markers), MARKER_BATCH):
+        block = dose[:, markers[start:start+MARKER_BATCH]].astype(float, order='C')
+        block -= block.mean(axis=0)
+        gram += block @ block.T
+    return gram
+
+
 def prepare(config, out):
     variables=config['environments']
     geo=['lon','lat']
@@ -191,6 +227,11 @@ def prepare(config, out):
         raise ValueError('PC10 partial RDA requires positive residual degrees of freedom.')
     if len(samples)-1-10-len(variables)-n_geo-config['lfmm_k']<1:
         raise ValueError('PC10 LFMM2 requires positive residual degrees of freedom.')
+    diagnose(groups, variables + (geo if n_geo else []), 'group', 0)
+    if config['ml']['outer_unit'] == 'block' and groups['block'].nunique() < 4:
+        raise ValueError('ML requires at least four nonempty holdout blocks.')
+    if config['rda_blocked'] and prod(factorial(size) for size in groups.groupby('block').size()) < 20:
+        raise ValueError('The RDA blocks allow fewer than 19 non-identity permutations.')
     ids=samples['sample'].tolist()
     if config['genotype_format']=='vcf_bcf':
         dose,ploidy,catalog=query_bcf(config['genotype'],ids,config.get('bcftools','bcftools'))
@@ -200,20 +241,27 @@ def prepare(config, out):
     pc_names=[f'PC{i}' for i in range(1,11)]
     pc_frame=pd.DataFrame(pcs,index=ids,columns=pc_names)
     pcs_group=pc_frame.groupby(samples.set_index('sample')['group']).mean().reindex(groups.index)
+    group_meta=groups.join(pcs_group).assign(n_individuals=counts)
+    subject_meta=samples.set_index('sample').join(groups,on='group').join(pc_frame)
+    out.mkdir(parents=True,exist_ok=True)
+    write_diagnostics(group_meta, subject_meta, config, PCS, out)
     f=make_group_frequencies(dose,ploidy,samples['group'].to_numpy(),groups.index,config['min_called_per_group'])
-    keep_rda=np.isfinite(f).all(axis=0)&(np.var(np.nan_to_num(f),axis=0)>1e-12)
-    keep_lfmm=np.isfinite(dose).all(axis=0)&variable
+    usable_groups = np.isfinite(f).sum(axis=0)
+    called_individuals = np.isfinite(dose).sum(axis=0)
+    keep_rda=(usable_groups == len(groups))&(np.var(np.nan_to_num(f),axis=0)>1e-12)
+    keep_lfmm=(called_individuals == len(ids))&variable
     if keep_lfmm.sum()<max(3,config['lfmm_k']) or keep_rda.sum()<2:
         raise ValueError('Too few eligible loci for LFMM2 or RDA.')
-    out.mkdir(parents=True,exist_ok=True)
-    catalog.assign(pca_variable=variable,lfmm_complete_variable=keep_lfmm,rda_complete_group_variable=keep_rda
+    catalog.assign(pca_variable=variable,lfmm_complete_variable=keep_lfmm,rda_complete_group_variable=keep_rda,
+                   called_individuals=called_individuals,usable_environment_groups=usable_groups
                    ).to_csv(out/'marker_catalog.tsv.gz',sep='\t',index=False)
     write_matrix(dose[:,keep_lfmm],ids,catalog.locus[keep_lfmm],out/'lfmm_dosage.tsv.gz')
+    if config.get('lfmm_solver') == 'gram':
+        gram = lfmm_gram(dose, np.flatnonzero(keep_lfmm))
+        write_matrix(gram, ids, ids, out/'lfmm_gram.tsv.gz')
     write_matrix(f[:,keep_rda],groups.index,catalog.locus[keep_rda],out/'rda_frequency.tsv.gz')
     write_matrix(f,groups.index,catalog.locus,out/'group_frequency_all.tsv.gz')
-    group_meta=groups.join(pcs_group).assign(n_individuals=counts)
     group_meta.to_csv(out/'group_design.tsv',sep='\t',index_label='id')
-    subject_meta=samples.set_index('sample').join(groups,on='group').join(pc_frame)
     subject_meta.to_csv(out/'individual_design.tsv',sep='\t',index_label='id')
     pd.DataFrame({'component':np.arange(1,len(variance)+1),'eigenvalue':variance,
                   'fraction_total':variance/variance.sum()}).to_csv(out/'pca_eigenvalues.tsv',sep='\t',index=False)

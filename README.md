@@ -61,6 +61,19 @@ python3 figures/render.py --run pilot/results --audit pilot/environment_audit --
 
 [全面板预检与组装](preflight/README.md)扩展了 31 个后补 call 的验证。79,200 条原始记录中有 5 条 ALT 表示存在差异，严格共有范围为 79,195 条。脚本可据此在本地生成与环境表对齐的 GT-only BCF 和正式分析配置。
 
+### 正式运行前检查
+
+先用同一份配置和输出目录跑准备阶段。查看位点可用性及环境共线性后，使用同一命令去掉 `SV_PREPARE_ONLY=1`，即可复用已验收的准备结果并继续建模。
+
+```bash
+SV_PREPARE_ONLY=1 bash start.sh runs/panel_inputs/run.json runs/panel_analysis
+bash status.sh runs/panel_analysis
+```
+
+- `prepared/environment_design.tsv` 和 `prepared/environment_vif.tsv` 列出组、个体两种单位在 PC 3/5/10 下的设计秩、残差自由度及各预测项 VIF。`environment_correlations.tsv` 给出按环境组等权计算的 Pearson 相关。VIF 大于 5 标记供复核，变量取舍仍由研究设计决定。
+- `prepared/marker_catalog.tsv.gz` 记录每个 ALT 的可判读个体数、可估频率的环境组数，以及 LFMM2 和 RDA 的入模资格。观察到的缺失 GT 继续保留为缺失。
+- 正式模板启用区块内 RDA 置换和 LFMM2 Gram 求解器，公开 10 Mb 配置保留原 LEA 求解设置。两种 LFMM2 求解器使用同一目标函数、潜在因子维数、效应检验及校准。Gram 版从样本间乘积矩阵求潜在因子，三个 PC 规格共用该矩阵。 [操作与底层原理](docs/full_panel_run.md)
+
 ### 文件索引
 
 | 路径 | 用途 |
@@ -73,7 +86,7 @@ python3 figures/render.py --run pilot/results --audit pilot/environment_audit --
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
 | [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |
 | [example/](example/) | 可快速验证程序和依赖的模拟示例 |
-| [tests/](tests/) | 试跑结果对照、气候重提及原始窗 GT 对照 |
+| [tests/](tests/) | 试跑结果对照、LFMM2 求解器一致性、气候重提及原始窗 GT 对照 |
 | [docs/](docs/) | [LFMM2 和 RDA 操作与原理 PDF](docs/SV_PC_LFMM2_RDA_操作与原理.pdf) |
 
 正式分析输入细节、试跑窗口和结果口径见 [pilot/README.md](pilot/README.md)。仓库使用条款见 [LICENSE](LICENSE)。
@@ -91,3 +104,5 @@ Run `bash start.sh pilot/run.json runs/chr1_10mb`, monitor with `bash status.sh 
 The [plotting workflow](figures/README.md) includes the [observed pilot gallery](pilot/figures/gallery.pdf) and a [synthetic extension gallery](figures/extension_gallery.pdf).
 
 The [full-panel preflight](preflight/README.md) documents the 31 supplementary calls and the strict 79,195-record local assembly.
+
+Use `SV_PREPARE_ONLY=1 bash start.sh CONFIG OUTPUT` to check the model inputs and write per-allele callability, climate correlations and PC-specific VIF reports. Running the same command without the flag resumes from the verified preparation checkpoint. The formal template uses blocked RDA and a shared sample Gram matrix for the LFMM2 latent fit. The published regional pilot retains the LEA solver. See the [full-panel run guide](docs/full_panel_run.md) for interpretation and solver verification.

@@ -35,12 +35,33 @@ design <- function(meta) {
     x
 }
 
+gram_latent_factors <- function(x, ids, k, lambda) {
+    gram <- as.matrix(read.delim(file.path(prepared,"lfmm_gram.tsv.gz"),row.names=1,
+                                  check.names=FALSE,colClasses=c(id="character")))
+    stopifnot(identical(rownames(gram),ids),identical(colnames(gram),ids),all(is.finite(gram)))
+    sx <- svd(scale(x,scale=FALSE),nu=nrow(x),nv=0L)
+    q <- sx$u
+    weights <- c(sqrt(lambda/(lambda+sx$d^2)),rep(1,nrow(x)-length(sx$d)))
+    # The Gram matrix of LEA's weighted centred response, in the design SVD basis.
+    weighted <- crossprod(q,gram %*% q)*tcrossprod(weights)
+    eig <- eigen((weighted+t(weighted))/2,symmetric=TRUE)
+    ix <- seq_len(k)
+    tol <- max(dim(gram))*.Machine$double.eps*eig$values[1L]
+    if (eig$values[k]<=tol || eig$values[k]-eig$values[k+1L]<=tol)
+        stop("LFMM2 latent dimension is numerically unresolved at K; review K or use the LEA solver.")
+    q %*% sweep(sweep(eig$vectors[,ix,drop=FALSE],1L,weights,"/"),2L,sqrt(eig$values[ix]),"*")
+}
+
 if (method=="lfmm") {
     d <- read_frozen("individual","lfmm_dosage.tsv.gz")
     x <- design(d$meta)
     g <- d$y
-    fit <- LEA::lfmm2(input=g,env=x,K=cfg$lfmm_k,lambda=1e-5,effect.sizes=FALSE)
-    model <- cbind(Intercept=1,x,fit@U)
+    latent <- if (identical(cfg$lfmm_solver,"gram")) {
+        gram_latent_factors(x,rownames(g),cfg$lfmm_k,lambda=1e-5)
+    } else {
+        LEA::lfmm2(input=g,env=x,K=cfg$lfmm_k,lambda=1e-5,effect.sizes=FALSE)@U
+    }
+    model <- cbind(Intercept=1,x,latent)
     qr_model <- qr(model)
     df <- nrow(model)-ncol(model)
     if (qr_model$rank != ncol(model) || df <= 0) stop("LFMM2 test design is rank deficient or saturated.")

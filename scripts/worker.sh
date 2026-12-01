@@ -8,8 +8,10 @@ RETRY_SECONDS=60
 ATTEMPT_TIMEOUT=21600
 exec 9>"$out/worker.lock"
 if ! flock -n 9; then printf '[%s] Another background worker is active\n' "$(date -Iseconds)"; exit 1; fi
+workflow_args=("$config" "$out")
+if [[ ${SV_PREPARE_ONLY:-0} == 1 ]]; then workflow_args+=(--prepare-only); fi
 render_figures() {
-    if [[ ${SV_RENDER_FIGURES:-0} != 1 ]]; then return 0; fi
+    if [[ ${SV_PREPARE_ONLY:-0} == 1 || ${SV_RENDER_FIGURES:-0} != 1 ]]; then return 0; fi
     local args=(--run "$out" --out "$out/figures" --pc "${SV_FIGURE_PC:-3}")
     if [[ -n ${SV_FIGURE_AUDIT:-} ]]; then args+=(--audit "$SV_FIGURE_AUDIT"); fi
     if [[ -n ${SV_FIGURE_EXTENSIONS:-} ]]; then args+=(--extensions "$SV_FIGURE_EXTENSIONS"); fi
@@ -23,10 +25,10 @@ render_figures() {
     printf 'failed\n' >"$out/figure_status"
     return 1
 }
-if [[ ${SV_RENDER_FIGURES:-0} == 1 ]]; then printf 'pending\n' >"$out/figure_status"; fi
+if [[ ${SV_PREPARE_ONLY:-0} != 1 && ${SV_RENDER_FIGURES:-0} == 1 ]]; then printf 'pending\n' >"$out/figure_status"; fi
 for ((attempt=1; attempt<=MAX_TRY; attempt++)); do
     printf '[%s] START attempt %d/%d\n' "$(date -Iseconds)" "$attempt" "$MAX_TRY"
-    if timeout --kill-after=60 "$ATTEMPT_TIMEOUT" "$SV_PYTHON" "$root/workflow.py" "$config" "$out" && render_figures; then
+    if timeout --kill-after=60 "$ATTEMPT_TIMEOUT" "$SV_PYTHON" "$root/workflow.py" "${workflow_args[@]}" && render_figures; then
         printf '[%s] COMPLETE\n' "$(date -Iseconds)"
         exit 0
     fi

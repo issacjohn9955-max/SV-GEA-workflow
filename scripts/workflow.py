@@ -61,7 +61,7 @@ def software(config):
     return rscript,fingerprint
 
 
-def run(path,out):
+def run(path,out,prepare_only=False):
     settings=load_config(path)
     out.mkdir(parents=True,exist_ok=True)
     with (out/'workflow.lock').open('a') as lock:
@@ -89,12 +89,18 @@ def run(path,out):
         stages.append(('ml',[python,str(HERE/'ml_predict.py'),str(out/'prepared')]))
         stages.append(('summary',[python,str(HERE/'summarize.py'),str(out)]))
         total=len(stages)
+        progress=out/'progress.json'
+        try:
+            last_progress=json.loads(progress.read_text()) if prepare_only and progress.is_file() else {}
+        except (OSError,ValueError):
+            last_progress={}
         finished=[]
         receipts={}
-        for name,command in stages:
+        for name,command in stages[:1] if prepare_only else stages:
             target=out/name
             status={'status':'running','stage':name,'completed':finished,'total':total}
-            json_write(out/'progress.json',status)
+            if not prepare_only:
+                json_write(progress,status)
             marker=target/'checkpoint.json'
             try:
                 existing=json.loads(marker.read_text()) if marker.is_file() else {}
@@ -104,7 +110,11 @@ def run(path,out):
             inputs={parent:receipts[parent] for parent in parents}
             if existing and existing=={'files':products(target),'inputs':inputs}:
                 log(f'REUSE {name}')
+                if prepare_only and last_progress.get('status')=='complete':
+                    return
             else:
+                if prepare_only:
+                    json_write(progress,status)
                 log(f'START {name}')
                 try:
                     with TemporaryDirectory(prefix=f'.{name}.',dir=out) as tmp:
@@ -124,13 +134,15 @@ def run(path,out):
                 log(f'DONE {name}')
             receipts[name]=digest(marker)
             finished.append(name)
-        json_write(out/'progress.json',{'status':'complete','stage':None,'completed':finished,'total':total})
-        log(f'COMPLETE {total}/{total}')
+        state='prepared' if prepare_only else 'complete'
+        json_write(progress,{'status':state,'stage':None,'completed':finished,'total':total})
+        log(f'{state.upper()} {len(finished)}/{total}')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('config',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--prepare-only',action='store_true',help='Verify and prepare inputs, then stop before fitting models.')
     args=parser.parse_args()
-    run(args.config.resolve(),args.output.resolve())
+    run(args.config.resolve(),args.output.resolve(),args.prepare_only)

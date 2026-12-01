@@ -10,7 +10,8 @@ status=root/'progress.json'
 if status.exists():
     state=json.loads(status.read_text())
     n=len(state['completed'])
-    print(f"{state['status']} | {n}/{state['total']} ({100*n/state['total']:.0f}%) | {state['stage'] or 'all stages'}")
+    stage=state['stage'] or ('inputs ready for models' if state['status']=='prepared' else 'all stages')
+    print(f"{state['status']} | {n}/{state['total']} ({100*n/state['total']:.0f}%) | {stage}")
     print("Completed: "+", ".join(state['completed']))
 else:
     print("Not started")
