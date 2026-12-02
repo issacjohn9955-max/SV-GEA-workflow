@@ -12,7 +12,7 @@
 
 ## 复现命令
 
-主图使用 Python 3.11+ 和根目录 `requirements.txt`。Fig. 1 需要带 Cairo 的 R、jsonlite 与 Pillow。Fig. 2 和 Fig. 4B 需要本地 WorldClim 2.1 5 弧分 TIFF，Fig. 4 需要 bcftools 和 Poppler 的 `pdfinfo`。注释源提取命令和依赖见 Fig. 4。Markdown 链接验收需 Pandoc。
+主图使用 Python 3.11+ 和根目录 `requirements.txt`。Fig. 1 需要带 Cairo 的 R、jsonlite 与 Pillow。Fig. 2 和 Fig. 4B 需要本地 WorldClim 2.1 5 弧分 TIFF，Fig. 4 需要 bcftools 和 Poppler 的 `pdfinfo`。注释源提取命令和依赖见 Fig. 4。Markdown 链接验收需 Pandoc。当前发布交付论文图和图注，论文稿与汇报集中制作。
 
 ```bash
 export SV_WORLDCLIM_RASTERS=/path/to/worldclim-5m-tiffs

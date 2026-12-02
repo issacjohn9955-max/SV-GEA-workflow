@@ -84,4 +84,4 @@ python3 figures/supplement/make_demo.py runs/new_example_inputs
 | 1,484 只历史 Chr1:1–10 Mb 试跑 | [17 张历史图册](../../pilot/figures/gallery.pdf) |
 | 模拟输入 | [14 个扩展构图示例](extension_gallery.pdf) |
 
-[现行主图](../../figures_current/) · [逐图替代关系](../../docs/figure_integration/replacement.tsv) · [补充论文和汇报的复建入口](../../publication/)
+[现行主图](../../figures_current/) · [逐图替代关系](../../docs/figure_integration/replacement.tsv) · [补充图复现入口](../../publication/)

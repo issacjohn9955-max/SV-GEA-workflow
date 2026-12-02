@@ -1,9 +1,9 @@
-# 示范论文参考文献
+# 项目参考文献库
 
-本目录汇总示范稿直接引用的 **6 篇论文**及服务器文献库。合计 **22 篇独立论文、1 条作者更正和 2 条补充材料**，各有可点击的 DOI 或原始入口。
+本目录汇总示范稿直接引用的 **6 篇论文**及服务器文献库。合计 **25 篇独立论文、1 条作者更正和 2 条补充材料**，各有可点击的 DOI 或原始入口。
 
 - [示范稿引用 BibTeX（6 篇）](manuscript-cited.bib)
-- [完整 BibTeX（22 篇论文及 1 条更正）](references.bib)
+- [完整 BibTeX（25 篇论文及 1 条更正）](references.bib)
 - [文献与补充材料清单（TSV）](catalog.tsv)
 - [随仓库保存的 15 份原版 PDF](pdf/) · [PDF SHA-256 清单](SHA256SUMS)
 
@@ -47,3 +47,14 @@
 
 - [Wang et al. 2020 补充方法与图表（PDF）](https://pmc.ncbi.nlm.nih.gov/articles/instance/7395088/bin/41422_2020_349_MOESM1_ESM.pdf) · [原论文 DOI](https://doi.org/10.1038/s41422-020-0349-y)
 - [Wang et al. 2020 补充表 S1（Excel）](https://pmc.ncbi.nlm.nih.gov/articles/instance/7395088/bin/41422_2020_349_MOESM2_ESM.xlsx) · [原论文 DOI](https://doi.org/10.1038/s41422-020-0349-y)
+
+## 基因型填充、PC 与 K 参数选择方法学参考（2026-12-02）
+
+| 文献 | DOI / 许可及全文状态 | 用途 |
+| --- | --- | --- |
+| Frichot (2015). LEA: An R package for landscape and ecological association studies | [DOI](https://doi.org/10.1111/2041-210X.12382) · 公开转载许可待核实；保留 DOI，不公开上传该 PDF。 | PCA、sNMF、潜在因子 K 的选择及原始统计量校准；注意文献使用 LFMM 第一代实现。 |
+| Chen (2021). Investigating the Effect of Imputed Structural Variants from Whole-Genome Sequence on Genome-Wide Association and Genomic Prediction in Dairy Cattle | [DOI](https://doi.org/10.3390/ani11020541) · CC BY 4.0；原版 PDF 待上传。 | SNP 辅助 SV 填充、交叉验证及填充准确率分层；为未来方法比较提供参考。 |
+| Yang (2026). Pangenome-based structural variant imputation enables large-scale genotype-phenotype studies in dairy cattle | [DOI](https://doi.org/10.1038/s41467-026-75219-x) · CC BY 4.0；原版 PDF 待上传。 | SV 自填充与 SNP 辅助 SV 填充、Beagle、人工遮蔽验证、按 SV 类型与群体分层；本轮自填充重点参考。 |
+| Caye (2019). LFMM 2 | [已存原版 PDF](pdf/caye_lfmm2.pdf) · [DOI](https://doi.org/10.1093/molbev/msz008) | LFMM2 方法及参数选择；与本次上传的同 DOI 文献去重。 |
+
+本次新增的是文献索引与 BibTeX，尚未新增 PDF 文件。`SHA256SUMS` 仅记录实际已存储的 PDF。

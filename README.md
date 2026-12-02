@@ -22,7 +22,7 @@
 
 - [SV–环境扩展算法](extended/README.md)接入单环境 LFMM2、K 敏感性、偏秩与 RDA 阈值敏感性、同方向跨方法支持和空间随机森林。核心偏 RDA、联合 LFMM2、偏秩相关与核岭流程继续使用同一冻结输入。
 - [环境—个体—基因型核对](audit/README.md)汇总冻结 1,505 只、QC 1,523 只登记及全范围／窗口两套验收。
-- [论文图组](publication/README.md)提供插入现行 Fig. 1–5 的英文示范稿及补充图复现入口。
+- [科研图件与补充图复现](publication/README.md)提供现行 Fig. 1–5 的论文图、双语图注、补充图入口及[参考文献库](publication/references/README.md)。科研完成后统一制作论文稿和汇报。
 
 ### 审核与入组
 
