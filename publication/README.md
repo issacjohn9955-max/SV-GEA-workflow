@@ -8,13 +8,15 @@
 
 按明确登记品种组织地区分类。地区类别是展示口径，区分华南、华中、华北、华东、西南、西北、东北及青藏高原。选育和标准品种类别包括白来航 43、白洛克 34、洛岛红 31、Cornish 5；另有未补全正式品种名的登记代码 404 只，保留代码参与统计。展示分类不用于定义环境分组，没有为这些代码补造地理或品种证据。底图由 Natural Earth 提供。可依台账证据更新[品种字典](inputs/breed_names.tsv)，然后重绘。
 
-| 主图 | 逻辑与分图 | 输出 |
+| 主题 | 单图内容 | 文件夹示例 |
 | --- | --- | --- |
-| 1 队列构成和地理 | A 入组、B 分类数量、C 世界、D 中国与邻近地区、E 品种及编号 | [PNG](examples/main/Figure_01.png) · [SVG](examples/main/Figure_01.svg) · [PDF](examples/main/Figure_01.pdf) |
-| 2 环境与结构诊断 | A 气候分布、B 相关、C SV PCA、D 位点可用率、E 共线性 | [PNG](examples/main/Figure_02.png) · [SVG](examples/main/Figure_02.svg) · [PDF](examples/main/Figure_02.pdf) |
-| 3 单变量与潜因子 | A 偏秩扫描、B LFMM2 扫描、C Q–Q、D K 敏感性、E 单／联合对比 | [PNG](examples/main/Figure_03.png) · [SVG](examples/main/Figure_03.svg) · [PDF](examples/main/Figure_03.pdf) |
-| 4 多变量与证据交集 | A RDA 排序、B 整体置换、C 轴门控、D 各方法可检验分母 | [PNG](examples/main/Figure_04.png) · [SVG](examples/main/Figure_04.svg) · [PDF](examples/main/Figure_04.pdf) |
-| 5 空间预测 | A 核岭基准、B 留出预测、C 外层空间区块、D 随机森林 | [PNG](examples/main/Figure_05.png) · [SVG](examples/main/Figure_05.svg) · [PDF](examples/main/Figure_05.pdf) |
+| 队列与地理 | 入组、分类数量、世界、中国与邻近区域、品种名录 | [品种分类数量](examples/panels/02_categories/) · [中国代理点](examples/panels/04_china/) |
+| 环境与结构诊断 | 气候分布、相关、SV PCA、位点可用性、VIF | [SV PCA](examples/panels/08_pca/) |
+| 单变量与潜因子 | 偏秩、LFMM2、Q–Q、K 敏感性、单／联合模型 | [LFMM2 扫描](examples/panels/12_lfmm/) |
+| 多变量与证据交集 | RDA 排序、整体置换、轴门控、可检验分母 | [RDA 排序](examples/panels/16_rda/) |
+| 空间预测 | 核岭、留出预测、空间区块、随机森林 | [核岭预测](examples/panels/20_ml/) |
+
+[23 张独立图](examples/panels/)与[5 张命名地图](examples/atlas/)按 **一图一文件夹** 保存。每个图文件夹包含同名 `PNG`、`SVG`、`PDF` 和 `plot.R`。品种及环境组对照表可从图集根目录打开。
 
 ### 入口和文件接口
 
@@ -26,15 +28,22 @@ bash publication/render_all.sh final_panel_pilot/results runs/extended_pc3 runs/
 
 直接复建随附的实测样例时，使用 `bash publication/render_all.sh final_panel_pilot/results publication/examples/extension runs/publication`。该目录保留样例渲染所需的扩展结果、空间留出预测和敏感性依据。
 
-也可分别执行 `bash publication/render_panels.sh RUN EXTENSION PANELS` 和 `bash publication/compose_figures.sh PANELS MAIN`。R 根据主流程和扩展结果生成所有分图，图中文字使用英文；合成器直接读取现有 SVG，按[分图清单](scripts/panel_registry.tsv)拼接矢量主图，并由同一 SVG 渲染 PNG 和 PDF。Ubuntu 依赖 R（含 jsonlite、Cairo）、Python 3、`python3-gi`、`python3-cairo`、`gir1.2-rsvg-2.0`。可用 `SV_RSCRIPT` 和 `SV_COMPOSE_PYTHON` 指定解释器。
+只重画某张独立图时，在命令末尾加上图的 ID。
 
-`SV_FIGURE_PC` 默认 3，与扩展结果的 PC 必须一致。`SV_FIGURE_ENVIRONMENT` 默认 bio3。使用新面板时将其队列目录传入 `SV_FIGURE_COHORT`，该目录需包含 `environment_audit/retained_sample_alignment.tsv`。分图可单独改稿。主图使用改稿后的同名 SVG。需要改版时调整注册表的组别与顺序后再合成。
+```bash
+bash publication/render_panels.sh final_panel_pilot/results publication/examples/extension runs/single 02_categories
+bash publication/render_atlas.sh publication/examples/panels/map_key.tsv runs/single 04_east_south_named
+```
+
+每个图的 `plot.R` 保存对应绘图函数。面板共用 [R 输入、主题和输出设置](scripts/plots.R)，命名地图共用 [R 地图绘制函数](scripts/labeled_atlas.R)。R 依赖 jsonlite 和 Cairo，使用 `SV_RSCRIPT` 可指定解释器。图中文字使用英文。
+
+`SV_FIGURE_PC` 默认 3，与扩展结果的 PC 必须一致。`SV_FIGURE_ENVIRONMENT` 默认 bio3。新面板可通过 `SV_FIGURE_COHORT` 指定含 `environment_audit/retained_sample_alignment.tsv` 的目录。
 
 ### 论文和汇报
 
-- [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)均插入五张实测示例主图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
+- [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)插入 12 张独立实测示例图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
 - [示范论文参考文献](manuscript/references/README.md)汇总正文引用与本地阅读库，并附 DOI、BibTeX 和逐篇许可。
-- [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用五张主图、全部 23 张分图与五张英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
+- [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用全部 23 张独立图和五张英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
 - 替换文稿引用的示例图后运行 `bash publication/build_documents.sh`，使用 Pandoc 重建 Word，并由 Python 的 python-pptx 重建 16:9 PowerPoint。替换图时同步更新摘要、统计值、方法设置和图注。结果稿当前对应 10 Mb，正式全范围结果仍待运行。
 
 ### 构图来源

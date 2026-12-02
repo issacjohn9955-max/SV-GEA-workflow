@@ -1,4 +1,4 @@
-id	main	title	scope
+id	section	title	scope
 01_cohort	1	Cohort and eligibility	QC registry
 02_categories	1	Breed category totals	QC registry
 03_world	1	World proxy locations	QC registry

@@ -1,6 +1,6 @@
 # English scientific plotting panels. Uses base graphics and Natural Earth.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==3L)
+stopifnot(length(args) %in% c(3L,4L))
 run <- args[1]; ext <- args[2]; out <- args[3]
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 tab <- function(path,...) read.delim(path,check.names=FALSE,stringsAsFactors=FALSE,...)
@@ -105,137 +105,35 @@ scan <- function(z,p,main) {
   points(x[selected],h[selected],pch=16,col=palette[4],cex=.73)
   ttl(paste(main,env))
 }
+panel_source <- function(id) file.path("publication/examples/panels",id,"plot.R")
+
 draw <- function(id) {
-  base()
-  switch(id,
-  '01_cohort'={
-    v <- c(nrow(cohort),sum(is.finite(cohort$bio3)),sum(cohort$pilot_status=="pilot_included"))
-    statbar(v,c("GT-qualified","Climate matched","Common analysis"),"Individuals"); ttl("Cohort eligibility")
-  },
-  '02_categories'={
-    par(mar=c(2.8,11,2,.8))
-    q <- rev(counts)
-    k <- barplot(q,horiz=TRUE,las=1,col=rep(palette,length.out=length(q)),border=NA,xlim=c(0,max(q)*1.20),cex.names=.67,xlab="Individuals")
-    text(q,k,q,pos=4,cex=.72,col=ink); ttl("Breeds by presentation category")
-  },
-  '03_world'=draw_geo(),
-  '04_china'=draw_geo(TRUE),
-  '05_breed_roster'={
-    par(mar=c(.4,.1,2,.1)); plot.new(); ttl("Map key and breed counts")
-    plot.window(c(0,1),c(0,1))
-    nc<-3; nr<-ceiling(nrow(roster)/nc)
-    for(i in seq_len(nrow(roster))) {
-      xx<-.012+((i-1)%/%nr)/nc; yy<-.97-((i-1)%%nr)*.94/nr
-      text(xx,yy,sprintf("%02d  %s · %s",roster$id[i],roster$breed[i],roster$sample[i]),adj=0,cex=.57,col=ink)
-    }
-  },
-  '06_climate'={
-    boxplot(scale(d[cfg$environments]),col=palette[1],border=ink,ylab="Standardized group value",las=1)
-    abline(h=0,col=grey,lty=2); ttl("Climate across representative locations")
-  },
-  '07_correlation'={
-    m<-cor(d[cfg$environments]); n<-ncol(m); par(mar=c(3.3,3.6,2,.5))
-    image(seq_len(n),seq_len(n),m,zlim=c(-1,1),axes=FALSE,xlab="",ylab="",
-          col=colorRampPalette(c("#287E8E","white","#B45769"))(101))
-    axis(1,seq_len(n),colnames(m));axis(2,seq_len(n),colnames(m))
-    for(i in 1:n) for(j in 1:n) text(i,j,sprintf("%.2f",m[i,j]),cex=.66,col=ink)
-    ttl("Pearson correlation by climate group")
-  },
-  '08_pca'={
-    g <- d[[env]][match(s$group,d$id)]
-    col <- colorRampPalette(c("#183A6C","#2C8E9F","#FDB449"))(20)
-    ci <- cut(g,breaks=20,labels=FALSE)
-    plot(s$PC1,s$PC2,pch=16,cex=.52,col=adjustcolor(col[ci],alpha.f=.60),xlab="SV PC1",ylab="SV PC2")
-    legend("topright",legend=c(paste("High",env),paste("Low",env)),pch=16,col=col[c(20,1)],bty="n",cex=.7); ttl("Individual SV structure")
-  },
-  '09_callability'={
-    q <- tab(file.path(run,"prepared/marker_catalog.tsv.gz"))
-    statbar(c(nrow(q),sum(as.logical(q$pca_variable)),sum(as.logical(q$lfmm_complete_variable)),sum(as.logical(q$rda_complete_group_variable))),
-            c("Input","PCA","LFMM2","RDA"),"ALT columns"); ttl("Allele eligibility")
-  },
-  '10_vif'={
-    a<-tab(file.path(run,"prepared/environment_design.tsv"))
-    plot(c(3,5,10),a$max_vif[a$unit=="group"],type="b",ylim=c(0,max(5,a$max_vif)*1.15),pch=16,col=palette[1],
-         xlab="Number of SV PCs",ylab="Maximum VIF",xaxt="n")
-    axis(1,c(3,5,10)); lines(c(3,5,10),a$max_vif[a$unit=="individual"],type="b",pch=17,col=palette[4])
-    abline(h=5,lty=2,col=grey); legend("topleft",c("Group","Individual"),pch=c(16,17),col=palette[c(1,4)],bty="n")
-    ttl("Design collinearity")
-  },
-  '11_rank'=scan(tab(file.path(run,paste0("partial_pc",pc),"associations.tsv.gz")),"p","Partial rank"),
-  '12_lfmm'=scan(lf("associations.tsv.gz"),"p_gc","LFMM2"),
-  '13_qq'={
-    q<-lf("associations.tsv.gz")
-    p<-sort(q$p_gc[q$environment==env & is.finite(q$p_gc)])
-    x<--log10(ppoints(length(p))); y<--log10(pmax(p,1e-300))
-    plot(x,y,pch=16,cex=.6,col=palette[1],xlab="Expected -log10 P",ylab="Observed -log10 P")
-    abline(0,1,col=grey,lty=2); ttl(paste("LFMM2 Q–Q:",env))
-  },
-  '14_k'={
-    v <- extread("lfmm_paired",paste0(env,".tsv.gz"))
-    if (is.null(v)) { blank("K sensitivity","Requires the extended LFMM2 branch"); return() }
-    n <- tapply(v$joint_q<threshold,v$joint_k,sum,na.rm=TRUE)
-    statbar(as.vector(n),names(n),"Discoveries"); ttl(paste("Joint LFMM2 K:",env))
-  },
-  '15_paired'={
-    a <- extread("lfmm_paired",paste0(env,".tsv.gz"))
-    if (is.null(a)) { blank("Single vs joint LFMM2","Requires the extended LFMM2 branch"); return() }
-    a<-a[a$joint_k==a$single_k,]
-    plot(a$joint_beta,a$single_beta,pch=16,cex=.5,col=adjustcolor(palette[1],.6),xlab="Joint standardized beta",ylab="Single standardized beta")
-    abline(h=0,v=0,col=light); abline(0,1,lty=2,col=grey); ttl(paste("Matched effects:",env))
-  },
-  '16_rda'={
-    a<-ra("site_scores.tsv"); b<-ra("environment_arrows.tsv"); b<-b[b$term %in% cfg$environments,]
-    plot(a$RDA1,a$RDA2,pch=16,cex=.65,col=palette[1],xlab="RDA1",ylab="RDA2")
-    f <- .65*min(diff(range(a$RDA1))/max(diff(range(b$RDA1)),1e-6),diff(range(a$RDA2))/max(diff(range(b$RDA2)),1e-6))
-    arrows(0,0,f*b$RDA1,f*b$RDA2,length=.08,col=palette[4]); text(f*b$RDA1,f*b$RDA2,b$term,pos=3,cex=.69,col=ink)
-    ttl("Partial RDA ordination")
-  },
-  '17_rda_tests'={
-    v<-vapply(c(3,5,10),function(k) tab(file.path(run,paste0("rda_pc",k),"global.tsv"))$global_p,0)
-    statbar(v,c("PC3","PC5","PC10"),"Global permutation P");abline(h=threshold,lty=2,col=palette[4]); ttl("Overall RDA tests")
-  },
-  '18_rda_load'={
-    a<-ra("axes.tsv"); statbar(a$q,a$axis,"Within-model BH q"); abline(h=threshold,lty=2,col=palette[4]);ttl("RDA axis gate")
-  },
-  '19_support'={
-    a<-extread("association_sensitivity","evidence_counts.tsv")
-    if(is.null(a)) { blank("Cross-method denominator","Requires association sensitivity output"); return() }
-    z<-as.matrix(a[c("partial_tested","lfmm_tested","both_tested")])
-    h<-barplot(t(z),beside=TRUE,names.arg=a$environment,col=palette[1:3],border=NA,ylab="Tested ALT columns")
-    legend("bottomleft",c("Partial rank","LFMM2","Both"),fill=palette[1:3],cex=.64,bg="white",box.col=light)
-    ttl("Association testable denominators")
-  },
-  '20_ml'={
-    a<-tab(file.path(run,"ml/metrics.tsv"));a<-a[a$environment==env,]
-    statbar(a$mae,c("Mean","Geography","SV","Geo + SV")[match(a$model,c("mean","geography","sv","geography_sv"))],"Held-out MAE")
-    ttl(paste("Kernel ridge:",env))
-  },
-  '21_pred'={
-    a<-tab(file.path(run,"ml/predictions.tsv"));a<-a[a$environment==env & a$model=="geography_sv",]
-    plot(a$truth,a$prediction,pch=16,col=palette[1],cex=.65,xlab="Observed",ylab="Held-out prediction",asp=1)
-    abline(0,1,lty=2,col=grey);ttl(paste("Out-of-block prediction:",env))
-  },
-  '22_blocks'=draw_geo(blocks=TRUE),
-  '23_forest'={
-    a<-extread("random_forest","metrics.tsv")
-    if(is.null(a)) { blank("Random forest benchmark","Enable --forest in the extension runner"); return() }
-    a<-a[a$environment==env,]; statbar(a$mae,c("Geography","Geo + SV","SV")[match(a$model,c("geography","geography_sv","sv"))],"Held-out MAE")
-    ttl(paste("Random forest:",env))
-  }, stop("Unknown panel: ",id))
+    base()
+    plot_env <- new.env(parent=environment(draw))
+    sys.source(panel_source(id),envir=plot_env)
+    plot_env$draw_panel()
 }
 formats <- c("png","svg","pdf")
 output <- function(id, width, height, draw_fn) {
   for (extn in formats) {
-    path <- file.path(out,paste0(id,".",extn))
+    folder <- file.path(out,id)
+    dir.create(folder,recursive=TRUE,showWarnings=FALSE)
+    path <- file.path(folder,paste0(id,".",extn))
     switch(extn,png=png(path,width=width,height=height,units="in",res=145,type="cairo"),
            svg=svg(path,width=width,height=height),pdf=cairo_pdf(path,width=width,height=height))
     tryCatch(draw_fn(),finally=dev.off())
   }
 }
 {
-  for (id in registry$id) {
+  selected <- if(length(args)==4L) args[4] else registry$id
+  if (!all(selected %in% registry$id)) stop("Unknown panel: ",selected)
+  for (id in selected) {
     size <- if(id=="05_breed_roster") c(12,8) else if(id %in% c("03_world","04_china","22_blocks")) c(9.4,5.7) else c(6.8,4.1)
     output(id,size[1],size[2],function() draw(id))
+    folder <- file.path(out,id)
+    if (!identical(normalizePath(folder),normalizePath(dirname(panel_source(id)))))
+      if (!file.copy(panel_source(id),file.path(folder,"plot.R"),overwrite=TRUE)) stop("Cannot copy plot.R.")
+
   }
   write.table(roster,file.path(out,"breed_roster.tsv"),sep="\t",row.names=FALSE,quote=FALSE)
   labels <- aggregate(sample~display_breed+breed+class,cohort,length)

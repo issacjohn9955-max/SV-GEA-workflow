@@ -9,14 +9,7 @@ slides = [
     ('汇报范围', '本阶段冻结 1,505 只分析面板；1,523 只通过分型审核。区域关联结果来自第 1 号染色体前 10 Mb。'),
     ('个体、分型与环境如何对齐', '从 1,757 个登记记录中保留 1,523 只。5 只环境地点未定，13 只所在小组低于阈值。1,505 只对应 84 个代理点、34 个空间区块。BCF 顺序、逐只环境字段和代理点来源都已核对。'),
     ('三类关联加空间预测', '偏秩相关用实测组频率检验单气候。偏 RDA 把五气候一起入模并按区块置换。LFMM2 使用完整个体剂量，比较单环境、联合环境和潜在因子 K。空间预测使用嵌套区块交叉验证。'),
-    ('结果口径与后续替换', 'RDA 在 PC3、PC5、PC10 下整体 P 分别为 0.160、0.085、0.105。区间结果用于验收。全范围关联完成后，替换输入目录、重新绘图、拼接主图，再同步更新正文中的数值与解释。'),
-]
-main = [
-    ('队列有哪些鸡', '样本数量、地区与品种型分类、世界及中国代理分布。地图编号见品种名录。'),
-    ('环境和分型是否可用', '先看变量分布和相关性，再展示 SV 结构、三种矩阵的可用位点和调整项 VIF。'),
-    ('单变量与潜因子证据', '展示偏秩相关和 LFMM2 扫描、校准、K 敏感性和同批个体单／联合模型差异。'),
-    ('联合环境模型及候选范围', '展示 RDA 排序、整体置换、约束轴门控与跨方法检验交集。'),
-    ('空间留出预测', '在相同外层留出区块比较均值、地理、SV 和联合输入。区块预测仅评估泛化。'),
+    ('结果口径与后续替换', 'RDA 在 PC3、PC5、PC10 下整体 P 分别为 0.160、0.085、0.105。区间结果用于验收。全范围关联完成后，替换输入目录、重新生成各张图，再同步更新正文中的数值与解释。'),
 ]
 notes = [
     '1,523 只分型合格，1,518 只有完整气候，1,505 只进入当前共同分析。',
@@ -55,12 +48,10 @@ assert len(notes)==len(rows)
 text=['---','title: "鸡结构变异与环境关联"','subtitle: "冻结队列 · 10 Mb试跑 · 可复用分析与制图"','date: "2026-12-02"','---','']
 for title,note in slides:
     text += [f'## {title}','',note,'']
-for i,(title,note) in enumerate(main,1):
-    text += [f'## 主图 {i} · {title}','',note,'',f'![](../examples/main/Figure_{i:02d}.png){{width=8.9in}}','']
 for row,note in zip(rows,notes):
-    text += [f"## {row['id'][:2]} · {row['title']}",'',note,'',f"![](../examples/panels/{row['id']}.png){{height=4.25in}}",'']
+    text += [f"## {row['id'][:2]} · {row['title']}",'',note,'',f"![](../examples/panels/{row['id']}/{row['id']}.png){{height=4.25in}}",'']
 for title,name in atlas:
-    text += [f'## {title}','',atlas_note,'',f'![](../examples/atlas/{name}.png){{height=4.25in}}','']
+    text += [f'## {title}','',atlas_note,'',f'![](../examples/atlas/{name}/{name}.png){{height=4.25in}}','']
 (pub/'slides/phase_report_zh.md').write_text('\n'.join(text).rstrip()+'\n')
 
 # Native editable objects and one figure per slide, on a 16:9 canvas.
@@ -127,18 +118,14 @@ for index,(title,note) in enumerate(slides,1):
     slide=frame(title,'分析概览')
     box(slide,.42,1.76,12.49,3.9,FAINT)
     label(slide,.77,2.08,11.66,3.0,note,24,NAVY)
-for i,(title,note) in enumerate(main,1):
-    slide=frame(title,f'主图 {i} / 5')
-    label(slide,.42,1.11,12.4,.46,note,13,SLATE)
-    picture(slide,pub/f'examples/main/Figure_{i:02d}.png',.40,1.60,12.50,5.38)
 for index,(row,note) in enumerate(zip(rows,notes),1):
-    slide=frame(row['title'],f'主图 {row["main"]}  ·  分图 {index:02d}')
-    picture(slide,pub/'examples/panels'/f"{row['id']}.png",.38,1.30,8.87,5.7)
+    slide=frame(row['title'],f'分析主题 {row["section"]}  ·  独立图 {index:02d}')
+    picture(slide,pub/'examples/panels'/row['id']/f"{row['id']}.png",.38,1.30,8.87,5.7)
     box(slide,9.48,1.51,3.35,4.05,FAINT)
     label(slide,9.72,1.77,2.89,.48,'读图说明',17,TEAL,True)
     label(slide,9.72,2.39,2.88,2.86,note,17,NAVY)
 for title,name in atlas:
     slide=frame(title,'补充地图')
     label(slide,.42,1.11,12.4,.46,atlas_note,13,SLATE)
-    picture(slide,pub/'examples/atlas'/f'{name}.png',.40,1.62,12.50,5.38)
+    picture(slide,pub/'examples/atlas'/name/f'{name}.png',.40,1.62,12.50,5.38)
 deck.save(pub/'slides/phase_report_zh.pptx')

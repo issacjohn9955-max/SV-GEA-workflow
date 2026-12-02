@@ -1,40 +1,48 @@
-"""Check the released figure families and the editable office deliverables."""
-from pathlib import Path
+"""Check standalone figure folders and office figures against their sources."""
+from collections import Counter
 import csv
+from hashlib import sha256
+from pathlib import Path
+import re
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 
-root=Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent
 with (root/'scripts/panel_registry.tsv').open() as stream:
-    panels=list(csv.DictReader(stream,delimiter='\t'))
-assert len(panels)==23 and len({p['id'] for p in panels})==23
-for group,names in [('panels',[p['id'] for p in panels]),
-                    ('main',[f'Figure_{i:02d}' for i in range(1,6)]),
-                    ('atlas',[p.stem for p in (root/'examples/atlas').glob('*.png')])]:
+    panel_ids = [p['id'] for p in csv.DictReader(stream, delimiter='\t')]
+atlas_ids = sorted(p.name for p in (root/'examples/atlas').iterdir() if p.is_dir())
+assert len(panel_ids) == len(set(panel_ids)) == 23 and len(atlas_ids) == 5
+assert not (root/'examples/main').exists()
+
+for group, names in (('panels', panel_ids), ('atlas', atlas_ids)):
     for name in names:
-        path=root/'examples'/group/name
-        assert path.with_suffix('.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), name
-        assert path.with_suffix('.pdf').read_bytes().startswith(b'%PDF-'), name
-        svg=ET.parse(path.with_suffix('.svg')).getroot()
-        ids=[el.get('id') for el in svg.iter() if el.get('id') is not None]
-        assert len(ids)==len(set(ids)),name
-        if group=='main':
-            n=int(name[-2:])
-            panel_nodes=[el for el in svg if el.tag.endswith('}svg')]
-            assert len(panel_nodes)==sum(int(p['main'])==n for p in panels),name
+        folder = root/'examples'/group/name
+        assert {p.name for p in folder.iterdir()} == {'plot.R',*(f'{name}.{ext}' for ext in ('png','svg','pdf'))}
+        assert (folder/f'{name}.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), name
+        assert (folder/f'{name}.pdf').read_bytes().startswith(b'%PDF-'), name
+        svg = ET.parse(folder/f'{name}.svg').getroot()
+        ids = [el.get('id') for el in svg.iter() if el.get('id') is not None]
+        assert len(ids) == len(set(ids)), name
 with (root/'examples/panels/breed_registry.tsv').open() as stream:
-    breeds=list(csv.DictReader(stream,delimiter='\t'))
+    breeds = list(csv.DictReader(stream, delimiter='\t'))
 assert len(breeds)==94 and sum(int(row['sample']) for row in breeds)==1523
-for rel, prefix, count in [('manuscript/manuscript_en.docx','word/media/',5),
-                           ('slides/phase_report_zh.pptx','ppt/media/',33)]:
-    with ZipFile(root/rel) as office:
+
+for relative, stem, prefix, count in [('manuscript','manuscript_en','word/media/',12),
+                                       ('slides','phase_report_zh','ppt/media/',28)]:
+    folder = root/relative
+    source = (folder/f'{stem}.md').read_text()
+    images = re.findall(r'!\[[^\]]*\]\(([^)]+\.png)\)', source)
+    assert len(images) == count
+    expected = Counter(sha256((folder/img).read_bytes()).hexdigest() for img in images)
+    extension = 'docx' if relative == 'manuscript' else 'pptx'
+    with ZipFile(folder/f'{stem}.{extension}') as office:
         assert office.testzip() is None
-        graphics=[name for name in office.namelist() if name.startswith(prefix) and name.endswith('.png')]
-        assert len(graphics)==count,(rel,len(graphics))
-        if count==33:
-            slide_files=[name for name in office.namelist() if name.startswith("ppt/slides/slide") and name.endswith(".xml")]
-            assert len(slide_files)==38
-            presentation=ET.fromstring(office.read("ppt/presentation.xml"))
-            size=next(node for node in presentation if node.tag.endswith("}sldSz"))
-            assert abs(int(size.get("cx"))/int(size.get("cy"))-16/9)<.001
-print('PASS: 23 panels, 5 assembled figures and 5 labeled maps in three formats, 5 manuscript and 33 presentation images.')
+        graphics = [name for name in office.namelist() if name.startswith(prefix) and name.endswith('.png')]
+        assert Counter(sha256(office.read(img)).hexdigest() for img in graphics) == expected
+        if relative=='slides':
+            slide_files = [name for name in office.namelist() if name.startswith('ppt/slides/slide') and name.endswith('.xml')]
+            assert len(slide_files) == 33
+            presentation = ET.fromstring(office.read('ppt/presentation.xml'))
+            size = next(node for node in presentation if node.tag.endswith('}sldSz'))
+            assert abs(int(size.get('cx'))/int(size.get('cy'))-16/9)<.001
+print('PASS: 28 standalone figure folders with R sources and three formats, 12 Word figures, 28 PowerPoint figures.')

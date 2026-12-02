@@ -1,6 +1,6 @@
 # Named atlas: every mapped breed/proxy pair is shown in one non-overlapping extent.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==2L)
+stopifnot(length(args) %in% c(2L,3L))
 d <- read.delim(args[1],check.names=FALSE)
 dest <- args[2]
 dir.create(dest,recursive=TRUE,showWarnings=FALSE)
@@ -13,7 +13,7 @@ titles <- c("Global proxy locations outside the regional inset","Southwest regio
             "Northern and northeastern regional detail")
 names <- c("01_global_named","02_southwest_named","03_west_named","04_east_south_named","05_north_named")
 ink <- "#15283E"; line <- "#8DA0AE"
-map <- function(piece,i) {
+draw_atlas <- function(piece,i) {
   par(plt=if(i==1) c(.23,.77,.31,.72) else c(.29,.71,.14,.88),
       mgp=c(1.8,.5,0),tcl=-.15,las=1,col.axis=line,cex=.85)
   if (!nrow(piece)) {
@@ -56,13 +56,22 @@ map <- function(piece,i) {
   mtext(sprintf("%s named breed–proxy pairs across %s coordinates",nrow(piece),nrow(a)),
         1,outer=TRUE,line=-1.7,adj=.035,cex=.75,col="#536A7D")
 }
-for(i in 1:5) {
+selected <- if(length(args)==3L) match(args[3],names) else seq_along(names)
+if (anyNA(selected)) stop("Unknown atlas figure: ",args[3])
+for(i in selected) {
   slice <- d[extent==i,]
+  folder <- file.path(dest,names[i])
+  dir.create(folder,showWarnings=FALSE)
+  source_file <- file.path("publication/examples/atlas",names[i],"plot.R")
+  plot_env <- new.env()
+  sys.source(source_file,envir=plot_env)
+  if (!identical(normalizePath(folder),normalizePath(dirname(source_file))))
+    if (!file.copy(source_file,file.path(folder,"plot.R"),overwrite=TRUE)) stop("Cannot copy plot.R.")
   for(ext in c("png","svg","pdf")) {
-    destfile<-file.path(dest,paste(names[i],ext,sep="."))
+    destfile<-file.path(folder,paste(names[i],ext,sep="."))
     switch(ext,png=png(destfile,width=12,height=7.2,units="in",res=150,type="cairo"),
            svg=svg(destfile,width=12,height=7.2),pdf=cairo_pdf(destfile,width=12,height=7.2))
-    tryCatch(map(slice,i),finally=dev.off())
+    tryCatch(plot_env$plot_atlas(slice),finally=dev.off())
   }
 }
 d$sheet<-names[extent]
