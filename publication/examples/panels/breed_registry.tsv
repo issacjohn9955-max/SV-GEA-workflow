@@ -1,0 +1,95 @@
+display_breed	breed	class	sample	id
+江汉鸡	Jianghan	Central China	10	23
+淅川乌骨鸡	Xichuan Black-boned	Central China	15	78
+雪峰乌骨鸡	Xuefeng Black-boned	Central China	25	81
+郧阳大鸡	Yunyang Large	Central China	6	89
+正阳三黄鸡	Zhengyang Sanhuang	Central China	21	92
+胡须鸡	Bearded chicken	Chinese breed, broad origin	20	4
+黄郎鸡	Huanglang	Chinese breed, broad origin	10	21
+芦花鸡	Luhua chicken	Chinese breed, broad origin	20	36
+矮脚白鸡	Short-legged White	Chinese breed, broad origin	20	58
+丝羽乌骨鸡	Silkie	Chinese breed, broad origin	21	59
+AB（沿用原代码）	AB	Coded registry lines	20	1
+BCYJ（沿用原代码）	BCYJ	Coded registry lines	20	3
+CTHJ（沿用原代码）	CTHJ	Coded registry lines	20	8
+GS（沿用原代码）	GS	Coded registry lines	30	14
+HNG（沿用原代码）	HNG	Coded registry lines	10	19
+LBJ（沿用原代码）	LBJ	Coded registry lines	20	27
+LN（沿用原代码）	LN	Coded registry lines	9	33
+LSJ（沿用原代码）	LSJ	Coded registry lines	10	35
+LZXHJ（沿用原代码）	LZXHJ	Coded registry lines	6	38
+MKJ（沿用原代码）	MKJ	Coded registry lines	20	39
+MY（沿用原代码）	MY	Coded registry lines	8	40
+NL（沿用原代码）	NL	Coded registry lines	20	44
+RIR（沿用原代码）	RIR	Coded registry lines	16	53
+RKZ（沿用原代码）	RKZ	Coded registry lines	20	54
+SM（沿用原代码）	SM	Coded registry lines	19	60
+TP（沿用原代码）	TP	Coded registry lines	27	63
+WXLJWJ（沿用原代码）	WXLJWJ	Coded registry lines	19	74
+XCJ（沿用原代码）	XCJ	Coded registry lines	20	75
+XJHT（沿用原代码）	XJHT	Coded registry lines	20	80
+YLA（沿用原代码）	YLA	Coded registry lines	20	84
+YLS（沿用原代码）	YLS	Coded registry lines	20	85
+ZGZJ（沿用原代码）	ZGZJ	Coded registry lines	20	90
+ZYSH（沿用原代码）	ZYSH	Coded registry lines	10	94
+东乡黑鸡	Dongxiang Black	East China	17	9
+河田鸡	Hetian	East China	10	18
+淮北麻鸡	Huaibei Ma	East China	10	20
+江山白羽鸡	Jiangshan White-feathered	East China	17	24
+济宁百日鸡	Jining Bairi	East China	6	26
+溧阳鸡	Liyang	East China	6	32
+龙游鸡	Longyou	East China	9	34
+鲁西斗鸡	Luxi Gamefowl	East China	17	37
+宁都黄鸡	Ningdu Yellow	East China	10	42
+松阳鸡	Songyang	East China	17	61
+温岭鸡	Wenling	East China	20	67
+汶上芦花鸡	Wenshang Luhua	East China	10	68
+白耳黄鸡	White-ear Yellow	East China	16	71
+仙居鸡	Xianju	East China	19	76
+萧山鸡	Xiaoshan	East China	20	77
+雁荡鸡	Yandang	East China	10	82
+绿原鸡	Green junglefowl	Junglefowl	5	12
+灰原鸡	Grey junglefowl	Junglefowl	5	13
+广西原鸡	Guangxi junglefowl	Junglefowl	10	15
+红原鸡（广西，亚种未定）	Guangxi RJF (subspecies pending)	Junglefowl	5	16
+红原鸡	Red junglefowl	Junglefowl	5	48
+红原鸡（gallus）	Red junglefowl (gallus)	Junglefowl	4	49
+红原鸡（murghi）	Red junglefowl (murghi)	Junglefowl	3	50
+红原鸡（spadiceus）	Red junglefowl (spadiceus)	Junglefowl	5	51
+锡兰原鸡	Sri Lanka junglefowl	Junglefowl	8	62
+北京油鸡	Beijing You	North China	44	5
+山西边鸡	Shanxi Bian	North China	20	57
+林甸鸡	Lindian	Northeast China	26	30
+静原鸡	Jingyuan	Northwest China	39	25
+吐鲁番斗鸡	Turpan Gamefowl	Northwest China	6	64
+大军鸡	Shamo	Other Asian domestic	14	55
+甘孜藏鸡	Ganzi Tibetan	Qinghai–Tibet region	20	10
+工布藏鸡	Gongbu Tibetan	Qinghai–Tibet region	19	11
+林芝藏鸡	Linzhi Tibetan	Qinghai–Tibet region	14	31
+山南藏鸡	Shannan Tibetan	Qinghai–Tibet region	17	56
+Corish	Cornish	Selected lines	5	7
+洛岛红	Rhode Island Red	Selected lines	31	52
+白来航鸡	White Leghorn	Selected lines	43	69
+白洛克	White Plymouth Rock	Selected lines	34	70
+广西三黄鸡	Guangxi Sanhuang	South China	10	17
+惠阳胡须鸡	Huiyang Bearded	South China	6	22
+南丹瑶鸡	Nandan Yao	South China	10	41
+清远麻鸡	Qingyuan Ma	South China	20	47
+文昌鸡	Wenchang	South China	33	66
+杏花鸡	Xinghua	South China	46	79
+版纳斗鸡	Banna Gamefowl	Southwest China	11	2
+贵州长顺绿壳蛋鸡	Changshun green-eggshell	Southwest China	2	6
+凉山崖鹰鸡	Liangshan Yaying	Southwest China	17	28
+丽江鸡	Lijiang	Southwest China	20	29
+尼西鸡	Nixi	Southwest China	10	43
+贵州普定高脚鸡	Puding Gaojiao	Southwest China	2	45
+黔东南小香鸡	Qiandongnan Xiaoxiang	Southwest China	20	46
+威宁鸡	Weining	Southwest China	20	65
+白羽茶花鸡	White-feathered Chahua	Southwest China	8	72
+无量山鸡	Wuliangshan	Southwest China	20	73
+易门鸡	Yimen	Southwest China	10	83
+云南大围山鸡	Yunnan Daweishan	Southwest China	20	86
+云南瓢鸡	Yunnan Piao	Southwest China	20	87
+云南武定鸡	Yunnan Wuding	Southwest China	20	88
+昭通鸡	Zhaotong	Southwest China	10	91
+镇沅鸡	Zhenyuan	Southwest China	20	93

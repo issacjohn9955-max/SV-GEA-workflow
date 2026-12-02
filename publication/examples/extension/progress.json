@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "stage": null,
+  "completed": [
+    "lfmm_pc3_k3_joint",
+    "lfmm_pc3_k10_joint",
+    "lfmm_pc3_k5_bio3",
+    "lfmm_pc3_k5_bio15",
+    "lfmm_pc3_k5_bio18",
+    "lfmm_pc3_k5_wind",
+    "lfmm_pc3_k5_srad",
+    "lfmm_paired",
+    "association_sensitivity",
+    "random_forest"
+  ],
+  "total": 10
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "samples": 1505,
+  "groups": 84,
+  "records": 79200,
+  "finite_climate_values": 7525,
+  "finite_coordinate_values": 3010,
+  "min_environment_group": 4,
+  "input_hashes_verified": true,
+  "sample_order_verified": true,
+  "environment_provenance_verified": true,
+  "group_and_block_verified": true,
+  "qc_registry": 1523,
+  "dispositions": {
+    "pilot_included": 1505,
+    "hold_small_group": 13,
+    "hold_environment": 5
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pc": 3,
+  "k": [
+    3,
+    5,
+    10
+  ],
+  "forest": true,
+  "parent": {
+    "prepared": "ebf54c4ca9ee20ce764a78291b42ad60172b4c3eeaa8613c56fb856e752a8fe0",
+    "lfmm_pc3": "7978dabcabce23a505a0ae5e55c08549a625f1835a93349c532eae0dc66d23ee",
+    "partial_pc3": "e1e73429e4b044dcd6cf1c1b5513d264499681d4d2cfea0bb9928a2e96316182",
+    "rda_pc3": "30f6fbde268d0b5a72ae6e860f005b701c484e186e6de36530158bc0398ad982"
+  },
+  "code": {
+    "run.py": "bee0601f74b820791b416e465b315aeb1c16ca9564128d62ec42a37b100ebc0e",
+    "models.R": "640fd5033dee65c31964dcb002107ae18f55c33988c93069c4d047fcd359cd5a",
+    "partial_rank.py": "1dd269eec3a9a92c80688b571f2ed861c066e3b2d7a1a1ecfa2808dffc45f408"
+  }
+}

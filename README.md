@@ -16,6 +16,12 @@
 
 本仓库从实测鸡 SV 分型和冻结的环境表出发，运行 **偏 RDA、LFMM2、偏秩相关及机器学习**。随附第 1 号染色体 `1:1–10,000,000` 的实测试跑输入、参数、校验和及完整运行输出，可以直接在另一台服务器复跑。公开试跑数据用替代样本 ID。
 
+### 扩展算法、环境核验与论文制图
+
+- [SV–环境扩展算法](extended/README.md)接入单环境 LFMM2、K 敏感性、偏秩与 RDA 阈值敏感性、同方向跨方法支持和空间随机森林。核心偏 RDA、联合 LFMM2、偏秩相关与核岭流程继续使用同一冻结输入。
+- [环境—个体—基因型核对](audit/README.md)汇总冻结 1,505 只、QC 1,523 只登记及全范围／窗口两套验收。
+- [论文与汇报图组](publication/README.md)提供 23 张分图、5 张主图、PNG/SVG/PDF、英文示范论文和中文阶段汇报 PPT。
+
 ### 审核与入组
 
 | 状态 | 个体数 | 处理 |
@@ -110,6 +116,7 @@ bash status.sh runs/panel_analysis
 | [docs/](docs/) | [LFMM2 和 RDA 操作与原理 PDF](docs/SV_PC_LFMM2_RDA_操作与原理.pdf) |
 
 正式分析输入细节、试跑窗口和结果口径见 [pilot/README.md](pilot/README.md)。仓库使用条款见 [LICENSE](LICENSE)。
+
 
 ## English
 

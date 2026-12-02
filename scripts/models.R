@@ -1,10 +1,10 @@
 # Each process fits one method and one PC count on frozen matrices.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==4L, args[1] %in% c("lfmm","rda"))
+stopifnot(length(args) %in% c(4L,6L), args[1] %in% c("lfmm","rda"))
 method <- args[1]
 pc <- as.integer(args[2])
 prepared <- args[3]
-out <- args[4]
+out <- tail(args,1L)
 stopifnot(pc %in% c(3L,5L,10L))
 lib <- Sys.getenv("SV_R_LIBRARY")
 if (nzchar(lib)) .libPaths(c(lib,.libPaths()))
@@ -25,6 +25,15 @@ read_frozen <- function(prefix, matrix_name) {
     list(y=y,meta=meta)
 }
 env_names <- cfg$environments
+if (length(args)==6L) {
+    stopifnot(method=="lfmm")
+    cfg$lfmm_k <- as.integer(args[4])
+    stopifnot(cfg$lfmm_k>=1L)
+    if (nzchar(args[5])) {
+        stopifnot(args[5] %in% env_names)
+        env_names <- args[5]
+    }
+}
 pc_names <- paste0("PC",seq_len(pc))
 geo <- if (cfg$adjust_geography) c("lon","lat") else character(0)
 cov_names <- c(pc_names,geo)
@@ -56,6 +65,7 @@ if (method=="lfmm") {
     d <- read_frozen("individual","lfmm_dosage.tsv.gz")
     x <- design(d$meta)
     g <- d$y
+    stopifnot(cfg$lfmm_k<=ncol(g),nrow(g)>1+ncol(x)+cfg$lfmm_k)
     latent <- if (identical(cfg$lfmm_solver,"gram")) {
         gram_latent_factors(x,rownames(g),cfg$lfmm_k,lambda=1e-5)
     } else {

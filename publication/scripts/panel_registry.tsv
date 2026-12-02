@@ -1,0 +1,24 @@
+id	main	title	scope
+01_cohort	1	Cohort and eligibility	QC registry
+02_categories	1	Breed category totals	QC registry
+03_world	1	World proxy locations	QC registry
+04_china	1	China proxy detail	QC registry
+05_breed_roster	1	Breed roster	QC registry
+06_climate	2	Climate distributions	Observed pilot
+07_correlation	2	Climate correlations	Observed pilot
+08_pca	2	SV principal components	Observed pilot
+09_callability	2	Allele testability	Observed pilot
+10_vif	2	Covariate collinearity	Observed pilot
+11_rank	3	Partial rank association	Observed pilot
+12_lfmm	3	LFMM2 association	Observed pilot
+13_qq	3	LFMM2 calibration	Observed pilot
+14_k	3	LFMM2 K sensitivity	Observed extension
+15_paired	3	Single versus joint LFMM2	Observed extension
+16_rda	4	Partial RDA ordination	Observed pilot
+17_rda_tests	4	RDA global permutation tests	Observed pilot
+18_rda_load	4	Constraint axes and gates	Observed pilot
+19_support	4	Cross-method test denominator	Observed extension
+20_ml	5	Spatial prediction error	Observed pilot
+21_pred	5	Spatially held-out predictions	Observed pilot
+22_blocks	5	Spatial holdout design	Observed pilot
+23_forest	5	Random forest benchmark	Observed extension
