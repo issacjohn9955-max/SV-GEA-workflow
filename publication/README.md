@@ -1,4 +1,4 @@
-# 论文图组、示范论文和阶段汇报
+# 科研图件、补充图与参考文献
 
 论文和汇报使用[现行 Fig. 1–4](../figures_current/)。Fig. 1–2 描述冻结 GEA 样本与环境。Fig. 3–4 为 1,505 只的 Chr1:1–10 Mb pilot。补充 QC 图使用 1,523 只分型审核保留个体，其中 1,518 只有气候代理。地图只落有已记录代理点的位置。地图编号贯穿中外地图和品种名录，一点多品种时使用并列编号。详细读图时可直接查 [编号、英文名、点位和只数](../figures/supplement/publication/panels/map_key.tsv)；来自登记表的中文名称和英文显示名见[登记对照](../figures/supplement/publication/panels/breed_registry.tsv)。84 个最终分析环境组不同于用于全体概述的所有已审核代理点。
 
@@ -39,12 +39,10 @@ bash publication/render_atlas.sh figures/supplement/publication/panels/map_key.t
 
 `SV_FIGURE_PC` 默认 3，与扩展结果的 PC 必须一致。`SV_FIGURE_ENVIRONMENT` 默认 bio3。新面板可通过 `SV_FIGURE_COHORT` 指定含 `environment_audit/retained_sample_alignment.tsv` 的目录。
 
-### 论文和汇报
+### 参考文献与后续文稿
 
-- [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)插入现行主图和独立编号的补充图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
-- [示范论文参考文献](manuscript/references/README.md)汇总正文引用与本地阅读库，并附 DOI、BibTeX 和逐篇许可。
-- [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用现行主图、选定补充诊断和五张 QC 英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
-- 替换文稿引用的示例图后运行 `bash publication/build_documents.sh`，使用 Pandoc 重建 Word，并由 Python 的 python-pptx 重建 16:9 PowerPoint。替换图时同步更新摘要、统计值、方法设置和图注。结果稿当前对应 10 Mb，正式全范围结果仍待运行。
+- [参考文献库](references/README.md)保留原始文献、BibTeX、来源及许可记录。
+- 论文稿件与汇报 PPT 的生成、同步和 Office 文件验收暂停，待科研任务全部完成后由项目负责人另行明确要求集中制作。图件、图注、科研方法和补充图继续维护。
 
 ### 构图来源
 
