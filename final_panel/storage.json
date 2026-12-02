@@ -1,0 +1,68 @@
+{
+  "file": "genotypes.gt.bcf",
+  "bytes": 46851591,
+  "sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7",
+  "parts": [
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part001",
+      "bytes": 4194304,
+      "sha256": "29f5de883904405a32bb95f0cc892dd7bd44df34cf7815a19b45b73d6cfa4398"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part002",
+      "bytes": 4194304,
+      "sha256": "3905bb0f7069c780383dda7e200c4713e5e9b1939f8c5e389975068e516ba33d"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part003",
+      "bytes": 4194304,
+      "sha256": "d15059223112372f5b7d0b26d8186dec48393303445eace5eb404197e11ee6b0"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part004",
+      "bytes": 4194304,
+      "sha256": "35bc70e2e1b23bd3d7049cecac38dbde667a994b7c940639afbdcfe2da3bf8ef"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part005",
+      "bytes": 4194304,
+      "sha256": "a222b8c950a2aa6f77e54d1ca9fc215a9a03d4db0a64821f403c2dec1b36f38a"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part006",
+      "bytes": 4194304,
+      "sha256": "c07523674ec820671d658c6bbf615f533c45572191cc4021e20d8d14ece338c7"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part007",
+      "bytes": 4194304,
+      "sha256": "7e93e0689ba462199c496fe5796d7d96ed195ee6af5116b0c3c2c69740fff69d"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part008",
+      "bytes": 4194304,
+      "sha256": "028e2a004ab47b366d18cd1a0b26ad2d1dc888034e3f42178d11c5ad3949516e"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part009",
+      "bytes": 4194304,
+      "sha256": "84f080f293506fa672d0d58983e488afce8d619e822fe2013423516ed5befa45"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part010",
+      "bytes": 4194304,
+      "sha256": "58a343d02313e227287a10e1ce5c90313484f67da2944078ee5bcc6267a9c792"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part011",
+      "bytes": 4194304,
+      "sha256": "ee2f81e37258b10bc81e31994dbc1b649c3ca4786e1721038e2a0e7a77ba0927"
+    },
+    {
+      "file": "genotype_parts/genotypes.gt.bcf.part012",
+      "bytes": 714247,
+      "sha256": "e3c5bfbefa9b3dc3c09656f91d5142dc5c2b53608a11bf6e453521711515974a"
+    }
+  ],
+  "assembly": "ordered binary concatenation, SHA256 identical to the original frozen BCF"
+}

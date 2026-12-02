@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "samples": 1505,
+  "records": 79200,
+  "GT_fields_verified": 119196000,
+  "GT_differences": 0,
+  "ordered_site_and_GT_stream_sha256": "835eb052506ac4d957b1f2004611b4cc1b9d845e96dbdfc03f42351b9c444ba1",
+  "imputation": false,
+  "site_filtering": false,
+  "representation": "GT-only BCF, all merged graph alleles retained; pseudonymous IDs",
+  "bytes": 46851591
+}

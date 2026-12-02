@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if (($# != 1)); then printf 'Usage: bash start_final.sh OUTPUT_DIRECTORY\n' >&2; exit 2; fi
+root=$(cd -- "$(dirname -- "$0")" && pwd)
+"${SV_PYTHON:-python3}" "$root/tests/verify_final_panel.py" "$root/final_panel/run.json" --bcftools "${SV_BCFTOOLS:-bcftools}"
+exec bash "$root/start.sh" "$root/final_panel/run.json" "$1"

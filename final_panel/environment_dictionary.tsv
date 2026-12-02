@@ -1,0 +1,6 @@
+variable	name	definition	unit	raster	transformation
+bio3	等温性	100 × BIO2/BIO7	index (0–100)	wc2.1_5m_bio_3.tif	原值
+bio15	降水季节性	月降水变异系数	coefficient of variation (%)	wc2.1_5m_bio_15.tif	原值
+bio18	最暖季度降水量	最暖连续季度降水总量	mm	wc2.1_5m_bio_18.tif	原值
+wind	全年平均风速	12个月常年风速算术均值	m/s	wc2.1_5m_wind_01..12.tif	sum/12
+srad	全年平均太阳辐射通量	12个月常年日辐射算术均值，kJ m-2 day-1转W m-2	W/m²	wc2.1_5m_srad_01..12.tif	sum/12/86.4

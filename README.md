@@ -1,5 +1,13 @@
 # Chicken SV–environment workflow
 
+**当前正式面板：[1505只冻结面板](final_panel/README.md)，84个环境组、79,200条完整SV记录。后续分析使用 `final_panel/run.json`。旧 `pilot/` 为历史1484只试跑。**
+
+**最终1505只的10 Mb试跑已完成：[结果与验收](final_panel_pilot/RESULTS.md) · [17张图册](final_panel_pilot/figures/gallery.pdf)。**
+
+**1505只入组名单已冻结；PC数、LFMM2 K及完整候选环境筛选仍需正式选择，试跑默认值不是已验证最优值。** [参数与环境选择审查](docs/parameter_review_20261202/参数与环境变量审查.txt) · [最终1505只全基因组PVE](docs/parameter_review_20261202/final1505_genome_PVE.pdf)
+
+完整基因型以小块保存于 `final_panel/genotype_parts/`；首次运行时自动拼接，并用原始冻结SHA-256核验。也可执行 `python3 scripts/restore_panel_data.py final_panel` 手动还原。
+
 [中文](#中文) · [English](#english) · [真实 10 Mb 试跑 / Observed pilot](pilot/README.md)
 
 ## 中文
@@ -10,11 +18,19 @@
 
 | 状态 | 个体数 | 处理 |
 | --- | ---: | --- |
-| 2026-11-26 审核后保留 | 1,534 | 1,503 个联合 VCF 样本列和 31 个独立 call |
-| 有五项环境值 | 1,488 | 环境对上 83 个区域代理点，五项数值独立重提一致 |
-| 公共原鸡待定位 | 46 | 暂不纳入主 GEA。保留原始分型和待核状态 |
-| 两个只有 2 只的环境组 | 4 | 不满足共同试跑的每组至少 3 只阈值 |
-| 10 Mb 实测共同试跑 | **1,484** | 1,453 个联合 VCF 样本加 31 个独立 call，共 81 个环境组 |
+| QC归档保留 | 1,523 | 全部已合并到同一联合VCF |
+| 五项环境完整 | 1,518 | 93个区域代理点 |
+| 环境未定位 / 小组不足3只 | 5 / 13 | 留在QC归档，不进入最终面板 |
+| **最终后续分析面板** | **1,505** | **84个环境组，34个空间区块，79,200条记录** |
+| 历史10 Mb试跑 | 1,484 | 旧参考结果，不代表当前最终面板 |
+
+```bash
+python3 tests/verify_final_panel.py final_panel/run.json
+SV_PREPARE_ONLY=1 bash start_final.sh runs/final1505
+bash start_final.sh runs/final1505
+```
+
+最终基因型与环境文件已随仓库交付并由SHA-256锁定；配置会拒绝被修改或混用的输入。逐只环境代理依据、单位、清洗和验证见[最终面板说明](final_panel/README.md)。
 
 环境值来自 WorldClim 2.1 的 1970–2000 年 5 弧分数据。BIO3 是等温性，BIO15 是降水季节性，BIO18 是最暖季度降水量，wind 是全年 12 个月的常年风速均值，srad 是全年 12 个月的平均太阳辐射换算成 W/m²。区域代理点的气候与采样地证据分开解释。 [WorldClim 数据](https://www.worldclim.org/data/worldclim21.html)
 
@@ -59,7 +75,7 @@ python3 figures/render.py --run pilot/results --audit pilot/environment_audit --
 
 ### 全面板核对与本地输入准备
 
-[全面板预检与组装](preflight/README.md)扩展了 31 个后补 call 的验证。79,200 条原始记录中有 5 条 ALT 表示存在差异，严格共有范围为 79,195 条。脚本可据此在本地生成与环境表对齐的 GT-only BCF 和正式分析配置。
+[全面板预检与组装](preflight/README.md)保留历史31个后补call的预检和79,195条严格共有记录组装。当前最终面板已使用完成等位映射的统一联合VCF，交付全部79,200条记录，详见[最终面板](final_panel/README.md)。
 
 ### 正式运行前检查
 
@@ -78,6 +94,8 @@ bash status.sh runs/panel_analysis
 
 | 路径 | 用途 |
 | --- | --- |
+| [final_panel_pilot/](final_panel_pilot/) | 最终1505只的10 Mb输入、12阶段结果、17张图及历史对照 |
+| [final_panel/](final_panel/) | 当前唯一正式1505只全基因组GT输入、环境、配置、来源证据及冻结清单 |
 | [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
 | [pilot/results/](pilot/results/) | 首次实测的全部 12 阶段结果，包含全位点关联、排序载荷和 ML 留出预测 |
 | [pilot/environment_audit/](pilot/environment_audit/) | 1,534 个保留个体的分型与环境对照、83 个代理点、50 个暂挂、223 个上游排除及证据核对 |
@@ -95,7 +113,7 @@ bash status.sh runs/panel_analysis
 
 This repository runs partial RDA, LFMM2, partial rank correlation and kernel ridge prediction on observed chicken SV calls. The bundled chromosome 1 pilot covers VCF positions **1–10,000,000 inclusive**. It includes an indexed, GT-only BCF with pseudonymous sample IDs, aligned environment inputs, provenance checks and reference results for rerunning the analysis on another server.
 
-The curated set contains 1,534 retained animals. It comprises 1,503 joint VCF samples and 31 separate calls. The 31 supplementary calls have the same ordered site keys across this window. All five climate values were independently checked at the 83 representative coordinates for 1,488 individuals. The common pilot uses 1,484 individuals and 81 groups. The 46 unresolved wild-origin locations and four individuals in two groups with fewer than three members stay outside the current common analysis set.
+The **final analysis panel** is frozen at **1,505 animals, 84 environmental groups, 34 spatial blocks and 79,200 graph records**. The complete pseudonymous GT-only BCF, environment inputs, provenance and SHA-256 contract are in [final_panel/](final_panel/README.md). Run `python3 tests/verify_final_panel.py final_panel/run.json` and `bash start_final.sh runs/final1505`. The configuration rejects modified or substituted frozen inputs. Of 1,523 QC-retained animals, five with unresolved environments and thirteen in groups smaller than three remain outside the final panel. The historical 1,484-animal regional pilot and 79,195-record preflight remain archived references; their outputs are not final-panel results.
 
 Three association methods each run with the first 3, 5 or 10 of the same SV PCs. RDA and partial rank correlation operate on group allele frequencies. LFMM2 uses complete observed individual dosage columns, jointly models the environmental predictors and fixes the latent dimension at K=5. The pilot PCs come from the 10 Mb window. The prediction workflow uses leave-one-spatial-block-out evaluation with grouped inner tuning and training-only feature preprocessing. The reference run is a regional reproducibility check.
 

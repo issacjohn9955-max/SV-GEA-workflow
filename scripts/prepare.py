@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from design_diagnostics import diagnose, write_diagnostics
+from panel_contract import verify_lock
 
 PCS = [3, 5, 10]
 MARKER_BATCH = 2048
@@ -59,6 +60,7 @@ def load_config(path):
         type(ml['marker_cap']) is not int or ml['marker_cap'] < 1 or
         not ml['alphas'] or not all(np.isfinite(a) and a > 0 for a in ml['alphas'])):
         raise ValueError('Invalid nested ML settings.')
+    verify_lock(config, path)
     return config
 
 

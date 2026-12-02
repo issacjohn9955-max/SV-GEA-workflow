@@ -1,0 +1,10 @@
+{
+  "panel_id": "chicken_sv_gea_1505_20261202",
+  "status": "FROZEN",
+  "config": "final_panel/run.json",
+  "manifest": "final_panel/manifest.json",
+  "manifest_sha256": "f9aac4f7f103ac26b3a8a297a0b5612a369cc46f9ab523cf59718d80b026ca7d",
+  "samples": 1505,
+  "groups": 84,
+  "records": 79200
+}

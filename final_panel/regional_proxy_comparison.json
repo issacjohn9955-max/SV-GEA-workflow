@@ -1,0 +1,112 @@
+[
+  {
+    "group": "Belgium_KV_candidate_region",
+    "points": [
+      "Hasselt",
+      "Genk",
+      "Meeuwen"
+    ],
+    "variables": {
+      "BIO3": {
+        "min": 34.72820281982422,
+        "max": 36.71580505371094,
+        "relative_range": 0.056112322142655185
+      },
+      "BIO15": {
+        "min": 12.571892738342285,
+        "max": 13.32762336730957,
+        "relative_range": 0.058607000536389516
+      },
+      "BIO18": {
+        "min": 207.0,
+        "max": 225.0,
+        "relative_range": 0.08256880733944955
+      },
+      "wind_m_s": {
+        "min": 3.6204166412353516,
+        "max": 3.7066667079925537,
+        "relative_range": 0.023471712254802178
+      },
+      "srad_W_m2": {
+        "min": 115.09066358024691,
+        "max": 115.3684413580247,
+        "relative_range": 0.002410633572536702
+      }
+    },
+    "all_within_10percent": true,
+    "max_distance_km": 22.65980253025264
+  },
+  {
+    "group": "Java_candidates",
+    "points": [
+      "Madiun",
+      "Cipanas_Cianjur_candidate",
+      "Banten_province_candidate"
+    ],
+    "variables": {
+      "BIO3": {
+        "min": 75.65478515625,
+        "max": 82.09532165527344,
+        "relative_range": 0.08111207483909923
+      },
+      "BIO15": {
+        "min": 23.48447608947754,
+        "max": 67.60367584228516,
+        "relative_range": 1.0457756570086771
+      },
+      "BIO18": {
+        "min": 307.0,
+        "max": 849.0,
+        "relative_range": 0.8571428571428571
+      },
+      "wind_m_s": {
+        "min": 1.3695833285649617,
+        "max": 1.5266666809717815,
+        "relative_range": 0.10852669816906031
+      },
+      "srad_W_m2": {
+        "min": 188.56385030864195,
+        "max": 216.00405092592592,
+        "relative_range": 0.13593686540896543
+      }
+    },
+    "all_within_10percent": false,
+    "max_distance_km": 605.2028919567776
+  },
+  {
+    "group": "Sumatra_candidates",
+    "points": [
+      "Solok",
+      "OganKomeringIlir"
+    ],
+    "variables": {
+      "BIO3": {
+        "min": 85.85054779052734,
+        "max": 89.60552215576172,
+        "relative_range": 0.042802444696086656
+      },
+      "BIO15": {
+        "min": 33.9797248840332,
+        "max": 42.733734130859375,
+        "relative_range": 0.2282261642022095
+      },
+      "BIO18": {
+        "min": 567.0,
+        "max": 666.0,
+        "relative_range": 0.16058394160583941
+      },
+      "wind_m_s": {
+        "min": 1.29025000333786,
+        "max": 1.4767500062783558,
+        "relative_range": 0.13480303743574137
+      },
+      "srad_W_m2": {
+        "min": 176.0426311728395,
+        "max": 198.02469135802465,
+        "relative_range": 0.117529967795417
+      }
+    },
+    "all_within_10percent": false,
+    "max_distance_km": 550.9271701666681
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "final_samples": 1505,
+  "environment_groups": 84,
+  "spatial_blocks": 34,
+  "missing_numeric": 0,
+  "duplicate_sample_ids": 0,
+  "min_samples_per_group": 4,
+  "all_five_variables_preserved": true,
+  "climate_baseline": "WorldClim 2.1, 1970–2000, 5 arcmin",
+  "coordinate_order": "longitude,latitude; WGS84 degrees",
+  "cleaning": [
+    "从QC1523视图精确筛选已确认1505只；固定P编号，不重编号",
+    "环境、样本、组表按同一映射排序；数值字段规范为有限数值",
+    "逐个环境点重新提取27个栅格核验5变量，保留原数值精度",
+    "确认BIO3在0–100，降水、风速、辐射非负；无缺值、无矛盾同坐标环境值",
+    "保留区域代理依据及剩余定位不确定性；未按异常值删样本或插补环境",
+    "相关矩阵及组等权气候VIF仅供诊断，未据此删除既定5个环境变量"
+  ],
+  "upstream_added_proxies": 30,
+  "newly_included_in_final": 21,
+  "upstream_proxy_samples_not_in_final_due_to_group_size": 9,
+  "private_identifier_mapping_published": false,
+  "provenance_rows": 1505
+}

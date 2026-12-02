@@ -1,3 +1,5 @@
+> 当前正式输入已冻结为[1505只最终面板](../final_panel/README.md)。本页的1484只、79195位点及既有结果属于历史版本。
+
 # Observed chromosome 1 pilot
 
 - **Coordinate window:** contig `1`, VCF POS 1–10,000,000 inclusive on the delivered Jasmine SV panel. The source contig length is 196,449,156 bp. Each included record retains the source CHROM, POS, END, ID, REF and ALT.

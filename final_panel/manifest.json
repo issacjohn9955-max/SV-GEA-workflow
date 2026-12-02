@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "FROZEN",
+  "panel_id": "chicken_sv_gea_1505_20261202",
+  "frozen_at": "2026-12-02T11:38:03.715631+08:00",
+  "user_decision": "固定1505只为最终后续分析面板",
+  "samples": 1505,
+  "groups": 84,
+  "spatial_blocks": 34,
+  "records": 79200,
+  "GT_fields_verified": 119196000,
+  "environment_variables": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad"
+  ],
+  "model_inputs": {
+    "genotype": "genotypes.gt.bcf",
+    "samples": "samples.tsv",
+    "groups": "groups.tsv"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 3343,
+      "sha256": "ec502dd9b31a14bad495521aba02aff43108cded31031bf413a74874124c9929"
+    },
+    "climate_validation.json": {
+      "bytes": 409,
+      "sha256": "5f05b3e4bb20132648f121219396a039f6343129d3a77e2dd79361309b0c8ebe"
+    },
+    "environment.tsv": {
+      "bytes": 138829,
+      "sha256": "db17e2883d3f245f4077a60f0bff88dd1557bd206453fd3f77bc79302a78aecd"
+    },
+    "environment_cleaning.json": {
+      "bytes": 1118,
+      "sha256": "ac4f8ea97c1505231c4bb682140537977d25012f112909b081798ce171ad477e"
+    },
+    "environment_correlations.tsv": {
+      "bytes": 479,
+      "sha256": "bc2da3e2a0b2ae53d382e1fbff35285d3f42224513c7b842587164fff6fa6c9c"
+    },
+    "environment_dictionary.tsv": {
+      "bytes": 546,
+      "sha256": "6ad2c56070f511c2fde85ae4cb9a279e4d4b4de4faa1f955b876eca49e77299e"
+    },
+    "environment_group_summary.tsv": {
+      "bytes": 708,
+      "sha256": "9710144e20cbb484a73b792331cb4bcb3bc211771d4011cac8458b96423c6852"
+    },
+    "environment_provenance.tsv": {
+      "bytes": 328468,
+      "sha256": "900040f64b668c69cde2e337b22d87d49090146629a8f3e6e6ee9cae3481cb48"
+    },
+    "genotype_validation.json": {
+      "bytes": 386,
+      "sha256": "349e603b2196afeb85e3ae878468c04263521fdb52aa49b3e5c35ff0b909df0c"
+    },
+    "genotypes.gt.bcf": {
+      "bytes": 46851591,
+      "sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7"
+    },
+    "genotypes.gt.bcf.csi": {
+      "bytes": 242015,
+      "sha256": "6f2407d7e0de3a2425f292669101124218d51d517716a21cf16c7c00676519ef"
+    },
+    "groups.tsv": {
+      "bytes": 7611,
+      "sha256": "ab381ae38c5069a498dc5ab8006d57c1063f778e32371e3600452a3ccb95ff1e"
+    },
+    "regional_proxy_comparison.json": {
+      "bytes": 2736,
+      "sha256": "c98c248536ff8ef7948771cf53b3a25bea2f86aaa1c5a97e5386aa5fa59b826f"
+    },
+    "run.json": {
+      "bytes": 722,
+      "sha256": "61920e2692895785bb9172f282ee93bc30b23c6a1020d9288dee8bf6f6ba94a7"
+    },
+    "samples.tsv": {
+      "bytes": 16568,
+      "sha256": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4"
+    }
+  },
+  "qc_retained_archive": 1523,
+  "not_in_final_from_qc": {
+    "unresolved_environment": 5,
+    "environment_group_below3": 13
+  },
+  "genotype_imputation": false,
+  "new_site_filters": false,
+  "environment_GPS_claim": false,
+  "historical_pilot_is_final_panel_result": false
+}
