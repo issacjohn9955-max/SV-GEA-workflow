@@ -1,0 +1,12 @@
+{
+  "panel": "chicken_sv_gea_1505_20261202",
+  "cohort": "gea",
+  "individuals": 1505,
+  "original_labels": 90,
+  "normalized_labels": 86,
+  "frozen_records": 79200,
+  "geographic_points": 84,
+  "mapped": 1505,
+  "unmapped": 0,
+  "mixed_points": 0
+}
