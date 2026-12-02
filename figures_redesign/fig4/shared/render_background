@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Detach the batch and optionally open a read-only tmux status board.
+set -euo pipefail
+FIG4_SHARED=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+mode=${1:-}
+state=${FIG4_STATE:-"${TMPDIR:-/tmp}/fig4-render-$(id -u)"}
+mkdir -p "$state"
+if [[ "$mode" != worker ]]; then
+    setsid --fork nohup "$FIG4_SHARED/render_background" worker "$@" >> "$state/render.log" 2>&1 </dev/null
+    if command -v tmux >/dev/null && ! tmux has-session -t fig4-progress 2>/dev/null; then
+        printf -v board '%q %q' "$FIG4_SHARED/render_status" "$state"
+        tmux new-session -d -s fig4-progress "watch -n 3 $board"
+    fi
+    exit
+fi
+shift
+exec 9>"$state/lock"
+flock -n 9 || { printf 'A Fig. 4 renderer is already running.\n' >&2; exit 1; }
+rm -f "$state"/*.state
+failed=0
+max_try=3
+retry_seconds=15
+stamp() { TZ=Asia/Shanghai date '+%F %T %Z'; }
+for panel in "$FIG4_SHARED"/../fig4?_*; do
+    name=$(basename "$panel")
+    for (( attempt=1; attempt<=max_try; attempt++ )); do
+        printf 'running %s/%s\n' "$attempt" "$max_try" > "$state/$name.state"
+        printf '[%s] %s attempt %d/%d\n' "$(stamp)" "$name" "$attempt" "$max_try"
+        if timeout 10800 "${FIG4_PYTHON:-python3}" "$panel/scripts/plot.py" "$@" 2>&1 |
+            awk -W interactive '{cmd="TZ=Asia/Shanghai date +%FT%T%z"; cmd | getline now; close(cmd); print "[" now "] " $0; fflush()}'; then
+            printf 'complete\n' > "$state/$name.state"
+            break
+        fi
+        printf 'failed %s/%s\n' "$attempt" "$max_try" > "$state/$name.state"
+        if (( attempt < max_try )); then sleep "$retry_seconds"; fi
+    done
+    if [[ $(<"$state/$name.state") != complete ]]; then (( failed+=1 )); fi
+done
+printf '[%s] Render finished. Failed panels: %d.\n' "$(stamp)" "$failed"
+(( failed == 0 ))

@@ -1,0 +1,192 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "group_alleles": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "group_genotypes": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "breed_frequency": {
+        "paper": [
+          7560,
+          5028
+        ],
+        "ppt": [
+          3099,
+          2061
+        ]
+      }
+    },
+    "data_checks": {
+      "groups": 84,
+      "called": 1505
+    }
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "group_alleles": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "group_genotypes": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "breed_frequency": {
+        "paper": [
+          7560,
+          5028
+        ],
+        "ppt": [
+          3099,
+          2061
+        ]
+      }
+    },
+    "data_checks": {
+      "groups": 84,
+      "called": 1505
+    }
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "group_alleles": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "group_genotypes": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "breed_frequency": {
+        "paper": [
+          7560,
+          5028
+        ],
+        "ppt": [
+          3099,
+          2061
+        ]
+      }
+    },
+    "data_checks": {
+      "groups": 84,
+      "called": 1505
+    }
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "group_alleles": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "group_genotypes": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "breed_frequency": {
+        "paper": [
+          7560,
+          5028
+        ],
+        "ppt": [
+          3099,
+          2061
+        ]
+      }
+    },
+    "data_checks": {
+      "groups": 84,
+      "called": 1505
+    }
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "group_alleles": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "group_genotypes": {
+        "paper": [
+          7920,
+          3360
+        ],
+        "ppt": [
+          3247,
+          1377
+        ]
+      },
+      "breed_frequency": {
+        "paper": [
+          7560,
+          5028
+        ],
+        "ppt": [
+          3099,
+          2061
+        ]
+      }
+    },
+    "data_checks": {
+      "groups": 84,
+      "called": 1505
+    }
+  }
+}

@@ -1,0 +1,2 @@
+source_chrom	source	type	start	end	strand	id	parent	name	transcript	classification	method	identity	overlap_bp	annotation
+1	RepeatMasker	repeat	9861785	9862319	NA	9146	NA	CR1-F2	NA	LINE/CR1	historical copies BED	NA	164	repeatmasker

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+state=${1:-${FIG4_STATE:-"${TMPDIR:-/tmp}/fig4-render-$(id -u)"}}
+fig4_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+done_count=0
+total=0
+for panel in "$fig4_dir"/fig4?_*; do
+    name=$(basename "$panel")
+    status="not started"
+    if [[ -f "$state/$name.state" ]]; then status=$(<"$state/$name.state"); fi
+    printf '%-34s %s\n' "$name" "$status"
+    if [[ "$status" == complete ]]; then (( done_count+=1 )); fi
+    (( total+=1 ))
+done
+printf '\n%d/%d panels (%d%%)\n' "$done_count" "$total" "$((100 * done_count / total))"
+if [[ -f "$state/render.log" ]]; then tail -n 7 "$state/render.log"; fi
