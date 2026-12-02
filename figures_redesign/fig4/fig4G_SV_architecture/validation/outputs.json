@@ -1,0 +1,142 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "architecture": {
+        "paper": [
+          6540,
+          3960
+        ],
+        "ppt": [
+          2681,
+          1623
+        ]
+      },
+      "regulatory_context": {
+        "paper": [
+          6540,
+          3930
+        ],
+        "ppt": [
+          2681,
+          1611
+        ]
+      }
+    },
+    "data_checks": {
+      "deleted_bp": 354,
+      "regulatory_features_overlapping": 0
+    }
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "architecture": {
+        "paper": [
+          6540,
+          5130
+        ],
+        "ppt": [
+          2681,
+          2103
+        ]
+      },
+      "regulatory_context": {
+        "paper": [
+          6540,
+          4410
+        ],
+        "ppt": [
+          2681,
+          1808
+        ]
+      }
+    },
+    "data_checks": {
+      "deleted_bp": 33943,
+      "regulatory_features_overlapping": 36
+    }
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "architecture": {
+        "paper": [
+          6540,
+          5130
+        ],
+        "ppt": [
+          2681,
+          2103
+        ]
+      },
+      "regulatory_context": {
+        "paper": [
+          6540,
+          4410
+        ],
+        "ppt": [
+          2681,
+          1808
+        ]
+      }
+    },
+    "data_checks": {
+      "deleted_bp": 33943,
+      "regulatory_features_overlapping": 36
+    }
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "architecture": {
+        "paper": [
+          6540,
+          3960
+        ],
+        "ppt": [
+          2681,
+          1623
+        ]
+      },
+      "regulatory_context": {
+        "paper": [
+          6540,
+          3930
+        ],
+        "ppt": [
+          2681,
+          1611
+        ]
+      }
+    },
+    "data_checks": {
+      "deleted_bp": 528,
+      "regulatory_features_overlapping": 0
+    }
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "architecture": {
+        "paper": [
+          6540,
+          3960
+        ],
+        "ppt": [
+          2681,
+          1623
+        ]
+      },
+      "regulatory_context": {
+        "paper": [
+          6540,
+          3930
+        ],
+        "ppt": [
+          2681,
+          1611
+        ]
+      }
+    },
+    "data_checks": {
+      "deleted_bp": 528,
+      "regulatory_features_overlapping": 0
+    }
+  }
+}

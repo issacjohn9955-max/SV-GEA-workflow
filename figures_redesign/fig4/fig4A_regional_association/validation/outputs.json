@@ -1,0 +1,77 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "regional": {
+        "paper": [
+          6360,
+          5160
+        ],
+        "ppt": [
+          2607,
+          2115
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "regional": {
+        "paper": [
+          6360,
+          6180
+        ],
+        "ppt": [
+          2607,
+          2533
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "regional": {
+        "paper": [
+          6360,
+          6180
+        ],
+        "ppt": [
+          2607,
+          2533
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "regional": {
+        "paper": [
+          6360,
+          5160
+        ],
+        "ppt": [
+          2607,
+          2115
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "regional": {
+        "paper": [
+          6360,
+          5160
+        ],
+        "ppt": [
+          2607,
+          2115
+        ]
+      }
+    },
+    "data_checks": {}
+  }
+}

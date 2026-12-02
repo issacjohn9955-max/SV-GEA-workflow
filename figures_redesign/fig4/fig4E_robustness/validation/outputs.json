@@ -1,0 +1,127 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "lfmm_robustness": {
+        "paper": [
+          6360,
+          2700
+        ],
+        "ppt": [
+          2607,
+          1107
+        ]
+      },
+      "extended_sensitivity": {
+        "paper": [
+          5700,
+          2820
+        ],
+        "ppt": [
+          2337,
+          1156
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "lfmm_robustness": {
+        "paper": [
+          6360,
+          2700
+        ],
+        "ppt": [
+          2607,
+          1107
+        ]
+      },
+      "extended_sensitivity": {
+        "paper": [
+          5700,
+          2820
+        ],
+        "ppt": [
+          2337,
+          1156
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "lfmm_robustness": {
+        "paper": [
+          6360,
+          2700
+        ],
+        "ppt": [
+          2607,
+          1107
+        ]
+      },
+      "extended_sensitivity": {
+        "paper": [
+          5700,
+          2820
+        ],
+        "ppt": [
+          2337,
+          1156
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "lfmm_robustness": {
+        "paper": [
+          6360,
+          2700
+        ],
+        "ppt": [
+          2607,
+          1107
+        ]
+      },
+      "extended_sensitivity": {
+        "paper": [
+          5700,
+          2820
+        ],
+        "ppt": [
+          2337,
+          1156
+        ]
+      }
+    },
+    "data_checks": {}
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "lfmm_robustness": {
+        "paper": [
+          6360,
+          2700
+        ],
+        "ppt": [
+          2607,
+          1107
+        ]
+      },
+      "extended_sensitivity": {
+        "paper": [
+          5700,
+          2820
+        ],
+        "ppt": [
+          2337,
+          1156
+        ]
+      }
+    },
+    "data_checks": {}
+  }
+}

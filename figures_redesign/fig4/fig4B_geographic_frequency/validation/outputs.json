@@ -1,0 +1,142 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "relief": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      },
+      "worldclim": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      }
+    },
+    "data_checks": {
+      "worst_pie_edge_gap_pt": 0.0632974007566,
+      "maximum_pie_displacement_pt": 11.7751794754
+    }
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "relief": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      },
+      "worldclim": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      }
+    },
+    "data_checks": {
+      "worst_pie_edge_gap_pt": 0.0632974007566,
+      "maximum_pie_displacement_pt": 11.7751794754
+    }
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "relief": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      },
+      "worldclim": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      }
+    },
+    "data_checks": {
+      "worst_pie_edge_gap_pt": 0.0632974007566,
+      "maximum_pie_displacement_pt": 11.7751794754
+    }
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "relief": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      },
+      "worldclim": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      }
+    },
+    "data_checks": {
+      "worst_pie_edge_gap_pt": 0.0632974007566,
+      "maximum_pie_displacement_pt": 11.7751794754
+    }
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "relief": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      },
+      "worldclim": {
+        "paper": [
+          7380,
+          4680
+        ],
+        "ppt": [
+          3025,
+          1918
+        ]
+      }
+    },
+    "data_checks": {
+      "worst_pie_edge_gap_pt": 0.0632974007566,
+      "maximum_pie_displacement_pt": 11.7751794754
+    }
+  }
+}

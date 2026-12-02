@@ -1,0 +1,182 @@
+{
+  "SV000001443_A1__BIO18": {
+    "rendered": {
+      "ld_all": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      },
+      "ld_chinese_indigenous": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      }
+    },
+    "data_checks": {
+      "all": {
+        "ALT_columns": 10,
+        "n_people": 1505,
+        "undefined_cells": 0
+      },
+      "chinese_indigenous": {
+        "ALT_columns": 10,
+        "n_people": 1326,
+        "undefined_cells": 0
+      }
+    }
+  },
+  "SV000000026_A1__BIO15": {
+    "rendered": {
+      "ld_all": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      },
+      "ld_chinese_indigenous": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      }
+    },
+    "data_checks": {
+      "all": {
+        "ALT_columns": 26,
+        "n_people": 1505,
+        "undefined_cells": 0
+      },
+      "chinese_indigenous": {
+        "ALT_columns": 26,
+        "n_people": 1326,
+        "undefined_cells": 0
+      }
+    }
+  },
+  "SV000000026_A1__BIO3": {
+    "rendered": {
+      "ld_all": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      },
+      "ld_chinese_indigenous": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      }
+    },
+    "data_checks": {
+      "all": {
+        "ALT_columns": 26,
+        "n_people": 1505,
+        "undefined_cells": 0
+      },
+      "chinese_indigenous": {
+        "ALT_columns": 26,
+        "n_people": 1326,
+        "undefined_cells": 0
+      }
+    }
+  },
+  "SV000001444_A1__BIO15": {
+    "rendered": {
+      "ld_all": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      },
+      "ld_chinese_indigenous": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      }
+    },
+    "data_checks": {
+      "all": {
+        "ALT_columns": 8,
+        "n_people": 1505,
+        "undefined_cells": 0
+      },
+      "chinese_indigenous": {
+        "ALT_columns": 8,
+        "n_people": 1326,
+        "undefined_cells": 0
+      }
+    }
+  },
+  "SV000001444_A1__BIO18": {
+    "rendered": {
+      "ld_all": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      },
+      "ld_chinese_indigenous": {
+        "paper": [
+          6360,
+          3540
+        ],
+        "ppt": [
+          2607,
+          1451
+        ]
+      }
+    },
+    "data_checks": {
+      "all": {
+        "ALT_columns": 8,
+        "n_people": 1505,
+        "undefined_cells": 0
+      },
+      "chinese_indigenous": {
+        "ALT_columns": 8,
+        "n_people": 1326,
+        "undefined_cells": 0
+      }
+    }
+  }
+}

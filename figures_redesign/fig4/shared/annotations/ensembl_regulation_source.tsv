@@ -1,0 +1,2 @@
+file	url	bytes	sha256	assembly	chrom	RefSeq_chrom	coordinates	release	rows	license_url
+Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.regulatory_features.gff.gz	https://regulation.ensembl.org/api/annotation/v0.15/files/download/2026-08/gallus_gallus/bGalGal1.mat.broiler.GRCg7b/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.regulatory_features.gff.gz	4740531	6e9fa422fc38941cbac576a692b42d2aab9aa950ab1093df6297d191ca03dba8	GCF_016699485.2	1	NC_052532.1	1-based inclusive	2026-08	127	https://www.ensembl.org/about/articles/ensembl-content-disclaimer

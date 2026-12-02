@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# A render is a deterministic local calculation; each panel saves its own derived data.
+set -euo pipefail
+FIG4_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+FIG4_PYTHON=${FIG4_PYTHON:-python3}
+for directory in "$FIG4_DIR"/fig4?_*; do
+    "$FIG4_PYTHON" "$directory/scripts/plot.py" "$@"
+done
