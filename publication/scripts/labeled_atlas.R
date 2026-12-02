@@ -7,7 +7,7 @@ dir.create(dest,recursive=TRUE,showWarnings=FALSE)
 within <- with(d,lon >= 72 & lon <= 137 & lat >= 15 & lat <= 55)
 extent <- ifelse(!within,1L,ifelse(d$lon<106,ifelse(d$lat<32,2L,3L),
                                    ifelse(d$lat<33,4L,5L)))
-station <- jsonlite::fromJSON("figures/assets/world_countries_110m.geojson",simplifyVector=FALSE)$features
+station <- jsonlite::fromJSON("figures/shared/assets/world_countries_110m.geojson",simplifyVector=FALSE)$features
 titles <- c("Global proxy locations outside the regional inset","Southwest regional detail",
             "Western and northwestern regional detail","Southern and eastern regional detail",
             "Northern and northeastern regional detail")
@@ -62,7 +62,7 @@ for(i in selected) {
   slice <- d[extent==i,]
   folder <- file.path(dest,names[i])
   dir.create(folder,showWarnings=FALSE)
-  source_file <- file.path("publication/examples/atlas",names[i],"plot.R")
+  source_file <- file.path("figures/supplement/publication/atlas",names[i],"plot.R")
   plot_env <- new.env()
   sys.source(source_file,envir=plot_env)
   if (!identical(normalizePath(folder),normalizePath(dirname(source_file))))

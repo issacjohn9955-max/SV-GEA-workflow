@@ -1,6 +1,6 @@
 # Figure 1 独立图件
 
-按论文从队列地理分布到样本组成的顺序展示。每张图独立存放，同目录有 600 dpi PNG、PDF、SVG 和对应的 `plot.R`。整个 Figure 1 包含地图、两种选育群体数量图和两种地方鸡及其他鸡群数量图。每个队列都有论文和 PPT 两种样式。
+按论文从队列地理分布到样本组成的顺序展示。每张图独立存放，包含 600 dpi PNG、PDF、SVG。两套图件共用 [R 源码](scripts/)。整个 Figure 1 包含地图、两种选育群体数量图和两种地方鸡及其他鸡群数量图。每个队列都有论文和 PPT 两种样式。
 
 | 图件 | 冻结 GEA 论文版 | 冻结 GEA PPT 版 | QC 论文版 | QC PPT 版 |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@
 从仓库根目录运行以下命令。需要带 Cairo 的 R、`jsonlite`、`sha256sum`，以及装有 Pillow 的 Python。通过 `FIG1_PYTHON` 指定 Python 路径。可以在输出路径后追加 `gea` 或 `qc` 仅生成一个队列。
 
 ```bash
-Rscript figures/fig1/render_fig1.R figures/fig1/output
+Rscript figures/fig1/scripts/render_fig1.R runs/fig1
 (cd figures/fig1 && sha256sum -c validation/SHA256SUMS)
 ```
 

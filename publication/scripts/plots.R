@@ -43,7 +43,7 @@ draw_geo <- function(china=FALSE, blocks=FALSE) {
   limx <- if (china) c(72,137) else c(-180,180)
   limy <- if (china) c(15,55) else c(-49,69)
   plot(NA,xlim=limx,ylim=limy,xlab="Longitude",ylab="Latitude",xaxs="i",yaxs="i",asp=if(china) 1 else NA)
-  map <- jsonlite::fromJSON("figures/assets/world_countries_110m.geojson",simplifyVector=FALSE)$features
+  map <- jsonlite::fromJSON("figures/shared/assets/world_countries_110m.geojson",simplifyVector=FALSE)$features
   ring <- function(coords) {
     a <- do.call(rbind,lapply(coords,unlist))
     polygon(a[,1],a[,2],col="#EDF2F6",border="#A5B4C2",lwd=.36)
@@ -105,7 +105,7 @@ scan <- function(z,p,main) {
   points(x[selected],h[selected],pch=16,col=palette[4],cex=.73)
   ttl(paste(main,env))
 }
-panel_source <- function(id) file.path("publication/examples/panels",id,"plot.R")
+panel_source <- function(id) file.path("figures/supplement/publication/panels",id,"plot.R")
 
 draw <- function(id) {
     base()

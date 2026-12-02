@@ -1,8 +1,16 @@
 """Generate the editable project update from the figure ordering and run totals."""
 import csv
 from pathlib import Path
+import os
+import sys
 
 pub = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pub.parent))
+from figures.shared.catalog import panels
+from figures.shared.contract import APPEARANCE, FIGURES
+
+supplement = FIGURES / 'supplement/publication'
+slide_dir = pub / 'slides'
 with (pub/'scripts/panel_registry.tsv').open() as stream:
     rows = list(csv.DictReader(stream,delimiter='\t'))
 slides = [
@@ -44,15 +52,51 @@ atlas = [
     ("北部和东北地区英文名标注图", "05_north_named"),
 ]
 atlas_note = "引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。"
-assert len(notes)==len(rows)
-text=['---','title: "鸡结构变异与环境关联"','subtitle: "冻结队列 · 10 Mb试跑 · 可复用分析与制图"','date: "2026-12-02"','---','']
-for title,note in slides:
-    text += [f'## {title}','',note,'']
-for row,note in zip(rows,notes):
-    text += [f"## {row['id'][:2]} · {row['title']}",'',note,'',f"![](../examples/panels/{row['id']}/{row['id']}.png){{height=4.25in}}",'']
-for title,name in atlas:
-    text += [f'## {title}','',atlas_note,'',f'![](../examples/atlas/{name}/{name}.png){{height=4.25in}}','']
-(pub/'slides/phase_report_zh.md').write_text('\n'.join(text).rstrip()+'\n')
+current = {
+    1: {"Fig1A_map", "Fig1B_bar", "Fig1C_bar"},
+    2: {"A_bio3", "B_raincloud", "C_pearson", "D_vif", "E_extremes"},
+    3: {"Fig3B_manhattan", "Fig3C_BIO18", "Fig3D_rda_biplot",
+        "Fig3E_pc_sensitivity", "Fig3F_qq", "Fig3G_evidence"},
+}
+scopes = {
+    1: "冻结 GEA · 1,505 只 · 84 个环境组",
+    2: "冻结 GEA · 84 个环境组等权",
+    3: "Chr1:1–10 Mb pilot · Fig. 3A 与正式全基因组关联待完成",
+    4: "Chr1:1–10 Mb pilot · 主示例 SV000001443_A1 × BIO18",
+}
+main_figures = []
+for panel in panels():
+    if panel.number == 4:
+        if panel.stem.parent.name != "SV000001443_A1__BIO18":
+            continue
+        label = panel.label.split(" · ", 1)[1]
+    else:
+        if panel.stem.name not in current[panel.number]:
+            continue
+        label = panel.label
+    main_figures.append((f"Fig. {panel.number}{label.split(' · ', 1)[0]}",
+                         label.split(" · ", 1)[1], scopes[panel.number], panel.slide or panel.png))
+
+supplement_ids = {1, 2, 5, 8, 9, 10, 11, 14, 15, 17, 18, 20, 21, 22, 23}
+assert len(notes) == len(rows)
+supp_figures = [
+    (f"补充图 S{int(row['id'][:2]):02d} · {row['scope']}", row["title"], note,
+     supplement / "panels" / row["id"] / f"{row['id']}.png")
+    for row, note in zip(rows, notes) if int(row["id"][:2]) in supplement_ids
+]
+atlas_figures = [
+    ("补充图 · QC 品种地图", title, atlas_note, supplement / "atlas" / name / f"{name}.png")
+    for title, name in atlas
+]
+
+text = ['---', 'title: "鸡结构变异与环境关联"',
+        'subtitle: "冻结队列 · Chr1 前 10 Mb 试跑"', 'date: "2026-12-02"', '---', '']
+for title, note in slides:
+    text += [f"## {title}", "", note, ""]
+for section, title, note, picture_path in [*main_figures, *supp_figures, *atlas_figures]:
+    text += [f"## {section} · {title}", "", note, "",
+             f"![]({os.path.relpath(picture_path, slide_dir)}){{height=4.25in}}", ""]
+(slide_dir / "phase_report_zh.md").write_text("\n".join(text).rstrip() + "\n")
 
 # Native editable objects and one figure per slide, on a 16:9 canvas.
 import struct
@@ -82,7 +126,7 @@ def label(slide, x, y, w, h, text, size, color=NAVY, bold=False):
     paragraph = frame.paragraphs[0]
     run = paragraph.add_run()
     run.text = text
-    run.font.name = 'Noto Sans CJK SC'
+    run.font.name = APPEARANCE['slides_font']
     run.font.size = Pt(size)
     run.font.bold = bold
     run.font.color.rgb = RGBColor.from_string(color)
@@ -103,7 +147,7 @@ def frame(title, section):
     label(slide,.40,.19,11.9,.30,section,11,TEAL,True)
     label(slide,.40,.52,12.6,.60,title,28,NAVY,True)
     box(slide,.4,7.13,12.53,.016,FAINT)
-    label(slide,.40,7.16,9,.28,'鸡 SV–环境关联     1,505 只共同分析 · 10 Mb 试跑',9,SLATE)
+    label(slide,.40,7.16,9,.28,'鸡 SV–环境关联     阶段汇报',9,SLATE)
     label(slide,12.35,7.16,.55,.28,str(len(deck.slides)),9,SLATE)
     return slide
 
@@ -118,14 +162,8 @@ for index,(title,note) in enumerate(slides,1):
     slide=frame(title,'分析概览')
     box(slide,.42,1.76,12.49,3.9,FAINT)
     label(slide,.77,2.08,11.66,3.0,note,24,NAVY)
-for index,(row,note) in enumerate(zip(rows,notes),1):
-    slide=frame(row['title'],f'分析主题 {row["section"]}  ·  独立图 {index:02d}')
-    picture(slide,pub/'examples/panels'/row['id']/f"{row['id']}.png",.38,1.30,8.87,5.7)
-    box(slide,9.48,1.51,3.35,4.05,FAINT)
-    label(slide,9.72,1.77,2.89,.48,'读图说明',17,TEAL,True)
-    label(slide,9.72,2.39,2.88,2.86,note,17,NAVY)
-for title,name in atlas:
-    slide=frame(title,'补充地图')
-    label(slide,.42,1.11,12.4,.46,atlas_note,13,SLATE)
-    picture(slide,pub/'examples/atlas'/name/f'{name}.png',.40,1.62,12.50,5.38)
-deck.save(pub/'slides/phase_report_zh.pptx')
+for section, title, note, picture_path in [*main_figures, *supp_figures, *atlas_figures]:
+    slide = frame(title, section)
+    label(slide, .42, 1.11, 12.4, .46, note, 13, SLATE)
+    picture(slide, picture_path, .40, 1.62, 12.50, 5.38)
+deck.save(slide_dir / "phase_report_zh.pptx")

@@ -1,8 +1,8 @@
 # 论文图组、示范论文和阶段汇报
 
-本目录使用最终 1,505 只分析面板的 chr1:1–10 Mb 实测模型结果。**图 1 的构成分母为 1,523 只分型审核保留个体**，其中 1,518 只有气候代理，1,505 只进入关联和预测。地图只落有已记录代理点的位置。地图编号贯穿中外地图和品种名录，一点多品种时使用并列编号。详细读图时可直接查 [编号、英文名、点位和只数](examples/panels/map_key.tsv)；来自登记表的中文名称和英文显示名见[登记对照](examples/panels/breed_registry.tsv)。84 个最终分析环境组不同于用于全体概述的所有已审核代理点。
+论文和汇报使用[现行 Fig. 1–4](../figures_current/)。Fig. 1–2 描述冻结 GEA 样本与环境。Fig. 3–4 为 1,505 只的 Chr1:1–10 Mb pilot。补充 QC 图使用 1,523 只分型审核保留个体，其中 1,518 只有气候代理。地图只落有已记录代理点的位置。地图编号贯穿中外地图和品种名录，一点多品种时使用并列编号。详细读图时可直接查 [编号、英文名、点位和只数](../figures/supplement/publication/panels/map_key.tsv)；来自登记表的中文名称和英文显示名见[登记对照](../figures/supplement/publication/panels/breed_registry.tsv)。84 个最终分析环境组不同于用于全体概述的所有已审核代理点。
 
-补充的[英文全名地图集](examples/atlas/)用五张带引线的放大图标记全部有坐标的品种—代理点组合。跨图分配见[地图集索引](examples/atlas/named_atlas_index.tsv)。
+补充的[英文全名地图集](../figures/supplement/publication/atlas/)用五张带引线的放大图标记全部有坐标的品种—代理点组合。跨图分配见[地图集索引](../figures/supplement/publication/atlas/named_atlas_index.tsv)。
 
 ## 展示分类
 
@@ -10,13 +10,13 @@
 
 | 主题 | 单图内容 | 文件夹示例 |
 | --- | --- | --- |
-| 队列与地理 | 入组、分类数量、世界、中国与邻近区域、品种名录 | [品种分类数量](examples/panels/02_categories/) · [中国代理点](examples/panels/04_china/) |
-| 环境与结构诊断 | 气候分布、相关、SV PCA、位点可用性、VIF | [SV PCA](examples/panels/08_pca/) |
-| 单变量与潜因子 | 偏秩、LFMM2、Q–Q、K 敏感性、单／联合模型 | [LFMM2 扫描](examples/panels/12_lfmm/) |
-| 多变量与证据交集 | RDA 排序、整体置换、轴门控、可检验分母 | [RDA 排序](examples/panels/16_rda/) |
-| 空间预测 | 核岭、留出预测、空间区块、随机森林 | [核岭预测](examples/panels/20_ml/) |
+| 队列与地理 | 入组、分类数量、世界、中国与邻近区域、品种名录 | [品种分类数量](../figures/supplement/publication/panels/02_categories/) · [中国代理点](../figures/supplement/publication/panels/04_china/) |
+| 环境与结构诊断 | 气候分布、相关、SV PCA、位点可用性、VIF | [SV PCA](../figures/supplement/publication/panels/08_pca/) |
+| 单变量与潜因子 | 偏秩、LFMM2、Q–Q、K 敏感性、单／联合模型 | [LFMM2 扫描](../figures/supplement/publication/panels/12_lfmm/) |
+| 多变量与证据交集 | RDA 排序、整体置换、轴门控、可检验分母 | [RDA 排序](../figures/supplement/publication/panels/16_rda/) |
+| 空间预测 | 核岭、留出预测、空间区块、随机森林 | [核岭预测](../figures/supplement/publication/panels/20_ml/) |
 
-[23 张独立图](examples/panels/)与[5 张命名地图](examples/atlas/)按 **一图一文件夹** 保存。每个图文件夹包含同名 `PNG`、`SVG`、`PDF` 和 `plot.R`。品种及环境组对照表可从图集根目录打开。
+[23 张独立图](../figures/supplement/publication/panels/)与[5 张命名地图](../figures/supplement/publication/atlas/)按 **一图一文件夹** 保存。每个图文件夹包含同名 `PNG`、`SVG`、`PDF` 和 `plot.R`。品种及环境组对照表可从图集根目录打开。
 
 ### 入口和文件接口
 
@@ -26,13 +26,13 @@ bash status.sh runs/extended_pc3
 bash publication/render_all.sh final_panel_pilot/results runs/extended_pc3 runs/publication
 ```
 
-直接复建随附的实测样例时，使用 `bash publication/render_all.sh final_panel_pilot/results publication/examples/extension runs/publication`。该目录保留样例渲染所需的扩展结果、空间留出预测和敏感性依据。
+直接复建随附的实测样例时，使用 `bash publication/render_all.sh final_panel_pilot/results figures/supplement/publication/extension runs/publication`。该目录保留样例渲染所需的扩展结果、空间留出预测和敏感性依据。
 
 只重画某张独立图时，在命令末尾加上图的 ID。
 
 ```bash
-bash publication/render_panels.sh final_panel_pilot/results publication/examples/extension runs/single 02_categories
-bash publication/render_atlas.sh publication/examples/panels/map_key.tsv runs/single 04_east_south_named
+bash publication/render_panels.sh final_panel_pilot/results figures/supplement/publication/extension runs/single 02_categories
+bash publication/render_atlas.sh figures/supplement/publication/panels/map_key.tsv runs/single 04_east_south_named
 ```
 
 每个图的 `plot.R` 保存对应绘图函数。面板共用 [R 输入、主题和输出设置](scripts/plots.R)，命名地图共用 [R 地图绘制函数](scripts/labeled_atlas.R)。R 依赖 jsonlite 和 Cairo，使用 `SV_RSCRIPT` 可指定解释器。图中文字使用英文。
@@ -41,9 +41,9 @@ bash publication/render_atlas.sh publication/examples/panels/map_key.tsv runs/si
 
 ### 论文和汇报
 
-- [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)插入 12 张独立实测示例图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
+- [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)插入现行主图和独立编号的补充图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
 - [示范论文参考文献](manuscript/references/README.md)汇总正文引用与本地阅读库，并附 DOI、BibTeX 和逐篇许可。
-- [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用全部 23 张独立图和五张英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
+- [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用现行主图、选定补充诊断和五张 QC 英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
 - 替换文稿引用的示例图后运行 `bash publication/build_documents.sh`，使用 Pandoc 重建 Word，并由 Python 的 python-pptx 重建 16:9 PowerPoint。替换图时同步更新摘要、统计值、方法设置和图注。结果稿当前对应 10 Mb，正式全范围结果仍待运行。
 
 ### 构图来源

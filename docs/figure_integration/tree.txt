@@ -1,0 +1,46 @@
+SV-GEA-workflow/
+├── figures_current/                  # GitHub 索引及成品清单
+│   ├── fig1/README.md
+│   ├── fig2/README.md
+│   ├── fig3/README.md
+│   ├── fig4/README.md
+│   └── manifest.tsv
+├── figures/
+│   ├── fig1/  # 冻结 GEA 与独立 QC
+│   │   └── data/ scripts/ output/{gea,qc}/ validation/
+│   ├── fig2/  # 84 组等权气候
+│   │   └── data/ scripts/ output/ validation/
+│   ├── fig3/  # Chr1 10 Mb，正式关联待完成
+│   │   └── data/pilot/ scripts/ output/{pilot,formal}/ validation/
+│   ├── fig4/  # Chr1 10 Mb，正式精细分析待完成
+│   │   ├── data/ scripts/ validation/
+│   │   ├── fig4A_regional_association/
+│   │   ├── fig4B_geographic_frequency/
+│   │   ├── fig4C_environmental_gradient/
+│   │   ├── fig4D_population_frequency/
+│   │   ├── fig4E_robustness/
+│   │   ├── fig4F_local_LD/
+│   │   └── fig4G_SV_architecture/
+│   │       # 各子面板有 data/ scripts/ output/{pilot,genome_wide}/ validation/
+│   ├── fig5/  # 预留
+│   │   └── README.md
+│   ├── shared/  # 共用库、数据接口与制图资产
+│   │   └── assets/ appearance.json catalog.py contract.py core.py extended.py sv_gea.mplstyle
+│   ├── supplement/  # 保留图型及补充诊断
+│   │   └── publication/{panels,atlas,extension}/ example_inputs/ extension_gallery.pdf legacy_index.tsv
+│   ├── build_gallery.py
+│   ├── render_main.py
+│   └── render.py
+├── final_panel/  # 冻结 1,505 只、79,200 条 SV 记录及环境证据
+├── final_panel_pilot/  # 1,505 只 Chr1:1–10 Mb 输入与 12 阶段实测归档
+├── pilot/  # 1,484 只历史实测试跑
+├── extended/  # 扩展统计工作流
+├── audit/  # 样本与环境审核
+├── preflight/  # 历史全面板预检
+├── publication/  # 论文、PPT、生成脚本和补充图入口
+├── docs/  # 项目文档和 figure_integration/ 审计
+├── scripts/  # 工作流及统计模型
+├── tests/  # 验收与复现检查
+├── example/  # 模拟流程示例
+├── configs/  # 配置模板
+└── README.md

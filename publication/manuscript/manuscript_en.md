@@ -29,7 +29,7 @@ The analysis uses previously generated genotypes. Before submission, insert the 
 
 ### Cohort and environments
 
-The inventory comprised 1,757 records. The genotype-quality review retained 1,523 animals. Of these, 1,518 had a complete environmental proxy, although 13 animals belonged to groups below the shared minimum-size rule. The remaining five lacked an accepted environmental assignment. The common analysis cohort therefore included 1,505 individuals across 84 proxy locations. The presentation categories in Figure 2 organize registry records by named breed and broad geographic or breeding class. Coded lines without resolved names retain their registry codes. Proxy locations were based on documented breed or regional provenance. The workflow records stated precision, evidence and uncertainty separately from numeric raster verification.
+The inventory comprised 1,757 records. The genotype-quality review retained 1,523 animals. Of these, 1,518 had a complete environmental proxy, although 13 animals belonged to groups below the shared minimum-size rule. The remaining five lacked an accepted environmental assignment. The common analysis cohort therefore included 1,505 individuals across 84 proxy locations. Figure 1 organizes the 1,505 frozen GEA samples by named breed and broad geographic or breeding class. Supplementary Figures S01 and S02 describe the preceding quality-control cohort. Coded lines without resolved names retain their registry codes. Proxy locations were based on documented breed or regional provenance. The workflow records stated precision, evidence and uncertainty separately from numeric raster verification.
 
 Isothermality (BIO3), precipitation seasonality (BIO15), precipitation of the warmest quarter (BIO18), annual mean wind speed, and annual mean solar radiation were extracted from WorldClim 2.1 climate normals for 1970–2000 at 5 arcmin resolution (Fick and Hijmans, 2017). Wind and solar radiation were calculated from monthly values, with solar radiation converted to W/m². The climate table is supplied as a location-level design and a separately audited individual join. Spatial blocks used a fixed 5-degree grid.
 
@@ -53,15 +53,15 @@ We predicted location-level regional climate using a mean baseline and models su
 
 ### Cohort and data validation
 
-The 1,505 analysis samples linked one to one to the BCF columns and to the individual environment table. All 84 representative locations had independently verified values for the five climates. The full frozen genotype panel contained 79,200 SV graph records; the analyses reported here used only the 1,452 chromosome 1 records in the pilot window. The genotype eligibility counts, breed categories, and world proxy locations are shown in Figures 1–3. Group-level climate distributions, the window PCA, and observed allele eligibility are shown in Figures 4–6. There were 1,441 variable columns for PCA, 848 complete variable columns for LFMM2, and 1,301 complete variable group-frequency columns for RDA.
+The 1,505 analysis samples linked one to one to the BCF columns and to the individual environment table. All 84 representative locations had independently verified values for the five climates. The full frozen genotype panel contained 79,200 SV graph records; the analyses reported here used only the 1,452 chromosome 1 records in the pilot window. Figures 1 and 2 show cohort composition, proxy locations and equally weighted group-level climate summaries. Supplementary Figures S08 and S09 show window PCA and ALT testability. There were 1,441 variable columns for PCA, 848 complete variable columns for LFMM2, and 1,301 complete variable group-frequency columns for RDA.
 
 ### Association and model sensitivity
 
-The overall partial RDA permutation P values were 0.160, 0.085 and 0.105 for PC3, PC5 and PC10, respectively. The global gate consequently yielded no exploratory RDA loading candidates in the pilot. The joint LFMM2 fit returned 13, 12 and 7 significant allele–environment rows at these specifications. Rows can include repeated alleles across climates. Genomic-control factors ranged approximately from 1.62 to 2.99. Figures 7 and 8 show the dependence of the screening count on latent dimensionality and the difference between single and joint environment effects for the demonstration climate. Figures 9 and 10 show the RDA global screening test and the common tested denominators.
+The overall partial RDA permutation P values were 0.160, 0.085 and 0.105 for PC3, PC5 and PC10, respectively. The global gate consequently yielded no exploratory RDA loading candidates in the pilot. The joint LFMM2 fit returned 13, 12 and 7 significant allele–environment rows at these specifications. Rows can include repeated alleles across climates. Genomic-control factors ranged approximately from 1.62 to 2.99. Supplementary Figures S14 and S15 show discovery counts across latent dimensions and compare joint and single-environment effects. Supplementary Figures S17 and S18 show the blocked RDA tests and axis gates. Figure 3B–G shows the Chr1 pilot association scans, matched statistics, ordination, sensitivity, calibration and evidence counts. Figure 4 illustrates regional context for pilot candidates, with SV000001443_A1 × BIO18 as the detailed example. Fig. 3A and genome-wide association and fine-scale panels remain pending.
 
 ### Spatial prediction
 
-In the 84-group isothermality analysis, the geography-plus-SV ridge model produced MAE 4.44 and pooled held-out R² 0.683. The corresponding mean, geographic and SV-only baselines returned MAE 8.53, 5.57 and 6.68. Figure 11 shows model-specific held-out isothermality error. The random forest provides a nonlinear benchmark under the same outer spatial partition (Figure 12); inner search and feature budgets are algorithm-specific.
+In the 84-group isothermality analysis, the geography-plus-SV ridge model produced MAE 4.44 and pooled held-out R² 0.683. The corresponding mean, geographic and SV-only baselines returned MAE 8.53, 5.57 and 6.68. Supplementary Figure S20 shows model-specific held-out isothermality error. The random forest provides a nonlinear benchmark under the same outer spatial partition (Supplementary Figure S23); inner search and feature budgets are algorithm-specific.
 
 ## DISCUSSION
 
@@ -103,26 +103,68 @@ Zhao, X., et al. 2025. Genome-environment association analysis reveals climate-d
 
 ## FIGURE LEGENDS AND FIGURES
 
-![Figure 1. Genotype eligibility, climate linkage and common analysis counts across the curated inventory.](../examples/panels/01_cohort/01_cohort.png){width=6.5in}
+Figures 1–2 describe the frozen cohort. Figures 3B–G and 4A–G show the Chr1 pilot. [Complete panel gallery](../../figures_current/README.md).
 
-![Figure 2. Counts by breed presentation category. Entries with unresolved expansion retain their registry codes.](../examples/panels/02_categories/02_categories.png){width=6.5in}
+![Figure 1A. Global and Asian locations of the 84 representative environmental points for the frozen 1,505-chicken panel.](../../figures/fig1/output/gea/paper/Fig1A/Fig1A_map.png){width=6.5in}
 
-![Figure 3. Recorded regional climate proxy points. The labels cross-reference the numbered breed roster in the figure library.](../examples/panels/03_world/03_world.png){width=6.5in}
+![Figure 1B. Selected breed counts within the frozen GEA panel.](../../figures/fig1/output/gea/paper/Fig1B_bar/Fig1B_bar.png){width=6.5in}
 
-![Figure 4. Standardized distributions across the 84 representative climate locations.](../examples/panels/06_climate/06_climate.png){width=6.5in}
+![Figure 1C. Chinese indigenous breeds, junglefowl taxa and other domestic breeds in the frozen GEA panel.](../../figures/fig1/output/gea/paper/Fig1C_bar/Fig1C_bar.png){width=6.5in}
 
-![Figure 5. Individual SV principal components from the chromosome 1 10 Mb window, colored by isothermality.](../examples/panels/08_pca/08_pca.png){width=6.5in}
+![Figure 2A. WorldClim 2.1 isothermality and the 84 environmental proxy points. The other four climate maps are indexed in the gallery.](../../figures/fig2/output/A_bio3.png){width=6.5in}
 
-![Figure 6. Numbers of alternative-allele columns available for PCA, LFMM2 and partial redundancy analysis (RDA).](../examples/panels/09_callability/09_callability.png){width=6.5in}
+![Figure 2B. Distributions of the five climate variables in their original units, with equal weight per environmental group.](../../figures/fig2/output/B_raincloud.png){width=6.5in}
 
-![Figure 7. Number of joint LFMM2 isothermality discoveries under K = 3, 5 or 10 on the same PC3 cohort and observed dose matrix.](../examples/panels/14_k/14_k.png){width=6.5in}
+![Figure 2C. Pearson correlations across the 84 environmental groups.](../../figures/fig2/output/C_pearson.png){width=6.5in}
 
-![Figure 8. Matched joint and single-environment LFMM2 standardized effect estimates for isothermality at PC3 and K = 5.](../examples/panels/15_paired/15_paired.png){width=6.5in}
+![Figure 2D. Climate-only variance inflation factors.](../../figures/fig2/output/D_vif.png){width=6.5in}
 
-![Figure 9. Partial RDA overall permutation P values under three SV PC specifications.](../examples/panels/17_rda_tests/17_rda_tests.png){width=6.5in}
+![Figure 2E. Three highest and three lowest group values per climate variable.](../../figures/fig2/output/E_extremes.png){width=6.5in}
 
-![Figure 10. Climate-specific test denominators for partial rank and LFMM2 and their overlap.](../examples/panels/19_support/19_support.png){width=6.5in}
+![Figure 3B. Chr1 pilot PC3 LFMM2 associations, with per-environment BH q ≤ 0.05 highlighted.](../../figures/fig3/output/pilot/Fig3B_manhattan.png){width=6.5in}
 
-![Figure 11. Spatially held-out isothermality mean absolute error across the mean, geographic, SV and combined kernel ridge benchmarks.](../examples/panels/20_ml/20_ml.png){width=6.5in}
+![Figure 3C. Chr1 pilot statistics matched by ALT locus and climate. BIO18 is shown here.](../../figures/fig3/output/pilot/Fig3C_BIO18.png){width=6.5in}
 
-![Figure 12. Spatially held-out isothermality mean absolute error for the forest benchmark, using the same outer spatial blocks.](../examples/panels/23_forest/23_forest.png){width=6.5in}
+![Figure 3D. Chr1 pilot PC3 partial RDA ordination. The blocked overall permutation P value is 0.160.](../../figures/fig3/output/pilot/Fig3D_rda_biplot.png){width=6.5in}
+
+![Figure 3E. Chr1 pilot overlap of significant ALT–environment pairs across the three PC specifications.](../../figures/fig3/output/pilot/Fig3E_pc_sensitivity.png){width=6.5in}
+
+![Figure 3F. Chr1 pilot observed and expected LFMM2 probabilities before and after genomic-control adjustment.](../../figures/fig3/output/pilot/Fig3F_qq.png){width=6.5in}
+
+![Figure 3G. Chr1 pilot tested and significant ALT loci, with joint support evaluated only in the common tested set.](../../figures/fig3/output/pilot/Fig3G_evidence.png){width=6.5in}
+
+![Figure 4A. Chr1 pilot, SV000001443_A1 × BIO18. Regional LFMM2 association and nearby gene context.](../../figures/fig4/fig4A_regional_association/output/pilot/SV000001443_A1__BIO18/regional.png){width=6.5in}
+
+![Figure 4B. Chr1 pilot, SV000001443_A1 × BIO18. Observed ALT composition across environmental proxy groups over WorldClim BIO18.](../../figures/fig4/fig4B_geographic_frequency/output/pilot/SV000001443_A1__BIO18/worldclim.png){width=6.5in}
+
+![Figure 4C. Chr1 pilot, SV000001443_A1 × BIO18. Partial rank residuals and the archived sensitivity estimates.](../../figures/fig4/fig4C_environmental_gradient/output/pilot/SV000001443_A1__BIO18/partial_rank.png){width=6.5in}
+
+![Figure 4D. Chr1 pilot, SV000001443_A1 × BIO18. Observed ALT frequency by audited breed grouping.](../../figures/fig4/fig4D_population_frequency/output/pilot/SV000001443_A1__BIO18/breed_frequency.png){width=6.5in}
+
+![Figure 4E. Chr1 pilot, SV000001443_A1 × BIO18. Conditional LFMM2 effect and test calibration across PC adjustments.](../../figures/fig4/fig4E_robustness/output/pilot/SV000001443_A1__BIO18/lfmm_robustness.png){width=6.5in}
+
+![Figure 4F. Chr1 pilot, SV000001443_A1 × BIO18. Local ALT-dosage linkage disequilibrium in the full pilot cohort.](../../figures/fig4/fig4F_local_LD/output/pilot/SV000001443_A1__BIO18/ld_all.png){width=6.5in}
+
+![Figure 4G. Chr1 pilot, SV000001443_A1 × BIO18. Breakpoint and nearby regulatory annotation evidence.](../../figures/fig4/fig4G_SV_architecture/output/pilot/SV000001443_A1__BIO18/regulatory_context.png){width=6.5in}
+
+## SUPPLEMENTARY FIGURES
+
+![Supplementary Figure S01. Genotype eligibility, climate linkage and common analysis counts across the curated inventory.](../../figures/supplement/publication/panels/01_cohort/01_cohort.png){width=6.5in}
+
+![Supplementary Figure S08. Individual SV principal components from the chromosome 1 10 Mb window, colored by isothermality.](../../figures/supplement/publication/panels/08_pca/08_pca.png){width=6.5in}
+
+![Supplementary Figure S09. Numbers of alternative-allele columns available for PCA, LFMM2 and partial redundancy analysis (RDA).](../../figures/supplement/publication/panels/09_callability/09_callability.png){width=6.5in}
+
+![Supplementary Figure S14. Number of joint LFMM2 isothermality discoveries under K = 3, 5 or 10 on the same PC3 cohort and observed dose matrix.](../../figures/supplement/publication/panels/14_k/14_k.png){width=6.5in}
+
+![Supplementary Figure S15. Matched joint and single-environment LFMM2 standardized effect estimates for isothermality at PC3 and K = 5.](../../figures/supplement/publication/panels/15_paired/15_paired.png){width=6.5in}
+
+![Supplementary Figure S17. Partial RDA overall permutation P values under three SV PC specifications.](../../figures/supplement/publication/panels/17_rda_tests/17_rda_tests.png){width=6.5in}
+
+![Supplementary Figure S20. Spatially held-out isothermality mean absolute error across the mean, geographic, SV and combined kernel ridge benchmarks.](../../figures/supplement/publication/panels/20_ml/20_ml.png){width=6.5in}
+
+![Supplementary Figure S23. Spatially held-out isothermality mean absolute error for the forest benchmark, using the same outer spatial blocks.](../../figures/supplement/publication/panels/23_forest/23_forest.png){width=6.5in}
+
+![Supplementary Figure S02. QC retained samples by audited breed presentation category.](../../figures/supplement/publication/panels/02_categories/02_categories.png){width=6.5in}
+
+![Supplementary Figure S18. RDA constraint-axis tests and screening gates.](../../figures/supplement/publication/panels/18_rda_load/18_rda_load.png){width=6.5in}

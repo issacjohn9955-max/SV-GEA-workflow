@@ -1,0 +1,78 @@
+old_path_or_panel	old_scope	current_panels	decision	scientific_and_visual_comparison
+final_panel_pilot/figures/01_cohort_flow.pdf	1,505 Chr1 10 Mb pilot	Fig. 1A–C	部分覆盖，保留补充图	现行图突出冻结队列、地图与分类。旧图仍提供审核流失、组规模分布与清晰分母。
+pilot/figures/01_cohort_flow.pdf	1,484 历史 Chr1 10 Mb	Fig. 1A–C	保留独立历史结果	现行图突出冻结队列、地图与分类。旧图仍提供审核流失、组规模分布与清晰分母。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/02_origins_map.pdf	1,505 Chr1 10 Mb pilot	Fig. 1A; Fig. 2A	部分覆盖，保留归档	旧图以 BIO3着色并按人数缩放。新地图增加晕渲、亚洲细图、类别色和主要点标签。气候强度转由 Fig. 2A 表达。
+pilot/figures/02_origins_map.pdf	1,484 历史 Chr1 10 Mb	Fig. 1A; Fig. 2A	保留独立历史结果	旧图以 BIO3着色并按人数缩放。新地图增加晕渲、亚洲细图、类别色和主要点标签。气候强度转由 Fig. 2A 表达。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/03_environment.pdf	1,505 Chr1 10 Mb pilot	Fig. 2A–E	部分覆盖，保留归档	旧标准化箱图和 Spearman 图服务于相对尺度比较。新雨云保留原量纲和84个独立点，主图改用 Pearson，与 VIF 和极端组并列；Spearman 仍保存为表。
+pilot/figures/03_environment.pdf	1,484 历史 Chr1 10 Mb	Fig. 2A–E	保留独立历史结果	旧标准化箱图和 Spearman 图服务于相对尺度比较。新雨云保留原量纲和84个独立点，主图改用 Pearson，与 VIF 和极端组并列；Spearman 仍保存为表。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/04_sv_pca.pdf	1,505 Chr1 10 Mb pilot	—	保留补充图	个体 PC1–PC2、BIO3 渐变和碎石图描述群体结构。Fig. 3D 的 RDA 组得分是另一统计对象。
+pilot/figures/04_sv_pca.pdf	1,484 历史 Chr1 10 Mb	—	保留独立历史结果	个体 PC1–PC2、BIO3 渐变和碎石图描述群体结构。Fig. 3D 的 RDA 组得分是另一统计对象。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/05_callability.pdf	1,505 Chr1 10 Mb pilot	Fig. 3G	部分覆盖，保留补充图	旧图包括上游 GT 质量分布和 PCA/LFMM2/RDA 各自矩阵规模。Fig. 3G 详细区分已检验、显著及共同集合。
+pilot/figures/05_callability.pdf	1,484 历史 Chr1 10 Mb	Fig. 3G	保留独立历史结果	旧图包括上游 GT 质量分布和 PCA/LFMM2/RDA 各自矩阵规模。Fig. 3G 详细区分已检验、显著及共同集合。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/06_partial_rank_scan.pdf	1,505 Chr1 10 Mb pilot	Fig. 3C; Fig. 4A/C	部分覆盖，保留补充图	偏秩五气候全窗口扫描有独立诊断价值。新面板展示配对检验集或候选局部位置，保留方向和原一致性口径。
+pilot/figures/06_partial_rank_scan.pdf	1,484 历史 Chr1 10 Mb	Fig. 3C; Fig. 4A/C	保留独立历史结果	偏秩五气候全窗口扫描有独立诊断价值。新面板展示配对检验集或候选局部位置，保留方向和原一致性口径。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/07_lfmm_scan.pdf	1,505 Chr1 10 Mb pilot	Fig. 3B	展示更新，保留试跑归档	同口径 PC3 校准 P 和变量内 BH。五个小图改为共用纵尺度、相同 Chr1 物理横坐标和候选强调。
+pilot/figures/07_lfmm_scan.pdf	1,484 历史 Chr1 10 Mb	Fig. 3B	保留独立历史结果	同口径 PC3 校准 P 和变量内 BH。五个小图改为共用纵尺度、相同 Chr1 物理横坐标和候选强调。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/08_lfmm_qq.pdf	1,505 Chr1 10 Mb pilot	Fig. 3F	展示更新，保留试跑归档	保留期望位置和原始/校准概率；新图显式注明每气候 n 和 λ。
+pilot/figures/08_lfmm_qq.pdf	1,484 历史 Chr1 10 Mb	Fig. 3F	保留独立历史结果	保留期望位置和原始/校准概率；新图显式注明每气候 n 和 λ。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/09_pc_sensitivity.pdf	1,505 Chr1 10 Mb pilot	Fig. 3E; Fig. 4E	部分覆盖，保留补充图	新图用 UpSet 与 Jaccard 解释 LFMM2 的 locus–environment 组合，并报告候选效应。旧图的跨 PC RDA 全局 P 需独立保留。
+pilot/figures/09_pc_sensitivity.pdf	1,484 历史 Chr1 10 Mb	Fig. 3E; Fig. 4E	保留独立历史结果	新图用 UpSet 与 Jaccard 解释 LFMM2 的 locus–environment 组合，并报告候选效应。旧图的跨 PC RDA 全局 P 需独立保留。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/10_rda_ordination.pdf	1,505 Chr1 10 Mb pilot	Fig. 3D/G	部分覆盖，保留补充图	新图将同批组得分按队列分类与人数编码，保留整体检验与惯量说明。旧图各轴检验及解释率条形图仍有用途。
+pilot/figures/10_rda_ordination.pdf	1,484 历史 Chr1 10 Mb	Fig. 3D/G	保留独立历史结果	新图将同批组得分按队列分类与人数编码，保留整体检验与惯量说明。旧图各轴检验及解释率条形图仍有用途。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/11_rda_loadings.pdf	1,505 Chr1 10 Mb pilot	Fig. 3G	部分覆盖，保留补充图	新面板明确零合格轴和候选；旧图单独展示未过门控的载荷和五环境边际置换。
+pilot/figures/11_rda_loadings.pdf	1,484 历史 Chr1 10 Mb	Fig. 3G	保留独立历史结果	新面板明确零合格轴和候选；旧图单独展示未过门控的载荷和五环境边际置换。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/12_cross_method.pdf	1,505 Chr1 10 Mb pilot	Fig. 3C/G	展示更新，保留试跑归档	旧图叠加气候颜色。新展示拆为每气候匹配散点和三列证据分母，点色区分方法支持。
+pilot/figures/12_cross_method.pdf	1,484 历史 Chr1 10 Mb	Fig. 3C/G	保留独立历史结果	旧图叠加气候颜色。新展示拆为每气候匹配散点和三列证据分母，点色区分方法支持。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/13_focal_sv.pdf	1,505 Chr1 10 Mb pilot	Fig. 4A–G	部分覆盖，保留补充图	旧图的自动挑选目标及单环境/PC 的频率与残差有特定历史意义。新图给定五组交叉 PC 候选，区分观测梯度与调整后关系。
+pilot/figures/13_focal_sv.pdf	1,484 历史 Chr1 10 Mb	Fig. 4A–G	保留独立历史结果	旧图的自动挑选目标及单环境/PC 的频率与残差有特定历史意义。新图给定五组交叉 PC 候选，区分观测梯度与调整后关系。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/14_variant_catalog.pdf	1,505 Chr1 10 Mb pilot	Fig. 4A/G	部分覆盖，保留补充图	旧图的窗口 ALT 密度和长度方向汇总是全目录诊断。新图局部转向参考注释、可核对断点和调控邻域。
+pilot/figures/14_variant_catalog.pdf	1,484 历史 Chr1 10 Mb	Fig. 4A/G	保留独立历史结果	旧图的窗口 ALT 密度和长度方向汇总是全目录诊断。新图局部转向参考注释、可核对断点和调控邻域。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/15_ml_spatial_cv.pdf	1,505 Chr1 10 Mb pilot	Fig. 5 预留	保留补充图	区块外预测、配对误差与折大小是独立证据。Fig. 1–4 无预测面板。
+pilot/figures/15_ml_spatial_cv.pdf	1,484 历史 Chr1 10 Mb	Fig. 5 预留	保留独立历史结果	区块外预测、配对误差与折大小是独立证据。Fig. 1–4 无预测面板。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/16_marginal_statistics.pdf	1,505 Chr1 10 Mb pilot	Fig. 3C	展示更新，保留试跑归档	从重点环境的联合边际变为五张同版式图，匹配键显式为 ALT × 环境；新图增加支持类别。
+pilot/figures/16_marginal_statistics.pdf	1,484 历史 Chr1 10 Mb	Fig. 3C	保留独立历史结果	从重点环境的联合边际变为五张同版式图，匹配键显式为 ALT × 环境；新图增加支持类别。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+final_panel_pilot/figures/17_pc_overlap.pdf	1,505 Chr1 10 Mb pilot	Fig. 3E/G	部分覆盖，保留补充图	新图扩展 LFMM2 交集可读性并说明 RDA 门控。旧并列 RDA Jaccard 的空集合仍是归档诊断。
+pilot/figures/17_pc_overlap.pdf	1,484 历史 Chr1 10 Mb	Fig. 3E/G	保留独立历史结果	新图扩展 LFMM2 交集可读性并说明 RDA 门控。旧并列 RDA Jaccard 的空集合仍是归档诊断。 同题仅可比较分析功能，历史分母、位点及统计量仍按原刊版本。
+publication/examples/panels/01_cohort/	1,523 QC registry	Fig. 1	保留补充图	1,523→1,518→1,505 的分母流转独立于现行主图内部构成。
+publication/examples/panels/02_categories/	1,523 QC registry	Fig. 1B/C	口径变化，保留 QC	旧图有 404 未展开代码和 QC 分类色。新图第四类、地区归并和 GEA 分母均不同，图形采用分组条或环。
+publication/examples/panels/03_world/	1,523 QC registry	Fig. 1A	口径变化，保留 QC	旧图为 QC 点位、品种数字及名录联动。新晕渲图标出 GEA 主要点，符号表示人数和群体。
+publication/examples/panels/04_china/	1,523 QC registry	Fig. 1A	口径变化，保留 QC	QC 中国局部点位可单独读；新图用 GEA 亚洲细图和主要点标签。
+publication/examples/panels/05_breed_roster/	1,523 QC registry	Fig. 1B/C	保留补充图	完整 94 个登记标签及数量不能由现行 GEA 归并图重建。
+publication/examples/panels/06_climate/	1,505 Chr1 10 Mb pilot / extension	Fig. 2B	展示更新，保留补充图	旧五变量标准化箱线便于横向同尺度对照；新图原量纲、散点与密度提供值域信息。
+publication/examples/panels/07_correlation/	1,505 Chr1 10 Mb pilot / extension	Fig. 2C	展示更新，保留补充图	同为等权环境组 Pearson；新下三角空出对称半区并保持共同色尺。
+publication/examples/panels/08_pca/	1,505 Chr1 10 Mb pilot / extension	—	保留补充图	试跑个体 SV PCA，另有原图册碎石图。
+publication/examples/panels/09_callability/	1,505 Chr1 10 Mb pilot / extension	Fig. 3G	部分覆盖，保留补充图	原图列出 PCA、LFMM2 和 RDA 合格列数；现行以测试与联合集合为重点。
+publication/examples/panels/10_vif/	1,505 Chr1 10 Mb pilot / extension	Fig. 2D	不同统计对象，保留补充图	原图比较含 PC 和空间项的组级、个体级设计最大 VIF。新图只评估五个气候自变量。
+publication/examples/panels/11_rank/	1,505 Chr1 10 Mb pilot / extension	Fig. 3C; Fig. 4A/C	部分覆盖，保留补充图	旧 BIO3 偏秩窗口扫描保留全部可检验位点。新图有配对支持、候选局部信号、PC 残差对照。
+publication/examples/panels/12_lfmm/	1,505 Chr1 10 Mb pilot / extension	Fig. 3B	展示更新，保留补充图	旧 BIO3 单轨校准 P。新堆叠五气候并共享尺度和位置。
+publication/examples/panels/13_qq/	1,505 Chr1 10 Mb pilot / extension	Fig. 3F	展示更新，保留补充图	旧单环境校准后曲线。新图加入五环境、校准前曲线、λ 与分母。
+publication/examples/panels/14_k/	1,505 Chr1 10 Mb pilot / extension	Fig. 4E2	部分覆盖，保留补充图	旧图统计 BIO3 全窗口三种 K 发现数。新图是候选组合的效应和 q 对照。
+publication/examples/panels/15_paired/	1,505 Chr1 10 Mb pilot / extension	Fig. 4E2	部分覆盖，保留补充图	旧配对散点是全部匹配 BIO3 效应；新图聚焦候选，不代表整体相关模式。
+publication/examples/panels/16_rda/	1,505 Chr1 10 Mb pilot / extension	Fig. 3D	展示更新，保留补充图	同一 PC3 组级排序，新增群体分类、人数、惯量百分比、整体 P 和 R²。
+publication/examples/panels/17_rda_tests/	1,505 Chr1 10 Mb pilot / extension	Fig. 3D/G	部分覆盖，保留补充图	三个 PC 的全局受限置换柱形图仍可独立检查门控。
+publication/examples/panels/18_rda_load/	1,505 Chr1 10 Mb pilot / extension	Fig. 3G	部分覆盖，保留补充图	逐轴 BH q 条形和门槛比汇总的合格轴个数更细。
+publication/examples/panels/19_support/	1,505 Chr1 10 Mb pilot / extension	Fig. 3G	部分覆盖，保留补充图	旧扩展对照只交代三类可检验分母。新图再分各法显著与共同显著，保持经验证的模型口径。
+publication/examples/panels/20_ml/	1,505 Chr1 10 Mb pilot / extension	Fig. 5 预留	保留补充图	四个核岭基线的留出 MAE，与主图关联统计用途不同。
+publication/examples/panels/21_pred/	1,505 Chr1 10 Mb pilot / extension	Fig. 5 预留	保留补充图	留出预测散点显示个体环境组的误差和范围。
+publication/examples/panels/22_blocks/	1,505 Chr1 10 Mb pilot / extension	Fig. 5 预留	保留补充图	区块分布是空间交叉验证设计证据，单独保留。
+publication/examples/panels/23_forest/	1,505 Chr1 10 Mb pilot / extension	Fig. 5 预留	保留补充图	使用相同外层区块比较森林基线，补充线性核岭。
+publication/examples/atlas/01_global_named/	1,523 QC registry	Fig. 1A	保留补充地图	全球非密集点的完整引线标签。 Fig. 1A 的简化标签服务 GEA 主图。
+publication/examples/atlas/02_southwest_named/	1,523 QC registry	Fig. 1A	保留补充地图	密集西南、青藏高原与相邻代理点放大。 Fig. 1A 的简化标签服务 GEA 主图。
+publication/examples/atlas/03_west_named/	1,523 QC registry	Fig. 1A	保留补充地图	西部与西北的细分命名。 Fig. 1A 的简化标签服务 GEA 主图。
+publication/examples/atlas/04_east_south_named/	1,523 QC registry	Fig. 1A	保留补充地图	东部和南部的品种代理点标注。 Fig. 1A 的简化标签服务 GEA 主图。
+publication/examples/atlas/05_north_named/	1,523 QC registry	Fig. 1A	保留补充地图	北部和东北的代理点标注。 Fig. 1A 的简化标签服务 GEA 主图。
+E01_sampling_sites	模拟补充模板	Fig. 1A	保留独立模板	观测队列点位有专用图；模板仍可表现其他采样单位。
+E02_matched_pca	模拟补充模板	Fig. 5 预留	保留独立模板	匹配 SNP/SV 主成分比较独立于当前 RDA。
+E03_tree_ancestry	模拟补充模板	—	保留独立模板	保留祖源与系统树接口。
+E04_regional_context	模拟补充模板	Fig. 4A/F/G	保留独立模板	旧输入是模拟区域轨道；新图以实测候选、BCF 和 GRCg7b 注释给出范围明确的案例。
+E05_lfmm_specifications	模拟补充模板	Fig. 4E	保留独立模板	模板接受外部模型；实际候选效应取自同一冻结试跑。
+E06_external_validation	模拟补充模板	—	保留独立模板	独立队列验证模板，当前仍待独立数据。
+E07_scenario_overlap	模拟补充模板	Fig. 3E	保留独立模板	跨位置或身份情景不同于同队列 PC 重叠。
+E08_te_enrichment	模拟补充模板	Fig. 4G	保留独立模板	单候选重复注释不等价于 TE 家族富集；模板保留。
+E09_circular_genome	模拟补充模板	Fig. 3A 待完成	保留独立模板	模拟轨道单列。正式 Circos 需要同组装长度和完整 genome-wide 输入。
+E10_niche_null	模拟补充模板	—	保留独立模板	生态位与随机零分布保留模板。
+E11_isolation	模拟补充模板	—	保留独立模板	IBD/IBE 关系保留模板。
+E12_variable_importance	模拟补充模板	Fig. 5 预留	保留独立模板	外部变量贡献接口，区别于主图相关与关联。
+E13_architecture	模拟补充模板	Fig. 4G	保留独立模板	模板使用段表；主图以坐标、REF 匹配和调控谱系核对断点。
+E14_pangenome_spectrum	模拟补充模板	—	保留独立模板	泛基因组频谱仍是独立模板。
+figures_current/fig1–fig3	冻结 GEA / 1,505 pilot	Fig. 1–3	删除 53 个相同成品副本	原文件与规范成品逐字节相同，GitHub 入口改为逐文件链接。

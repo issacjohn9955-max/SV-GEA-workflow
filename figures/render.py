@@ -14,10 +14,11 @@ import numpy as np
 import pandas as pd
 import scipy
 
-from core import CORE, PCS, Run, table
-from extended import EXTENDED
+from shared.core import CORE, PCS, Run, table
+from shared.extended import EXTENDED
 
 HERE = Path(__file__).resolve().parent
+SHARED = HERE / 'shared'
 
 
 def checksum(path):
@@ -29,9 +30,9 @@ def checksum(path):
 
 
 def source_files(args):
-    keys = {f'code/{p.name}':p for p in HERE.glob('*.py') if p.name!='make_demo.py'}
-    keys['style']=HERE/'sv_gea.mplstyle'
-    keys['basemap']=HERE/'assets/world_countries_110m.geojson'
+    keys = {f'code/{p.name}': p for p in (Path(__file__), SHARED/'core.py', SHARED/'extended.py')}
+    keys['style']=SHARED/'sv_gea.mplstyle'
+    keys['basemap']=SHARED/'assets/world_countries_110m.geojson'
     if args.run:
         keys.update({f'run/{name}':args.run/name for name in ['progress.json','prepared/settings.json']})
         stages = ['prepared','summary','ml',*[f'{m}_pc{pc}' for m in ('lfmm','rda','partial') for pc in PCS]]
@@ -86,7 +87,7 @@ def render(args):
         for name,(func,files) in EXTENDED.items():
             source=args.extensions if all((args.extensions/f).is_file() for f in files) else None
             plan.append((name,func,source,kind,label,', '.join(files)))
-    plt.style.use(str(HERE/'sv_gea.mplstyle'))
+    plt.style.use(str(SHARED/'sv_gea.mplstyle'))
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(prefix='.figures-',dir=args.out.parent) as tmp:
         output=Path(tmp)/'artifacts'

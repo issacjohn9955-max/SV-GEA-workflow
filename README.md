@@ -1,8 +1,10 @@
 # Chicken SV–environment workflow
 
+**[现行主图 Fig. 1–4](figures_current/)** · [复现与目录说明](figures/) · [补充图与历史图](figures/supplement/) · [迁移验收](docs/figure_integration/)。Fig. 1–2 使用冻结 GEA 设计。Fig. 3B–G 和 Fig. 4A–G 仅展示 1,505 只的 Chr1:1–10 Mb pilot。Fig. 3A 与正式全基因组 Fig. 3–4 待完成。
+
 **当前正式面板：[1505只冻结面板](final_panel/README.md)，84个环境组、79,200条完整SV记录。后续分析使用 `final_panel/run.json`。旧 `pilot/` 为历史1484只试跑。**
 
-**最终1505只的10 Mb试跑已完成：[结果与验收](final_panel_pilot/RESULTS.md) · [17张图册](final_panel_pilot/figures/gallery.pdf)。**
+**最终1505只的10 Mb试跑已完成：[结果与验收](final_panel_pilot/RESULTS.md) · [补充诊断图册](final_panel_pilot/figures/gallery.pdf)。**
 
 **1505只入组名单已冻结；PC数、LFMM2 K及完整候选环境筛选仍需正式选择，试跑默认值不是已验证最优值。** [参数与环境选择审查](docs/parameter_review_20261202/参数与环境变量审查.txt) · [最终1505只全基因组PVE](docs/parameter_review_20261202/final1505_genome_PVE.pdf)
 
@@ -20,7 +22,7 @@
 
 - [SV–环境扩展算法](extended/README.md)接入单环境 LFMM2、K 敏感性、偏秩与 RDA 阈值敏感性、同方向跨方法支持和空间随机森林。核心偏 RDA、联合 LFMM2、偏秩相关与核岭流程继续使用同一冻结输入。
 - [环境—个体—基因型核对](audit/README.md)汇总冻结 1,505 只、QC 1,523 只登记及全范围／窗口两套验收。
-- [论文与汇报图组](publication/README.md)提供 23 张独立图和 5 张英文全名地图，每张附 PNG/SVG/PDF 和 R 代码、英文示范论文和中文阶段汇报 PPT。
+- [论文与汇报图组](publication/README.md)提供采用现行 Fig. 1–4 的英文示范论文和中文阶段汇报 PPT，以及补充图的复现入口。
 
 ### 审核与入组
 
@@ -73,13 +75,14 @@ python3 tests/verify_pilot.py runs/chr1_10mb
 
 ### 论文图和诊断图
 
-[绘图说明](figures/README.md)列出原有图型对应关系、输入表和命令。已发布的 [真实试跑图册](pilot/figures/gallery.pdf)包含队列、环境、SV PCA、关联扫描、QQ、RDA 及空间预测结果。[补充图型样图册](figures/extension_gallery.pdf)展示区域 LD、TE、树与祖源等可选输出。
+[主图复现](figures/README.md)和[当前成品](figures_current/)共用规范路径。试跑诊断、历史 1,484 只图册和模拟扩展图型见[补充图索引](figures/supplement/)。
 
 ```bash
-python3 figures/render.py --run pilot/results --audit pilot/environment_audit --out runs/chr1_plots
+python3 figures/render_main.py --figures 1 3 --out runs/current_plots
+python3 figures/render.py --run pilot/results --audit pilot/environment_audit --out runs/chr1_diagnostics
 ```
 
-用 `SV_RENDER_FIGURES=1` 启动 `start.sh` 可在统计步骤后自动生成图件。
+`SV_RENDER_FIGURES=main` 在验证完成的正式统计运行后重绘 Fig. 1–2，或在与归档 Chr1 pilot 一致的试跑完成后重绘 Fig. 1–4。Fig. 2 和 4B 需要设置 `SV_WORLDCLIM_RASTERS`。原 `SV_RENDER_FIGURES=1` 继续绘制本次运行的补充与诊断图。
 
 ### 全面板核对与本地输入准备
 
@@ -107,7 +110,7 @@ bash status.sh runs/panel_analysis
 | [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
 | [pilot/results/](pilot/results/) | 首次实测的全部 12 阶段结果，包含全位点关联、排序载荷和 ML 留出预测 |
 | [pilot/environment_audit/](pilot/environment_audit/) | 1,534 个保留个体的分型与环境对照、83 个代理点、50 个暂挂、223 个上游排除及证据核对 |
-| [figures/](figures/) · [pilot/figures/](pilot/figures/) | 论文绘图模块、输入示例、历史图型索引和实测试跑图集 |
+| [figures/](figures/) · [figures_current/](figures_current/) | 现行 Fig. 1–4、Fig. 5 预留、共享库和补充图 |
 | [preflight/](preflight/) | 31 个后补 call 的全面板核对、严格共有位点和本地 BCF 组装 |
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
 | [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |
@@ -128,7 +131,7 @@ Three association methods each run with the first 3, 5 or 10 of the same SV PCs.
 
 Run `bash start.sh pilot/run.json runs/chr1_10mb`, monitor with `bash status.sh runs/chr1_10mb`, and compare with `python3 tests/verify_pilot.py runs/chr1_10mb`. The [complete results](pilot/results/) and [environment audit](pilot/environment_audit/) include the full model outputs and sample-level curation decisions. The dependencies, entry points and additional files are listed above. See the [pilot guide](pilot/README.md) for the exact cohort and file-level contract.
 
-The [plotting workflow](figures/README.md) includes the [observed pilot gallery](pilot/figures/gallery.pdf) and a [synthetic extension gallery](figures/extension_gallery.pdf).
+The [current figure gallery](figures_current/) links to the canonical paper and presentation exports. Figures 1–2 show the frozen cohort and environment. Figures 3B–G and 4A–G use the final-panel Chr1:1–10 Mb pilot. Fig. 3A and the genome-wide Fig. 3–4 remain pending. The [figure workflow](figures/) and [supplement](figures/supplement/) document reproduction and archived diagnostics.
 
 The [full-panel preflight](preflight/README.md) documents the 31 supplementary calls and the strict 79,195-record local assembly.
 
