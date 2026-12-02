@@ -1,0 +1,4 @@
+method	pc_a	pc_b	unit	intersection	union	comparison	jaccard
+LFMM2	3	5	locus-environment	10	15	PC sensitivity	0.6666666666666666
+LFMM2	3	10	locus-environment	5	15	PC sensitivity	0.3333333333333333
+LFMM2	5	10	locus-environment	6	13	PC sensitivity	0.4615384615384615

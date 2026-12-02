@@ -1,0 +1,17 @@
+locus	environment	PC3	PC5	PC10
+SV000000026_A1	bio15	True	True	True
+SV000000026_A1	bio3	True	True	True
+SV000000304_A1	srad	False	True	False
+SV000000707_A1	wind	True	True	False
+SV000000769_A1	bio15	False	True	True
+SV000000835_A1	bio15	True	False	False
+SV000000835_A1	bio3	True	False	False
+SV000000847_A1	bio15	False	False	True
+SV000000963_A1	bio15	True	False	False
+SV000000963_A1	bio3	True	True	False
+SV000000963_A1	srad	True	True	False
+SV000001237_A1	srad	True	True	False
+SV000001352_A1	bio15	True	True	False
+SV000001443_A1	bio18	True	True	True
+SV000001444_A1	bio15	True	True	True
+SV000001444_A1	bio18	True	True	True

@@ -1,0 +1,6 @@
+environment	lfmm2_tested	lfmm2_significant	partial_rank_tested	partial_rank_significant	jointly_tested	lfmm2_significant_in_common	partial_rank_significant_in_common	both_significant
+bio3	848	3	1441	0	848	3	0	0
+bio15	848	5	1441	0	848	5	0	0
+bio18	848	2	1441	0	848	2	0	0
+wind	848	1	1441	0	848	1	0	0
+srad	848	2	1441	0	848	2	0	0
