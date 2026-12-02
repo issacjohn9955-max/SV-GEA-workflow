@@ -1,0 +1,15 @@
+{
+  "status": "WORKING_PC_FROZEN",
+  "explicit_pc": 5,
+  "pc_sensitivity": 10,
+  "genotype_sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+  "pca_scores_sha256": "7e27df7cb5e845061064029f750afe7e40b1515e471aafdcc49e0d27a2255888",
+  "pca_markers_sha256": "aa76790fa4e4ce8ca66cd9848fbf236d4b106dd5034abb22defd1f80f88c7fa1",
+  "rationale": [
+    "PC10 increased group held-out partial RDA MSE from 1.3804 to 1.7031 and maximum group VIF from 5.1181 to 8.7383.",
+    "Group partial rank calibration was mixed, with bio3 lambda increasing 1.1981 to 1.2983.",
+    "At K=5, PC10 reduced LFMM2 nominal 5% false-positive rates by 1.6–2.3 percentage points across synthetic spatial scenarios; all rates remained above 20%.",
+    "Use PC5 as common working specification for K diagnostics. Retain PC10 for individual LFMM2 sensitivity."
+  ],
+  "production_config_ready": false
+}

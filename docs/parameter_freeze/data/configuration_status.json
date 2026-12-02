@@ -1,0 +1,29 @@
+{
+  "status": "LFMM2_CALIBRATION_FAILED",
+  "production_ready": false,
+  "panel": "chicken_sv_gea_1505_sv_only_imputed_v1",
+  "genotype_sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+  "pca_markers": 41563,
+  "working_explicit_pc": 5,
+  "explicit_pc_sensitivity": 10,
+  "formal_lfmm_k": null,
+  "diagnostic_k_neighborhood": [
+    18,
+    20,
+    22
+  ],
+  "solver_tested": "LFMM2 Gram with LEA numerical replication",
+  "lambda_ridge": 1e-05,
+  "environment_variables": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad"
+  ],
+  "geographic_variables": [
+    "lon",
+    "lat"
+  ],
+  "manuscript_and_presentation_gate": "awaiting scientific acceptance"
+}

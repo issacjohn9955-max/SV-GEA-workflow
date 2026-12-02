@@ -9,3 +9,5 @@
 | [Fig. 5 · 空间预测与泛化](fig5/) | Chr1:1–10 Mb pilot，84 个环境组、34 个区块 |
 
 [缩略图验收页](review/) · [图件清单 TSV](manifest.tsv) · [复现命令](../figures/) · [补充与历史图](../figures/supplement/)
+
+[SV 自填充与 PC × K 参数诊断补充图](../figures/supplement/parameter_selection/) · [补充图清单 TSV](../figures/supplement/parameter_selection/manifest.tsv)

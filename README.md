@@ -136,3 +136,7 @@ The [current figure gallery](figures_current/) links to the canonical paper and 
 The [full-panel preflight](preflight/README.md) documents the 31 supplementary calls and the strict 79,195-record local assembly.
 
 Use `SV_PREPARE_ONLY=1 bash start.sh CONFIG OUTPUT` to check the model inputs and write per-allele callability, climate correlations and PC-specific VIF reports. Running the same command without the flag resumes from the verified preparation checkpoint. The formal template uses blocked RDA and a shared sample Gram matrix for the LFMM2 latent fit. The published regional pilot retains the LEA solver. See the [full-panel run guide](docs/full_panel_run.md) for interpretation and solver verification.
+
+## 2026-12-02 SV 自填充与参数复核
+
+[选择性自填充面板](final_panel_imputed_v1/) · [PC5 工作规格及 LFMM2 校准报告](docs/parameter_freeze/) · [论文与投影版诊断图](figures/supplement/parameter_selection/)

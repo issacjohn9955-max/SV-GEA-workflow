@@ -1,0 +1,20 @@
+{
+  "environments": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad"
+  ],
+  "geography": [
+    "lon",
+    "lat"
+  ],
+  "lfmm_regularization": 1e-05,
+  "rda_adjusted": true,
+  "individuals": 1505,
+  "groups": 84,
+  "unique_alt": 79173,
+  "lfmm_markers": 50472,
+  "rda_markers": 72498
+}
