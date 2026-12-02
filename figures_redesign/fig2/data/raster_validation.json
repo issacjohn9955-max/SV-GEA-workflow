@@ -1,0 +1,16 @@
+{
+  "worldclim": "2.1, 1970-2000, 5 arcminutes",
+  "individual_rows": 84,
+  "coordinate_groups": 84,
+  "distinct_raster_cells": 84,
+  "groups_passing_all_five": 84,
+  "groups_failing": 0,
+  "abs_tolerance": 0.0001,
+  "max_absolute_error": {
+    "bio3": 4.9804690149812814e-08,
+    "bio15": 2.2656250564523361e-07,
+    "bio18": 0.0,
+    "wind": 4.688898824767307e-09,
+    "srad": 4.938271729315602e-07
+  }
+}
