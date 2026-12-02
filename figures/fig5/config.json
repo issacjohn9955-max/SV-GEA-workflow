@@ -1,0 +1,11 @@
+{
+  "pca_components": [3, 5, 10],
+  "bootstrap_seed": 5212026,
+  "bootstrap_replicates": 4000,
+  "buffer_km": 250,
+  "coarse_grid_degrees": 10,
+  "regional_longitude_boundaries": [-30, 40, 100],
+  "population_majority_fraction": 0.5,
+  "min_train_groups": 20,
+  "min_train_blocks": 5
+}

@@ -11,7 +11,7 @@ from sklearn.model_selection import GroupKFold, LeaveOneGroupOut
 MODELS = ('mean', 'geography', 'sv', 'geography_sv')
 
 
-def kernel(x, train, test, fraction, cap):
+def standardize(x, train, test, fraction, cap):
     a = x[train]
     count = np.isfinite(a).sum(axis=0)
     mean = np.divide(np.nansum(a, axis=0), count, out=np.zeros(a.shape[1]), where=count > 0)
@@ -24,7 +24,16 @@ def kernel(x, train, test, fraction, cap):
     scale = np.sqrt(variance[keep])
     z_train = np.nan_to_num(centered[:, keep] / scale, nan=0.0)
     z_test = np.nan_to_num((x[test][:, keep] - mean[keep]) / scale, nan=0.0)
-    return (z_train @ z_train.T / len(keep), z_test @ z_train.T / len(keep)), len(keep)
+    return z_train, z_test, keep
+
+
+def linear_kernel(train, test):
+    return train @ train.T / train.shape[1], test @ train.T / train.shape[1]
+
+
+def kernel(x, train, test, fraction, cap):
+    z_train, z_test, keep = standardize(x, train, test, fraction, cap)
+    return linear_kernel(z_train, z_test), len(keep)
 
 
 def kernels(geo, sv, train, test, config):
