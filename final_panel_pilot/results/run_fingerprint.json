@@ -1,0 +1,39 @@
+{
+  "config_sha256": "a86481804dbc34697ae51846b07dd7cb4a976586e62c99547d816b56726824dd",
+  "files": {
+    "genotype": {
+      "path": "/data/shine_work/47_final_panel1505_20261202/SV-GEA-workflow/final_panel_pilot/window.gt.bcf",
+      "sha256": "55aa5837013a4a4cadfe1452eff5247758413e9053858aa26a2718a2720b99f0"
+    },
+    "samples": {
+      "path": "/data/shine_work/47_final_panel1505_20261202/SV-GEA-workflow/final_panel_pilot/samples.tsv",
+      "sha256": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4"
+    },
+    "groups": {
+      "path": "/data/shine_work/47_final_panel1505_20261202/SV-GEA-workflow/final_panel_pilot/groups.tsv",
+      "sha256": "ab381ae38c5069a498dc5ab8006d57c1063f778e32371e3600452a3ccb95ff1e"
+    }
+  },
+  "software": {
+    "R": "R version 4.5.3 (2026-03-11) \nLEA 3.19.8 \nvegan 2.7.6 \npermute 0.9.10 \njsonlite 2.0.0 \n",
+    "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "rscript": "/data/shine_work/miniconda3/bin/Rscript",
+    "bcftools": "bcftools 1.24\nUsing htslib 1.23.1\nCopyright (C) 2026 Genome Research Ltd.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "scripts": {
+    "design_diagnostics.py": "ad986b5991eb65952e299b6d790b5f34829a4250f3db5548a3db88413f64d270",
+    "freeze_curated_window.py": "c19c6a6928b337def22d58c02b233e67c68a078d4d4b8b9d7dc6fbc1221d1620",
+    "ml_predict.py": "76631fc9def2348a57302001844bd36f5dea51ef087b903ffc30e4023c855f09",
+    "models.R": "3ead9e4019253dcc2d3f3374a03766f6b816365e942862770890e76bd5b52a75",
+    "panel_contract.py": "1569436e63fcca2b0ebaab5713df57ac1d22f8c590e5ff510f0f1e6a3be678a9",
+    "partial_correlation.py": "75f6da556bf569b8579d39e0119f97facfbb2c481f76d03d3cb992a98a8a2c8b",
+    "partial_rank.py": "1dd269eec3a9a92c80688b571f2ed861c066e3b2d7a1a1ecfa2808dffc45f408",
+    "prepare.py": "0441e27b96c24cf217c1e169d4d968fcba7c8889f4d39df5305b9a9abe8e60dc",
+    "summarize.py": "a2214b322d227dfcf1a79f962301163b2543d897b2ed6904dad8cc2e7e51f891",
+    "workflow.py": "d133912ab15e9ce9606167b7c951eb66055eef641f519aab1fecc81a9e1d183c"
+  }
+}

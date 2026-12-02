@@ -1,0 +1,10 @@
+{
+  "R": "R version 4.5.3 (2026-03-11) \nLEA 3.19.8 \nvegan 2.7.6 \npermute 0.9.10 \njsonlite 2.0.0 \n",
+  "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+  "rscript": "/data/shine_work/miniconda3/bin/Rscript",
+  "bcftools": "bcftools 1.24\nUsing htslib 1.23.1\nCopyright (C) 2026 Genome Research Ltd.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+}

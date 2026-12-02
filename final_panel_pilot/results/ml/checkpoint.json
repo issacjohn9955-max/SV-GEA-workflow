@@ -1,0 +1,23 @@
+{
+  "files": {
+    "folds.tsv": {
+      "bytes": 1916,
+      "sha256": "3b888b12564160e3575608cb0e9221f63eb49d6ae7cd2c5db8ac4b22393d8148"
+    },
+    "metrics.tsv": {
+      "bytes": 1843,
+      "sha256": "1b1ef28646886bbbbd1bb159ed0cc628c3e9c828ff854328b71bb129ffd17b5a"
+    },
+    "predictions.tsv": {
+      "bytes": 97951,
+      "sha256": "344b773a9f9e842119569488bad086b1c1f01f5ce3d1c4f4032951ee7f6d1210"
+    },
+    "scope.json": {
+      "bytes": 258,
+      "sha256": "ed6df973f5c7869bd76a1186dc3728d20af4596775f9700ff5a1a7612b6d9906"
+    }
+  },
+  "inputs": {
+    "prepared": "ebf54c4ca9ee20ce764a78291b42ad60172b4c3eeaa8613c56fb856e752a8fe0"
+  }
+}

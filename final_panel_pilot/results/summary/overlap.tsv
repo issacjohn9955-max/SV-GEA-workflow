@@ -1,0 +1,10 @@
+method	pc_a	pc_b	unit	intersection	union	comparison	jaccard
+LFMM2 / RDA	3	3	locus	0	8	descriptive cross-method support	0.0
+LFMM2 / RDA	5	5	locus	0	9	descriptive cross-method support	0.0
+LFMM2 / RDA	10	10	locus	0	5	descriptive cross-method support	0.0
+LFMM2	3	5	locus-environment	10	15	PC sensitivity	0.6666666666666666
+LFMM2	3	10	locus-environment	5	15	PC sensitivity	0.3333333333333333
+LFMM2	5	10	locus-environment	6	13	PC sensitivity	0.46153846153846156
+RDA	3	5	locus	0	0	PC sensitivity	NA
+RDA	3	10	locus	0	0	PC sensitivity	NA
+RDA	5	10	locus	0	0	PC sensitivity	NA

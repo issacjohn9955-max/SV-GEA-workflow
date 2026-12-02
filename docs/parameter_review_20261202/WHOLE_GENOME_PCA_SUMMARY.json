@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "samples": 1505,
+  "ALT_columns": 79173,
+  "PCA_variable_columns": 78427,
+  "method": "same SV dosage standardization and missing-value projection as existing workflow; whole genome; no LD pruning; not an optimal PC/K selection",
+  "selected_points": {
+    "1": {
+      "component_PVE": 0.0349540396440531,
+      "cumulative_PVE": 0.0349540396440531
+    },
+    "2": {
+      "component_PVE": 0.012471761649320406,
+      "cumulative_PVE": 0.04742580129337351
+    },
+    "3": {
+      "component_PVE": 0.0122455632776436,
+      "cumulative_PVE": 0.05967136457101711
+    },
+    "5": {
+      "component_PVE": 0.007344079156270186,
+      "cumulative_PVE": 0.07776465611719502
+    },
+    "10": {
+      "component_PVE": 0.004492506900406871,
+      "cumulative_PVE": 0.10539771818186143
+    },
+    "11": {
+      "component_PVE": 0.004248224331835473,
+      "cumulative_PVE": 0.1096459425136969
+    },
+    "15": {
+      "component_PVE": 0.0032557449953261185,
+      "cumulative_PVE": 0.12448386934225851
+    },
+    "20": {
+      "component_PVE": 0.0027450386202576343,
+      "cumulative_PVE": 0.13929108987763175
+    },
+    "30": {
+      "component_PVE": 0.002053941862299364,
+      "cumulative_PVE": 0.16326745456968023
+    },
+    "50": {
+      "component_PVE": 0.0014010350642949846,
+      "cumulative_PVE": 0.1962571226967656
+    },
+    "100": {
+      "component_PVE": 0.0009615681694116573,
+      "cumulative_PVE": 0.25295267219924267
+    }
+  },
+  "components_for_fraction": {
+    "0.5": 437,
+    "0.8": 986,
+    "0.9": 1212,
+    "0.95": 1339
+  },
+  "elbow_is_not_a_fixed_cumulative_PVE_target": true
+}

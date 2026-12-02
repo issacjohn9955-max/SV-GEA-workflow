@@ -1,0 +1,28 @@
+{
+  "files": {
+    "lfmm_comparison.tsv": {
+      "bytes": 777,
+      "sha256": "3935a70666e1321a684b02bfd43e139f4ddc0d7d0d1eabde2ec12a1a612018ca"
+    },
+    "overlap.tsv": {
+      "bytes": 566,
+      "sha256": "7336e323de16f1b0b8eb3cfd12f91dd360156c5f3732d01ae75dd944098af353"
+    },
+    "rda_comparison.tsv": {
+      "bytes": 396,
+      "sha256": "98f474120fd559f009ea64903f2d23874206f18c1399f9f60e736973d2dcf02b"
+    }
+  },
+  "inputs": {
+    "lfmm_pc3": "7978dabcabce23a505a0ae5e55c08549a625f1835a93349c532eae0dc66d23ee",
+    "rda_pc3": "30f6fbde268d0b5a72ae6e860f005b701c484e186e6de36530158bc0398ad982",
+    "partial_pc3": "e1e73429e4b044dcd6cf1c1b5513d264499681d4d2cfea0bb9928a2e96316182",
+    "lfmm_pc5": "d2a7d0af82b1d85879588d9806f588a03fcdd10f2c94ade7e0d8cdde214cffef",
+    "rda_pc5": "21e9e0bd81dbc819f2af752b747ebdeb1e6e376d14c404c000f60d0e46e0bcfb",
+    "partial_pc5": "f6530f59b87d35c34c7c0ca3c307d0c02d490b3973315af6dbf78be294ddf7a7",
+    "lfmm_pc10": "3abdc3d470263727dbe1abd7dd375038536667520fb73ed0ad8c63d936dca150",
+    "rda_pc10": "462de3fbf0118408666a98dac26d69c99b33b7b281d20ce473679d8f33bc6ccb",
+    "partial_pc10": "1f39ac4756e9fa45c82ad2c8e48e68021751018c915517a19e54559853f59b7e",
+    "ml": "4b888841f6b95e20802368af243f7bfd2db2002344ac001389a670c4cd261165"
+  }
+}

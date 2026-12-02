@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "stage": null,
+  "completed": [
+    "prepared",
+    "lfmm_pc3",
+    "rda_pc3",
+    "partial_pc3",
+    "lfmm_pc5",
+    "rda_pc5",
+    "partial_pc5",
+    "lfmm_pc10",
+    "rda_pc10",
+    "partial_pc10",
+    "ml",
+    "summary"
+  ],
+  "total": 12
+}

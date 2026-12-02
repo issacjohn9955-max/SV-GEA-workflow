@@ -1,0 +1,18 @@
+figure	status	kind	png	pdf	required_inputs
+01_cohort_flow	rendered	observed	01_cohort_flow.png	01_cohort_flow.pdf	Completed statistical run
+02_origins_map	rendered	observed	02_origins_map.png	02_origins_map.pdf	Completed statistical run
+03_environment	rendered	observed	03_environment.png	03_environment.pdf	Completed statistical run
+04_sv_pca	rendered	observed	04_sv_pca.png	04_sv_pca.pdf	Completed statistical run
+05_callability	rendered	observed	05_callability.png	05_callability.pdf	Completed statistical run
+06_partial_rank_scan	rendered	observed	06_partial_rank_scan.png	06_partial_rank_scan.pdf	Completed statistical run
+07_lfmm_scan	rendered	observed	07_lfmm_scan.png	07_lfmm_scan.pdf	Completed statistical run
+08_lfmm_qq	rendered	observed	08_lfmm_qq.png	08_lfmm_qq.pdf	Completed statistical run
+09_pc_sensitivity	rendered	observed	09_pc_sensitivity.png	09_pc_sensitivity.pdf	Completed statistical run
+10_rda_ordination	rendered	observed	10_rda_ordination.png	10_rda_ordination.pdf	Completed statistical run
+11_rda_loadings	rendered	observed	11_rda_loadings.png	11_rda_loadings.pdf	Completed statistical run
+12_cross_method	rendered	observed	12_cross_method.png	12_cross_method.pdf	Completed statistical run
+13_focal_sv	rendered	observed	13_focal_sv.png	13_focal_sv.pdf	Completed statistical run
+14_variant_catalog	rendered	observed	14_variant_catalog.png	14_variant_catalog.pdf	Completed statistical run
+15_ml_spatial_cv	rendered	observed	15_ml_spatial_cv.png	15_ml_spatial_cv.pdf	Completed statistical run
+16_marginal_statistics	rendered	observed	16_marginal_statistics.png	16_marginal_statistics.pdf	Completed statistical run
+17_pc_overlap	rendered	observed	17_pc_overlap.png	17_pc_overlap.pdf	Completed statistical run

@@ -1,0 +1,19 @@
+{
+  "region": "1:1-10000000",
+  "coordinate_rule": "VCF POS,1-based inclusive,regions-overlap=0",
+  "retained_registry": 1505,
+  "joint_vcf_header_samples": 1505,
+  "window_records": 1452,
+  "environment_aligned": 1505,
+  "environment_groups": 84,
+  "pilot_dispositions": {
+    "pilot_included": 1505
+  },
+  "pilot_joint_samples": 1505,
+  "pilot_individual_calls": 0,
+  "pilot_groups": 84,
+  "pilot_spatial_blocks": 34,
+  "block_degrees": 5,
+  "min_group": 3,
+  "source_frozen_panel": "chicken_sv_gea_1505_20261202"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "individuals": 1505,
+  "genotype_header_order_matches": true,
+  "individual_ID_unique": true,
+  "VCF_sample_ID_unique": true,
+  "pseudonymous_ID_unique": true,
+  "metadata_and_environment_values_match": true,
+  "environment_groups": 84,
+  "region_proxy_not_sampling_GPS": true,
+  "all_previous1484_retained": true,
+  "newly_included": 21,
+  "previous1484_environment_unchanged": true,
+  "previous1484_GT_fields_verified": 2154768,
+  "previous1484_GT_differences": 0,
+  "shared_GT_stream_sha256": "102cc00881403f7df13e2faa59fe2f3004dbb63a94dcb76ce36b78a01bb35c56",
+  "geography_precision_counts": {
+    "沿用既有品种/地区代表点": 1411,
+    "城市区域代理；WWR6只为用户指定归并": 34,
+    "县域采样地代理": 15,
+    "登记地区代理": 14,
+    "相关饲养区域代理，具体历史农场未确认": 10,
+    "县域品种原产区代理": 10,
+    "城市/区域级": 7,
+    "省级代理（用户指定）": 4
+  },
+  "geography_status_counts": {
+    "已有区域代表点": 1411,
+    "已按用户决定分配区域代表点": 73,
+    "已纳入环境：用户确认区域代理，非采样GPS": 21
+  },
+  "unique_environment_proxy_points": 84
+}

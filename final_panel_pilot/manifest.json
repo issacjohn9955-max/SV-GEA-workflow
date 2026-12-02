@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "FROZEN",
+  "panel_id": "chicken_sv_gea_1505_chr1_10mb_20261202",
+  "frozen_at": "2026-12-02T11:50:01.186261+08:00",
+  "samples": 1505,
+  "groups": 84,
+  "records": 1452,
+  "spatial_blocks": 34,
+  "environment_variables": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad"
+  ],
+  "model_inputs": {
+    "genotype": "window.gt.bcf",
+    "samples": "samples.tsv",
+    "groups": "groups.tsv"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 657,
+      "sha256": "7a927d14189502ff6528ebab987cafc650a27a0010b630745d3063e9188844d0"
+    },
+    "cohort_audit.json": {
+      "bytes": 518,
+      "sha256": "d90a78389a3d54644d304d37c33bfc6896f184bc77295cf2158756b108fecd40"
+    },
+    "environment.tsv": {
+      "bytes": 138829,
+      "sha256": "db17e2883d3f245f4077a60f0bff88dd1557bd206453fd3f77bc79302a78aecd"
+    },
+    "environment_dictionary.tsv": {
+      "bytes": 546,
+      "sha256": "6ad2c56070f511c2fde85ae4cb9a279e4d4b4de4faa1f955b876eca49e77299e"
+    },
+    "environment_provenance.tsv": {
+      "bytes": 328468,
+      "sha256": "900040f64b668c69cde2e337b22d87d49090146629a8f3e6e6ee9cae3481cb48"
+    },
+    "groups.tsv": {
+      "bytes": 7611,
+      "sha256": "ab381ae38c5069a498dc5ab8006d57c1063f778e32371e3600452a3ccb95ff1e"
+    },
+    "run.json": {
+      "bytes": 728,
+      "sha256": "a86481804dbc34697ae51846b07dd7cb4a976586e62c99547d816b56726824dd"
+    },
+    "samples.tsv": {
+      "bytes": 16568,
+      "sha256": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4"
+    },
+    "window.gt.bcf": {
+      "bytes": 920029,
+      "sha256": "55aa5837013a4a4cadfe1452eff5247758413e9053858aa26a2718a2720b99f0"
+    },
+    "window.gt.bcf.csi": {
+      "bytes": 2658,
+      "sha256": "a4ed57f4c132facc8c9da69795cc00a577b195f111fdd5c97809857998f83248"
+    }
+  },
+  "source_panel_manifest_sha256": "f9aac4f7f103ac26b3a8a297a0b5612a369cc46f9ab523cf59718d80b026ca7d"
+}

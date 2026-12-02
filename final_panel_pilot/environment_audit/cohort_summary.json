@@ -1,0 +1,15 @@
+{
+  "original_registered": 1757,
+  "historically_excluded": 234,
+  "retained": 1523,
+  "joint_vcf_samples": 1523,
+  "supplementary_individual_calls": 0,
+  "climate_complete_at_proxy": 1518,
+  "environment_holds": 5,
+  "small_group_holds": 13,
+  "shared_pilot": 1505,
+  "source_curation_date": "2026-12-02",
+  "window_validation_date": "2026-12-02",
+  "chromosome_window": "1:1-10000000",
+  "new_sample_exclusions_for_genotype_environment_mismatch": 0
+}

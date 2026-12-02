@@ -1,0 +1,2 @@
+pc_count	groups	loci	residual_df	permutations	blocked	global_p	pseudo_f	constrained_fraction	adjusted_r2
+5	84	1301	71	199	TRUE	0.085	1.15303347596933	0.0487179420866988	0.00706151622658469

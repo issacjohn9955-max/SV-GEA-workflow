@@ -6,6 +6,8 @@
 
 **1505只入组名单已冻结；PC数、LFMM2 K及完整候选环境筛选仍需正式选择，试跑默认值不是已验证最优值。** [参数与环境选择审查](docs/parameter_review_20261202/参数与环境变量审查.txt) · [最终1505只全基因组PVE](docs/parameter_review_20261202/final1505_genome_PVE.pdf)
 
+**完整方法说明：[最终1505只SV–环境关联工作流（中文）](docs/最终1505只_SV环境关联工作流说明_20261202.md)**，包含数据、环境、参数、统计方法、运行命令和待完成选择。
+
 完整基因型以小块保存于 `final_panel/genotype_parts/`；首次运行时自动拼接，并用原始冻结SHA-256核验。也可执行 `python3 scripts/restore_panel_data.py final_panel` 手动还原。
 
 [中文](#中文) · [English](#english) · [真实 10 Mb 试跑 / Observed pilot](pilot/README.md)

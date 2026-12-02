@@ -1,0 +1,11 @@
+environment	test_status	loci
+bio15	constant_response	10
+bio15	tested	1441
+bio18	constant_response	10
+bio18	tested	1441
+bio3	constant_response	10
+bio3	tested	1441
+srad	constant_response	10
+srad	tested	1441
+wind	constant_response	10
+wind	tested	1441

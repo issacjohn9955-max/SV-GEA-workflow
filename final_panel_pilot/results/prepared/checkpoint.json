@@ -1,0 +1,49 @@
+{
+  "files": {
+    "environment_correlations.tsv": {
+      "bytes": 490,
+      "sha256": "15f51f67239619797b18e590fa388a512b5094da30f323cc351c253b0f0805d4"
+    },
+    "environment_design.tsv": {
+      "bytes": 458,
+      "sha256": "bf55f89fd2f0deffab0b4b6f5486071598d589d7597961c70f247c22e12784ba"
+    },
+    "environment_vif.tsv": {
+      "bytes": 3145,
+      "sha256": "9cbf7521074327aea4620310d4d048b041388e23efad3710f9e5f77044cd12c6"
+    },
+    "group_design.tsv": {
+      "bytes": 25228,
+      "sha256": "5b027dc3c872b6d442367040873390b0ea77271c7908483c4ba796116f9c958b"
+    },
+    "group_frequency_all.tsv.gz": {
+      "bytes": 225688,
+      "sha256": "a4419d44f62053bb5b89500a96d393ae9b628856598b5b26fd86f2791d8f113a"
+    },
+    "individual_design.tsv": {
+      "bytes": 450998,
+      "sha256": "2adbba0b30c506eb325d8c7e9da73f84278d4c9e83662ba5428f708803affa3d"
+    },
+    "lfmm_dosage.tsv.gz": {
+      "bytes": 617169,
+      "sha256": "1e77c1179e1a4d6f8ca79613d8bc31ecfe5a2f197b99319292100ba9f0b2aebd"
+    },
+    "marker_catalog.tsv.gz": {
+      "bytes": 568198,
+      "sha256": "7b33e23c42c6b64718189b0e901af3c8f768bd5f88385530dedf494c80c1a94c"
+    },
+    "pca_eigenvalues.tsv": {
+      "bytes": 67843,
+      "sha256": "2df0a47d315914e84827d72e02eeb60cb610de4b3ca99572aed445cbc40dfdda"
+    },
+    "rda_frequency.tsv.gz": {
+      "bytes": 198805,
+      "sha256": "ba0b9aed9cb2f5b1ed186017ea3fee03fe2999d0a9fbfdaffe252af571b41f23"
+    },
+    "settings.json": {
+      "bytes": 831,
+      "sha256": "0d4b3493177d8175c56ab70020f3b0cea6f64e6a5bb8e5e801e93e92919d930f"
+    }
+  },
+  "inputs": {}
+}

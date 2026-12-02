@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "completed_stages": 12,
+  "checkpoint_products_verified": 66,
+  "samples": 1505,
+  "groups": 84,
+  "window_records": 1452,
+  "allele_columns": 1451,
+  "pca_markers": 1441,
+  "lfmm_markers": 848,
+  "rda_markers": 1301,
+  "blocked_permutations": 199,
+  "identical_permutations_for_PC3_PC5_PC10": true,
+  "ML_holdout_blocks": 34,
+  "figures": 17,
+  "final_panel_unchanged": true
+}

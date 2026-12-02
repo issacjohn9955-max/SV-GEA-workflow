@@ -1,0 +1,43 @@
+{
+  "files": {
+    "axes.tsv": {
+      "bytes": 257,
+      "sha256": "cb601222b90c7039fc50624d0fdab6b68c6cb8af76d15dac64c70ba7a674ffc3"
+    },
+    "environment_arrows.tsv": {
+      "bytes": 526,
+      "sha256": "3582dece8e6d4d2324094b703decc3afb9ec4bd785e9edf2ba62bd34120849f8"
+    },
+    "exploratory_candidates.tsv": {
+      "bytes": 34,
+      "sha256": "f8836aec47c13fa73fcf9fcd8db53acfb34c873a4d4c4fc6b8f0ed868ec79060"
+    },
+    "global.tsv": {
+      "bytes": 189,
+      "sha256": "dfa184e062848c0f9e9d839a7ccd75a6d4e5b76314e4ec364bb7493417eeecb1"
+    },
+    "locus_loadings.tsv.gz": {
+      "bytes": 62863,
+      "sha256": "d46c2035ac110f5a91154973df9c328cb4d1a59a537c85d3355d607a8c5c258e"
+    },
+    "marginal_terms.tsv": {
+      "bytes": 68,
+      "sha256": "fbaf4813cd544d85e290440e06aa3edf35265cf9419f8ad80695d9ecd878334b"
+    },
+    "permutations.tsv.gz": {
+      "bytes": 10195,
+      "sha256": "674fcd0ab42425fa9cea1baceb5c694e18ad8aca3f27ef22ec586ad7da2052a4"
+    },
+    "session_info.txt": {
+      "bytes": 947,
+      "sha256": "b19222227c91e6568694b52cb3fe89a008901afc02446d35d9a71a4331b21bba"
+    },
+    "site_scores.tsv": {
+      "bytes": 7930,
+      "sha256": "154a02c0447352b23f3971831fafeb78fee77d982546407dcf39ae55f59e1c86"
+    }
+  },
+  "inputs": {
+    "prepared": "ebf54c4ca9ee20ce764a78291b42ad60172b4c3eeaa8613c56fb856e752a8fe0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "same_historical_parameters": [
+    "lfmm_k",
+    "permutations",
+    "seed",
+    "min_called_per_group",
+    "adjust_geography",
+    "rda_blocked",
+    "alpha",
+    "loading_z",
+    "ml",
+    "environments"
+  ],
+  "lfmm_solver": "lea (same as historical default)",
+  "source_panel_sha256": "f9aac4f7f103ac26b3a8a297a0b5612a369cc46f9ab523cf59718d80b026ca7d"
+}

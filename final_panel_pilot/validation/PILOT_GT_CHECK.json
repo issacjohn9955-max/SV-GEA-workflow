@@ -1,0 +1,10 @@
+{
+  "observed_GT_matches": 2185260,
+  "GT_differences": 0,
+  "n_samples": 1505,
+  "n_records": 1452,
+  "complete_GT_rate_min": 0.8746556473829201,
+  "complete_GT_rate_median": 0.9552341597796143,
+  "complete_GT_rate_max": 1.0,
+  "individuals_below_50pct_complete_GT": 0
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "observed",
+  "genotype_format": "vcf_bcf",
+  "bcftools": "bcftools",
+  "environments": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad"
+  ],
+  "lfmm_k": 5,
+  "permutations": 199,
+  "seed": 20261201,
+  "min_called_per_group": 3,
+  "adjust_geography": true,
+  "rda_blocked": true,
+  "alpha": 0.05,
+  "loading_z": 3,
+  "ml": {
+    "outer_unit": "block",
+    "min_train_group_fraction": 0.9,
+    "inner_folds": 4,
+    "marker_cap": 5000,
+    "alphas": [
+      0.01,
+      0.1,
+      1,
+      10
+    ]
+  },
+  "panel_id": "chicken_sv_gea_1505_chr1_10mb_20261202",
+  "panel_lock": "manifest.json",
+  "lfmm_solver": "lea",
+  "individuals": 1505,
+  "coordinate_groups": 84,
+  "allele_columns": 1451,
+  "pca_markers": 1441,
+  "lfmm_markers": 848,
+  "rda_markers": 1301,
+  "pc_counts": [
+    3,
+    5,
+    10
+  ]
+}

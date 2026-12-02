@@ -1,0 +1,13 @@
+{
+  "panel_id": "chicken_sv_gea_1505_20261202",
+  "pilot_id": "chicken_sv_gea_1505_chr1_10mb_20261202",
+  "status": "COMPLETE",
+  "config": "final_panel_pilot/run.json",
+  "input_manifest_sha256": "e92b63f51c491a3ccaa735b759b2e01ab36d9fe6d0d690f0b49a2984d6248179",
+  "results": "final_panel_pilot/results",
+  "gallery": "final_panel_pilot/figures/gallery.pdf",
+  "samples": 1505,
+  "groups": 84,
+  "window_records": 1452,
+  "completed_stages": 12
+}
