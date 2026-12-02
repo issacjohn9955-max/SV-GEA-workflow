@@ -1,0 +1,20 @@
+{
+  "records": 79200,
+  "alt_columns": 79173,
+  "historical_variable_columns": 78427,
+  "chromosomes": 41,
+  "invalid_allele_indices": 0,
+  "duplicate_site_keys": 0,
+  "n_duplicate_screen_markers": 7994,
+  "n_eligible_pairs": 1131760,
+  "n_pairs_0_5pct_discordance": 7,
+  "n_pairs_1pct_discordance": 7,
+  "n_pairs_5pct_discordance": 7,
+  "minimum_pair_discordance": 0.0,
+  "all_GT_complete": 115393550,
+  "all_GT_missing_or_partial": 3802450,
+  "eligible_records": 69040,
+  "eligible_GT_missing_or_partial": 2931024,
+  "eligible_complete_GT": 100974176,
+  "eligible_truth_GT": 62823860
+}

@@ -1,0 +1,435 @@
+{
+  "status": "VERIFIED_SELECTIVE_IMPUTATION",
+  "panel_id": "chicken_sv_gea_1505_sv_only_imputed_v1",
+  "source_sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7",
+  "independent_gate_sha256": "8435bd57af430a8effb008cbea0cf0877196342621c492395822df81fe6c920b",
+  "probability_source": "distance-weighted donor genotype composition",
+  "analysis_encoding": "discrete observed and selectively accepted GT",
+  "samples": 1505,
+  "records": 79200,
+  "imputed": 54344,
+  "preserved": 115393550,
+  "unresolved": 3748106,
+  "chromosomes": {
+    "22": {
+      "preserved": 1454073,
+      "imputed": 926,
+      "unresolved": 63546,
+      "records": 1009
+    },
+    "8": {
+      "preserved": 1600854,
+      "imputed": 767,
+      "unresolved": 22274,
+      "records": 1079
+    },
+    "29": {
+      "preserved": 544924,
+      "imputed": 81,
+      "unresolved": 7330,
+      "records": 367
+    },
+    "33": {
+      "preserved": 548056,
+      "imputed": 236,
+      "unresolved": 8558,
+      "records": 370
+    },
+    "12": {
+      "preserved": 1329907,
+      "imputed": 392,
+      "unresolved": 10656,
+      "records": 891
+    },
+    "20": {
+      "preserved": 1308165,
+      "imputed": 591,
+      "unresolved": 12634,
+      "records": 878
+    },
+    "17": {
+      "preserved": 1241410,
+      "imputed": 517,
+      "unresolved": 44848,
+      "records": 855
+    },
+    "28": {
+      "preserved": 1684325,
+      "imputed": 968,
+      "unresolved": 37932,
+      "records": 1145
+    },
+    "7": {
+      "preserved": 2225862,
+      "imputed": 425,
+      "unresolved": 25193,
+      "records": 1496
+    },
+    "10": {
+      "preserved": 1925528,
+      "imputed": 1501,
+      "unresolved": 59571,
+      "records": 1320
+    },
+    "15": {
+      "preserved": 722934,
+      "imputed": 103,
+      "unresolved": 8393,
+      "records": 486
+    },
+    "13": {
+      "preserved": 1106381,
+      "imputed": 390,
+      "unresolved": 6929,
+      "records": 740
+    },
+    "16": {
+      "preserved": 2428635,
+      "imputed": 1586,
+      "unresolved": 101189,
+      "records": 1682
+    },
+    "6": {
+      "preserved": 2917557,
+      "imputed": 1317,
+      "unresolved": 65541,
+      "records": 1983
+    },
+    "30": {
+      "preserved": 1163281,
+      "imputed": 773,
+      "unresolved": 104661,
+      "records": 843
+    },
+    "3": {
+      "preserved": 8932630,
+      "imputed": 3723,
+      "unresolved": 111707,
+      "records": 6012
+    },
+    "36": {
+      "preserved": 1137644,
+      "imputed": 1213,
+      "unresolved": 95243,
+      "records": 820
+    },
+    "1": {
+      "preserved": 21684956,
+      "imputed": 13155,
+      "unresolved": 481074,
+      "records": 14737
+    },
+    "9": {
+      "preserved": 1464322,
+      "imputed": 833,
+      "unresolved": 18775,
+      "records": 986
+    },
+    "27": {
+      "preserved": 1225079,
+      "imputed": 697,
+      "unresolved": 50464,
+      "records": 848
+    },
+    "35": {
+      "preserved": 1701589,
+      "imputed": 3844,
+      "unresolved": 211937,
+      "records": 1274
+    },
+    "19": {
+      "preserved": 1110487,
+      "imputed": 230,
+      "unresolved": 16528,
+      "records": 749
+    },
+    "Z": {
+      "preserved": 11499933,
+      "imputed": 0,
+      "unresolved": 391072,
+      "records": 7901
+    },
+    "31": {
+      "preserved": 1218443,
+      "imputed": 898,
+      "unresolved": 34324,
+      "records": 833
+    },
+    "5": {
+      "preserved": 3876425,
+      "imputed": 869,
+      "unresolved": 67311,
+      "records": 2621
+    },
+    "23": {
+      "preserved": 852152,
+      "imputed": 454,
+      "unresolved": 15779,
+      "records": 577
+    },
+    "21": {
+      "preserved": 706774,
+      "imputed": 93,
+      "unresolved": 9513,
+      "records": 476
+    },
+    "14": {
+      "preserved": 1016108,
+      "imputed": 123,
+      "unresolved": 8674,
+      "records": 681
+    },
+    "34": {
+      "preserved": 1951679,
+      "imputed": 1935,
+      "unresolved": 133821,
+      "records": 1387
+    },
+    "32": {
+      "preserved": 100846,
+      "imputed": 0,
+      "unresolved": 15039,
+      "records": 77
+    },
+    "26": {
+      "preserved": 479126,
+      "imputed": 136,
+      "unresolved": 9863,
+      "records": 325
+    },
+    "37": {
+      "preserved": 103901,
+      "imputed": 0,
+      "unresolved": 1449,
+      "records": 70
+    },
+    "24": {
+      "preserved": 478761,
+      "imputed": 27,
+      "unresolved": 7327,
+      "records": 323
+    },
+    "25": {
+      "preserved": 2985968,
+      "imputed": 2405,
+      "unresolved": 208247,
+      "records": 2124
+    },
+    "2": {
+      "preserved": 17215837,
+      "imputed": 8811,
+      "unresolved": 520807,
+      "records": 11791
+    },
+    "4": {
+      "preserved": 7003269,
+      "imputed": 1593,
+      "unresolved": 73153,
+      "records": 4703
+    },
+    "38": {
+      "preserved": 1187195,
+      "imputed": 1500,
+      "unresolved": 143230,
+      "records": 885
+    },
+    "18": {
+      "preserved": 1216141,
+      "imputed": 277,
+      "unresolved": 16177,
+      "records": 819
+    },
+    "11": {
+      "preserved": 1127800,
+      "imputed": 474,
+      "unresolved": 17031,
+      "records": 761
+    },
+    "W": {
+      "preserved": 2676522,
+      "imputed": 0,
+      "unresolved": 479463,
+      "records": 2097
+    },
+    "39": {
+      "preserved": 238071,
+      "imputed": 481,
+      "unresolved": 30843,
+      "records": 179
+    }
+  },
+  "files": {
+    "genotypes.gt.bcf": {
+      "bytes": 50273888,
+      "sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7"
+    },
+    "genotypes.gt.bcf.csi": {
+      "bytes": 245459,
+      "sha256": "cfc11740a32cb4a9fad41eb1a10d47d627da77ba5fbe31842f2e200d0a402f58"
+    },
+    "predictions/1.npz": {
+      "bytes": 6255691,
+      "sha256": "af51700ea00a3513aa828f68a0fe805becf0f0218432327c6a2861a297cd1d67"
+    },
+    "predictions/10.npz": {
+      "bytes": 596725,
+      "sha256": "a5a42c75f5dc546ce1e546b177b68774b0031e492617f197451c3f24fe93c270"
+    },
+    "predictions/11.npz": {
+      "bytes": 250144,
+      "sha256": "ff2d2f2c2e210156bcbdbca3e3508d252b7144e74a4b8525f382ce2f7973a0b1"
+    },
+    "predictions/12.npz": {
+      "bytes": 166577,
+      "sha256": "a56a0eecfcabdf0c405d007aa91d458a67ca1cee9857da2565d9af514f064e2d"
+    },
+    "predictions/13.npz": {
+      "bytes": 121334,
+      "sha256": "2db800de3a669039a16834b94210ce45dcd1b27440564b5e6b7086ee7e598221"
+    },
+    "predictions/14.npz": {
+      "bytes": 141014,
+      "sha256": "aed2a90f471424325763c79a35b108c98e7578f7fdb1c7457d9e174d19fc0f8d"
+    },
+    "predictions/15.npz": {
+      "bytes": 117998,
+      "sha256": "0b230cfd0d7accf7016ea974b635679080d834895e8b28883d1464491fc27178"
+    },
+    "predictions/16.npz": {
+      "bytes": 1214453,
+      "sha256": "948dbfbf01aea346712d7efac97d01de95ce5232b3b48fdbfd5ba1ca71c5048c"
+    },
+    "predictions/17.npz": {
+      "bytes": 524934,
+      "sha256": "5082972aba7ed42c0450f579a8af55d67e1f7144fe6907dec1065dd052bd4053"
+    },
+    "predictions/18.npz": {
+      "bytes": 242416,
+      "sha256": "25679289abca8eee21ab9d0078711918dd9006886d8c76d4515cf5d2ce392526"
+    },
+    "predictions/19.npz": {
+      "bytes": 217195,
+      "sha256": "bd561ae565bdcbfc6b7acf6930bf36612b4820fd5d78d569477a85562facc221"
+    },
+    "predictions/2.npz": {
+      "bytes": 6781215,
+      "sha256": "8f92703a185a136aa003e0cf75e01e4a6e0d900393d8e51ce523a8318a2024e0"
+    },
+    "predictions/20.npz": {
+      "bytes": 180280,
+      "sha256": "7a2666662023780c1ca8d341855204910c1930d2361c409205a31f5cd593f136"
+    },
+    "predictions/21.npz": {
+      "bytes": 149178,
+      "sha256": "e3dc5543b484e9c8d766e3b036402f66773ec78a92c6557778ed378694d44b12"
+    },
+    "predictions/22.npz": {
+      "bytes": 856897,
+      "sha256": "bfeb32a5d9236e32f08bc24721f138eef8f3819e1d414a99ea7a5c9ca3f3ac8f"
+    },
+    "predictions/23.npz": {
+      "bytes": 210919,
+      "sha256": "c469157c7393739bcff995a1b93b3d66a2cd2549e28d00a4041a2fc3439f11ac"
+    },
+    "predictions/24.npz": {
+      "bytes": 87210,
+      "sha256": "c94bb7e2c95116098ccc769df95affe0588cdcfa1e93eb2bff99678c65a11b0b"
+    },
+    "predictions/25.npz": {
+      "bytes": 2423164,
+      "sha256": "15228466566cf4db279caa8e5ed786a212fb40b7d44f8f03d34dc47fa9fd0f27"
+    },
+    "predictions/26.npz": {
+      "bytes": 153817,
+      "sha256": "b7d52e959d4b9f2dd85776e41d75ada8d14a6f9e558fcee931d90263a01d90b7"
+    },
+    "predictions/27.npz": {
+      "bytes": 686816,
+      "sha256": "881a0c16486ae23303a5082c2704cf1925aa4cc4249bf14f881de2a4a18fd476"
+    },
+    "predictions/28.npz": {
+      "bytes": 577341,
+      "sha256": "5175e2dc24df98c9dfd1277bacd50b11c98440016cc19634dbc6e1f3a57f606e"
+    },
+    "predictions/29.npz": {
+      "bytes": 119861,
+      "sha256": "386f38301a5972fb1e909ad1d60017d3993dc4b45ab201e5ce1c876a0f9b5eb5"
+    },
+    "predictions/3.npz": {
+      "bytes": 1610478,
+      "sha256": "6432021d2f9a9b0923ec8f823d17032b1a2cb1054e5b06c57c666c4d3faee402"
+    },
+    "predictions/30.npz": {
+      "bytes": 1181118,
+      "sha256": "dd7fe0bba347a2386d91b835655359b3465a7c57897b8e6fd285699b93520b10"
+    },
+    "predictions/31.npz": {
+      "bytes": 501410,
+      "sha256": "ff4d954e291316cc9fc20ee496f7fa67cdc79d558a3fddf0fef82a0afced5568"
+    },
+    "predictions/32.npz": {
+      "bytes": 188799,
+      "sha256": "5c1748dae891d4de4b22f69f5907ceb8b2b4bd7bc54cb1f0efbe6df0af10cb4a"
+    },
+    "predictions/33.npz": {
+      "bytes": 121459,
+      "sha256": "0dcbd63d97f65b2027fffa7ac0d237c7462392e6a40b740bbcbc23d2811204e5"
+    },
+    "predictions/34.npz": {
+      "bytes": 1627327,
+      "sha256": "4a0152b176911f1c0298df7d16ac4097cfc150f876b3a8e604d11864f69d476f"
+    },
+    "predictions/35.npz": {
+      "bytes": 2151442,
+      "sha256": "ee80fc3d97a070ffdb3c45bd9d78b616e76fbbbbf5e0864716a526e8b8874703"
+    },
+    "predictions/36.npz": {
+      "bytes": 1211770,
+      "sha256": "d09d48255cc75c5931e1bc6c975d51d3fe505e800ab6b88156e8843939a8c3e6"
+    },
+    "predictions/37.npz": {
+      "bytes": 24030,
+      "sha256": "30ef02b882c890271e04aef470ed2b4c88a6d4965d3f40c521c66cc8222974c9"
+    },
+    "predictions/38.npz": {
+      "bytes": 1486263,
+      "sha256": "a683b51b314ac93e58bc041c18eff9f6df447e70df9041e9bebeed8d0aac6d7c"
+    },
+    "predictions/39.npz": {
+      "bytes": 382434,
+      "sha256": "99d4de638b5cfbe2d182df931c83eb9326aa6abf58f9b3d52a3bfe52d2e5cc50"
+    },
+    "predictions/4.npz": {
+      "bytes": 1112924,
+      "sha256": "c1bcd1d30fd79a0aa8bdafda83a4496c490e8bd44c6bfaad7197f2451cd5e36a"
+    },
+    "predictions/5.npz": {
+      "bytes": 625262,
+      "sha256": "be38581b2e69aa021a86ef26571088f5d45063a97c7181bab35a5ac5afaf6438"
+    },
+    "predictions/6.npz": {
+      "bytes": 645135,
+      "sha256": "e3913ae1d4490225b51cc69fb92a226c5eb28eec4fae899325440f87a4d513fe"
+    },
+    "predictions/7.npz": {
+      "bytes": 354798,
+      "sha256": "badc3b6eb6f16fa5b7fe3f45c97396c1eb6bd374f90731668f9aec93bcf32e89"
+    },
+    "predictions/8.npz": {
+      "bytes": 326224,
+      "sha256": "937904abdea27c6e0db7893292630ba935b4332c3beca474f3a27c09c2703fdf"
+    },
+    "predictions/9.npz": {
+      "bytes": 295643,
+      "sha256": "077e14ed637e4d0973677c149a2ce1f7c219d7c0c53cec401681ba14bb9a3dbf"
+    },
+    "predictions/W.npz": {
+      "bytes": 1758,
+      "sha256": "957db3574ddb11d8e91424cf694ae49ffaf794b74c853e0836665516ef9a9a9a"
+    },
+    "predictions/Z.npz": {
+      "bytes": 1758,
+      "sha256": "957db3574ddb11d8e91424cf694ae49ffaf794b74c853e0836665516ef9a9a9a"
+    }
+  }
+}

@@ -7,3 +7,6 @@ __pycache__/
 
 /final_panel/genotypes.gt.bcf
 /final_panel/genotypes.gt.bcf.restoring
+
+/final_panel_imputed_v1/genotypes.gt.bcf
+/final_panel_imputed_v1/genotypes.gt.bcf.restoring

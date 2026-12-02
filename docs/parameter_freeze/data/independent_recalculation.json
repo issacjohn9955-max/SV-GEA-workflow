@@ -1,0 +1,10 @@
+{
+  "verification": "PASS",
+  "masked_cells": 6065871,
+  "accepted_cells": 901337,
+  "exact_calls": 873401,
+  "exact_nonreference_calls": 388279,
+  "nonreference_union_among_accepted": 416215,
+  "truth_fields_verified_against_input": "GT, DP, GQ",
+  "formal_production": false
+}

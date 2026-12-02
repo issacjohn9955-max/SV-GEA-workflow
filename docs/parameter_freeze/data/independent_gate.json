@@ -1,0 +1,225 @@
+{
+  "rule": {
+    "min_donor_probability": 0.9,
+    "min_training_maf": 0.05,
+    "max_marker_missing": 0.2
+  },
+  "minimum_calls": 300,
+  "min_concordance": 0.95,
+  "min_nrc": 0.8,
+  "min_class_precision": 0.9,
+  "min_class_predictions": 100,
+  "n_passing_chromosomes": 38,
+  "chromosomes": {
+    "1": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "2": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "3": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "4": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "5": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "6": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "7": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "8": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "9": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "10": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "11": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "12": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "13": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "14": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "15": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "16": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "17": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "18": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "19": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "20": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "21": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "22": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "23": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "24": {
+      "pass": true,
+      "blocked_genotypes": [
+        2
+      ],
+      "reasons": []
+    },
+    "25": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "26": {
+      "pass": true,
+      "blocked_genotypes": [
+        2
+      ],
+      "reasons": []
+    },
+    "27": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "28": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "29": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "30": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "31": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "32": {
+      "pass": true,
+      "blocked_genotypes": [
+        0,
+        2
+      ],
+      "reasons": []
+    },
+    "33": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "34": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "35": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "36": {
+      "pass": true,
+      "blocked_genotypes": [],
+      "reasons": []
+    },
+    "37": {
+      "pass": false,
+      "blocked_genotypes": [
+        2
+      ],
+      "reasons": [
+        "exact_concordance"
+      ]
+    },
+    "38": {
+      "pass": true,
+      "blocked_genotypes": [
+        2
+      ],
+      "reasons": []
+    },
+    "39": {
+      "pass": true,
+      "blocked_genotypes": [
+        2
+      ],
+      "reasons": []
+    }
+  }
+}
