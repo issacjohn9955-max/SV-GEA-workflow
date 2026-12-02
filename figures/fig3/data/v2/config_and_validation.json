@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "observed_pilot_chr1_1_10mb_1505",
+  "subgroup_individuals": 1326,
+  "subgroup_groups_any": 75,
+  "subgroup_groups_three_or_more": 75,
+  "subgroup_blocks_included": 25,
+  "seed": 3122026,
+  "block_bootstrap_replicates": 999,
+  "nominal_tests": "Partial-rank nominal t and BH are descriptive with potential spatial dependence.",
+  "influence": "Five existing Fig. 4 targets selected before this sensitivity rerun; PCs are fixed.",
+  "subgroup": "Independent Chr1-excluded PCA; geographic-only, plus 3 PC and plus 5 PC comparisons.",
+  "archived_empty_leave_one": "Original extension required a partial-rank BH discovery; none qualified.",
+  "sha256": {
+    "candidate_bootstrap.tsv": "a1888875e3c4ecf69b42c6c9c18bfae98c6a0d148a17622ef36e040c2285e6d6",
+    "candidate_callability.tsv": "7806e3076c3c0c81fdd081501df0f5c040ec8d9a88b3efd61df1a29e5c2fb407",
+    "candidate_influence.tsv": "6493e0662d54c81adddff457112d3f0fe1f74aa769e34aa300a472cda5f9a15c",
+    "candidate_partial_rank.tsv": "5bf359f8add496f5901dbc818263a8d1e10a4ac0ae7ce94d933020fa7c065d73",
+    "grcg7b_contigs.tsv": "4f67bf20b8ff104279881b4f17253da3286af7a8181d76424078df7da1d8f606",
+    "loco_chinese_indigenous_eigen.tsv": "0795eec724cdd808d1b4f6ae77a3ada7adf7eed2f1bd206a90e541ca73d7b4d4",
+    "loco_chinese_indigenous_scores.tsv": "cbb80fe91b3568c65efcdf232272dc456496915da6e8fe137c7dcb0a37d12b66",
+    "loco_full_eigen.tsv": "1b84e5e6a5fd557ba271e2b387ce2efc2a25d8ffdefd4e4a6bb1620d3601752b",
+    "loco_full_scores.tsv": "63cb61ba1d1c18138557bba19700374395caa39beb390974c6717bd9feb122e8",
+    "partial_rank_all_models.tsv.gz": "81ed425889842f67f5c69f6f0c8a23c438804587a0ddc5fb56d5a8d0d1ba279c",
+    "spatial_residuals.tsv": "dbab65b106d427eac4d396c3d349b83b500af88f9411d0c7db9eac58cc273a18",
+    "subgroup_environment_coverage.tsv": "44a5a14d9cd24944498fc0ea19c6e9bcb97d55f8856410c8cb04e429bcc65889",
+    "subgroup_loco_group_pcs.tsv": "0333920fec0714f8a9a8a2b3c733a38da04d019d7cc911ffac8f75799bf3b984",
+    "testability.tsv": "36ac88ae234ed28a911dd6c07b80f14183ac46234e520495f7f91e3dc16dbf79"
+  }
+}

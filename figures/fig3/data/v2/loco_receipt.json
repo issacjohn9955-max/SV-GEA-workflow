@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "frozen_bcf": {
+    "bytes": 46851591,
+    "sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7"
+  },
+  "archive_pca_reproduced": true,
+  "whole_genome_variable_columns": 78427,
+  "genome_alt_columns": 79173,
+  "outside_chr1_alt_columns": 64440,
+  "cohorts": {
+    "full": {
+      "samples": 1505,
+      "variable_columns": 63835
+    },
+    "chinese_indigenous": {
+      "samples": 1326,
+      "variable_columns": 63618
+    }
+  },
+  "bcftools": "bcftools 1.24",
+  "numpy": "2.5.3",
+  "sha256": {
+    "grcg7b_contigs.tsv": "4f67bf20b8ff104279881b4f17253da3286af7a8181d76424078df7da1d8f606",
+    "loco_chinese_indigenous_eigen.tsv": "0795eec724cdd808d1b4f6ae77a3ada7adf7eed2f1bd206a90e541ca73d7b4d4",
+    "loco_chinese_indigenous_scores.tsv": "cbb80fe91b3568c65efcdf232272dc456496915da6e8fe137c7dcb0a37d12b66",
+    "loco_full_eigen.tsv": "1b84e5e6a5fd557ba271e2b387ce2efc2a25d8ffdefd4e4a6bb1620d3601752b",
+    "loco_full_scores.tsv": "63cb61ba1d1c18138557bba19700374395caa39beb390974c6717bd9feb122e8"
+  }
+}
