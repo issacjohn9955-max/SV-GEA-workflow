@@ -63,6 +63,9 @@ def inputs(number, args):
     sources.extend(path for path in (FIGURES / f"fig{number}").rglob("*")
                    if path.is_file() and "scripts" in path.parts and "__pycache__" not in path.parts)
     if number == 1:
+        sources.extend((FIGURES / "fig1/data/genome_pca").glob("*.tsv"))
+        sources.extend((ROOT / "docs/parameter_review_20261202").glob("*eigenvalues.tsv"))
+        sources.extend((FIGURES / "fig3/data/v2").glob("loco_chinese_indigenous_*.tsv"))
         sources.extend((FIGURES / "fig1/data").glob("*.tsv"))
         sources.append(ROOT / "final_panel_pilot/environment_audit/retained_sample_alignment.tsv")
     if number in (2, 4):
@@ -74,12 +77,25 @@ def inputs(number, args):
             sources.extend(ROOT / name for name in ("tests/check_climate.py",
                            "final_panel/environment_group_summary.tsv", "final_panel/environment_correlations.tsv"))
         sources.extend(args.rasters / f"wc2.1_5m_{layer}.tif" for layer in layers)
+    if number in (3, 4):
+        sources.extend((FIGURES / "fig3/data/v2").glob("*.tsv"))
+    if number == 2:
+        sources.append(PILOT_RESULTS / "prepared/environment_vif.tsv")
     if number == 3:
+        sources.extend((FIGURES / "fig4/data").glob("*.tsv"))
         sources.append(FIGURES / "fig1/output/gea/data/individual_classification.tsv")
     if number == 4:
         sources.extend(path for path in (FIGURES / "fig4/data").rglob("*") if path.is_file())
+    if number == 5:
+        sources.extend(p for p in args.fig5_data.glob("*.tsv"))
+        sources.extend((FIGURES / "fig5/data/archive").glob("*.*"))
+        sources.extend((FIGURES / "fig4/data/v2").glob("*.tsv"))
+        sources.extend((PILOT_RESULTS / "prepared").glob("checkpoint.json"))
+        sources.extend((FIGURES / "fig4/data").glob("candidate_registry.tsv"))
+        sources.extend([ROOT / "extended/run.py", ROOT / "scripts/ml_predict.py",
+                        PILOT_RESULTS / "prepared/marker_catalog.tsv.gz"])
     software = {"python": sys.version}
-    for name in (("Pillow",) if number == 1 else ("numpy", "pandas", "scipy", "matplotlib", "Pillow")):
+    for name in ("numpy", "pandas", "scipy", "matplotlib", "Pillow"):
         software[name] = version(name)
     if number == 1:
         software["R"] = subprocess.check_output(
@@ -117,16 +133,23 @@ def render(number, args):
         raster_args = ["--rasters", str(args.rasters)]
         env = os.environ | {"FIG1_PYTHON": py, "FIG4_PYTHON": py, "FIG4_SOURCE_ROOT": str(ROOT)}
         commands = {
-            1: [[args.rscript, script / "render_fig1.R", dest / "output", "gea"]],
-            2: [[py, script / "plot_fig2.py", "--out", dest, *raster_args]],
-            3: [[py, script / "plot_pilot.py", "--out", dest, "--run", args.run]],
-            4: [["bash", script / "render_all", "--out", dest, *raster_args, "--bcftools", args.bcftools],
-                [py, script / "utils/validate.py", "--out", dest, "--bcftools", args.bcftools]],
+            1: [[args.rscript, script / "render_fig1.R", dest / "output", "gea", "paper"],
+                [py, script / "plot_structure.py", "--out", dest]],
+            2: [[py, script / "plot_fig2.py", "--out", dest, *raster_args],
+                [py, script / "plot_climate_maps.py", "--out", dest, *raster_args],
+                [py, script / "plot_climate_structure.py", "--out", dest]],
+            3: [[py, script / "plot_pilot.py", "--out", dest, "--run", args.run],
+                [py, script / "plot_robustness.py", "--out", dest]],
+            4: [["bash", script / "render_all", "--out", dest, *raster_args, "--bcftools", args.bcftools, "--profile", "paper"],
+                [py, script / "utils/validate.py", "--out", dest, "--bcftools", args.bcftools, "--profile", "paper"],
+                [py, script / "plot_support.py", "--out", dest]],
+            5: [[py, script / "plot.py", "--out", dest, "--data", args.fig5_data],
+                [py, script / "integrate.py", "--out", dest / "derived", "--data", args.fig5_data]],
         }
         for command in commands[number]:
             subprocess.run(command, env=env, check=True)
         for panel in (panel for panel in panels(staging) if panel.number == number):
-            for export in (panel.png, panel.pdf, panel.slide, panel.svg if number in (1, 4) else None):
+            for export in (panel.png, panel.pdf, panel.svg if panel.vector else None):
                 if export is not None and not export.is_file():
                     raise FileNotFoundError(export)
         (dest / receipt.name).write_text(json.dumps({"inputs": sources, "artifacts": artifacts(dest)}, indent=2) + "\n")
@@ -137,7 +160,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run", type=Path, default=PILOT_RESULTS)
-    parser.add_argument("--figures", nargs="+", type=int, choices=(1, 2, 3, 4))
+    parser.add_argument("--figures", nargs="+", type=int, choices=(1, 2, 3, 4, 5))
+    parser.add_argument("--fig5-data", type=Path, default=FIGURES / "fig5/data")
     parser.add_argument("--rasters", type=Path, default=os.getenv("SV_WORLDCLIM_RASTERS"))
     parser.add_argument("--rscript", default=os.getenv("SV_RSCRIPT", "Rscript"))
     parser.add_argument("--bcftools", default=os.getenv("SV_BCFTOOLS", "bcftools"))
@@ -146,10 +170,10 @@ def main():
     run_id = settings.get("panel_id")
     if settings["kind"] != "observed" or run_id not in (PILOT_ID, FROZEN_ID):
         parser.error("Use figures/render.py for synthetic, historical or other analysis runs.")
-    numbers = sorted(set(args.figures or ([1, 2, 3, 4] if run_id == PILOT_ID else [1, 2])))
-    if {3, 4}.intersection(numbers):
+    numbers = sorted(set(args.figures or ([1, 2, 3, 4, 5] if run_id == PILOT_ID else [1, 2])))
+    if {3, 4, 5}.intersection(numbers):
         if run_id != PILOT_ID:
-            parser.error("Formal Fig. 3–4 are pending. This renderer requires the released Chr1 pilot.")
+            parser.error("Formal Fig. 3–4 are pending. Current Fig. 3–5 require the released Chr1 pilot.")
         verify_run(args.run)
     frozen = json.loads((ROOT / "final_panel/manifest.json").read_text())
     if digest(FROZEN_GROUPS) != frozen["files"]["groups.tsv"]["sha256"]:

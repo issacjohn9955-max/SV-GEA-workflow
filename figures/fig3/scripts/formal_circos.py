@@ -17,11 +17,23 @@ STAT_COLUMNS = ['locus', 'environment', 'p', 'q', 'status', 'robust_candidate']
 MARKER_COLUMNS = ['locus', 'chrom', 'position', 'end', 'record_id', 'alt_index', 'sv_type']
 FORMAL_ID = 'chicken_sv_gea_1505_20261202'
 EXPECTED_CONTIGS = FIGURES / 'fig3/data/v2/grcg7b_contigs.tsv'
+EXPECTED_ALT_IDENTITY = EXPECTED_CONTIGS.with_name('grcg7b_alt_identity.json')
+IDENTITY_COLUMNS = ['locus', 'chrom', 'position', 'end', 'record_id', 'alt_index']
 SV_TYPE = {'insertion': '#487e81', 'deletion': '#af7051', 'complex': '#80779d', 'other': '#75818b'}
 
 
 def read(path):
     return pd.read_csv(path, sep='\t', dtype={'chrom': str})
+
+
+def marker_identity(markers):
+    """Hash the identity of each ALT column in deterministic locus order."""
+    identity = markers[IDENTITY_COLUMNS].sort_values('locus')
+    h = hashlib.sha256()
+    for locus, chrom, pos, end, record, alt in identity.itertuples(index=False, name=None):
+        key = [str(locus), str(chrom), int(pos), int(end), str(record), int(alt)]
+        h.update((json.dumps(key, separators=(',', ':'), ensure_ascii=True) + '\n').encode())
+    return h.hexdigest()
 
 
 def validate(markers, stats, contigs, alpha):
@@ -107,7 +119,7 @@ def build(markers, joined, contigs, alpha, note):
     heading(fig, 'Genome-wide SV–environment associations',
             f'{note} · Outer tracks: chromosome, ALT density and SV type')
     fig.text(.5, .058, 'Association tracks, outside to inside: ' + ', '.join(e.upper() for e in ENV)
-             + f'  ·  Color: BH q ≤ {alpha:g}  ·  Open ring: robust candidate',
+             + f'  ·  Color: q ≤ {alpha:g}  ·  Open ring: robust candidate',
              ha='center', fontsize=8, color=MUTED)
     fig.text(.5, .035, f'Maximum association-track scale: −log₁₀(P) = {maximum:.2f} · '
              + 'SV types: ' + ', '.join(SV_TYPE), ha='center', fontsize=8, color=MUTED)
@@ -134,6 +146,9 @@ def formal(folder, out):
     if len(markers) != 79_173 or markers.chrom.nunique() < 20:
         raise ValueError('Expected the complete genome-wide ALT catalog with explicit untested rows.')
     joined = validate(markers, assoc, contigs, receipt['alpha'])
+    expected = json.loads(EXPECTED_ALT_IDENTITY.read_text())
+    if expected['bcf_sha256'] != bcf or marker_identity(markers) != expected['alt_identity_sha256']:
+        raise ValueError('Formal ALT identifiers, graph record IDs and GRCg7b anchors differ from the frozen BCF.')
     if joined[joined.status.eq('tested')].chrom.nunique() < 20:
         raise ValueError('Analysis tests do not cover the genome-wide scope.')
     save(build(markers, joined, contigs, receipt['alpha'], receipt['p_definition']),

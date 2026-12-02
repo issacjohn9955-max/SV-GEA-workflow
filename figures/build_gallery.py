@@ -14,32 +14,35 @@ TITLES = {
     2: ("冻结 GEA 队列的环境梯度", "84 个环境组等权。"),
     3: ("SV–环境关联", "1,505 只鸡的 Chr1:1–10 Mb pilot。Fig. 3A 和正式全基因组面板待完成。"),
     4: ("候选 SV 精细尺度证据", "1,505 只鸡的 Chr1:1–10 Mb pilot。五个候选—环境组合。正式全基因组面板待完成。"),
+    5: ("空间预测与泛化", "1,505 只鸡的 Chr1:1–10 Mb pilot。84 个环境组，34 个外层留出区块。"),
 }
 
 
 def gallery():
     manifest = StringIO()
     writer = csv.writer(manifest, delimiter="\t", lineterminator="\n")
-    writer.writerow(("figure", "panel", "scope", "paper_png", "paper_pdf", "paper_svg", "ppt_png"))
+    writer.writerow(("figure", "panel", "scope", "paper_png", "paper_pdf", "paper_svg"))
     for number, (title, scope) in TITLES.items():
         folder = ENTRY / f"fig{number}"
         lines = [f"# Fig. {number} · {title}", "", scope, "",
                  f"[面板、数据及复现说明](../../figures/fig{number}/README.md) · [全部主图](../README.md)",
-                 "", "| 面板 | 论文 PNG | 论文 PDF | 论文 SVG | PPT PNG |",
+                 "", "| 面板 | 论文 PNG | 论文 PDF | 论文 SVG |",
                  "| --- | --- | --- | --- | --- |"]
         for panel in (panel for panel in panels() if panel.number == number):
-            paths = [panel.png, panel.pdf, panel.svg if number in (1, 4) else None, panel.slide]
+            paths = [panel.png, panel.pdf, panel.svg if panel.vector else None]
             for path in filter(None, paths):
                 if not path.is_file():
                     raise FileNotFoundError(path)
-            names = ("PNG", "PDF", "SVG", "PPT")
+            names = ("PNG", "PDF", "SVG")
             links = [f"[{name}](../../{relative_to_repo(path)})" if path else "—"
                      for name, path in zip(names, paths)]
             lines.append("| " + " | ".join((panel.label, *links)) + " |")
             writer.writerow((number, panel.label, panel.scope,
                              *(relative_to_repo(path) if path else "" for path in paths)))
-        if number in (2, 3):
-            lines += ["", "PPT 可嵌入论文 PNG。本图沿用原版式。"]
+        if number == 5:
+            lines += ["", "[MAE、RMSE、R² 与 Skill](../../figures/fig5/data/metrics.tsv)"
+                      " · [ΔMAE 与 ΔRMSE](../../figures/fig5/data/paired_metrics.tsv)"
+                      " · [Fig. 5G 结构化证据表](../../figures/fig5/derived/integrative_evidence.tsv)"]
         yield folder / "README.md", "\n".join(lines) + "\n"
     yield ENTRY / "manifest.tsv", manifest.getvalue()
 

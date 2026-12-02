@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'figures/fig5/scripts'), str(ROOT / 'figures/fig3/scripts')]
 from analyze import CONFIG, KEYS, LEGACY, MODELS, PAIRS, observed, pairwise_distance, prepare_fold, read, sha
-from formal_circos import ENV, build, formal, validate
+from formal_circos import ENV, build, formal, marker_identity, validate
 from figures.shared.contract import FIGURES, PILOT_RESULTS
 
 DEFAULT = FIGURES / 'fig5/data'
@@ -141,6 +141,8 @@ def check_formal():
     valid = pd.DataFrame([(locus, env, .001, .005, 'tested', env == 'bio3') for locus in markers.locus for env in ENV],
                          columns=['locus','environment','p','q','status','robust_candidate'])
     valid.loc[0, ['p', 'q', 'status', 'robust_candidate']] = [np.nan, np.nan, 'untested', False]
+    assert marker_identity(markers) == marker_identity(markers.iloc[::-1])
+    assert marker_identity(markers) != marker_identity(markers.assign(position=[2, 555]))
     joined = validate(markers, valid, contigs, .05)
     assert len(joined) == len(markers)*len(ENV)
     for bad_markers, bad_associations in [(markers.assign(end=9_000_000), valid),

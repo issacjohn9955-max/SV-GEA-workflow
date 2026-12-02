@@ -99,8 +99,9 @@ def render(out):
         for k in (3, 5, 10):
             val = sub[col].iloc[k-1] * 100
             ax.scatter(k, val, color=POPULATION['Selected breeds'], s=22, zorder=3)
-            ax.annotate(f'PC{k}', (k, val), xytext=((10 if k == 3 else 14 if k == 5 else 17),
-                                                    17 if k == 3 else 8 if k == 10 else -12), textcoords='offset points',
+            offsets = ({3: (18, 16), 5: (20, 8), 10: (22, -12)} if col == 'PVE'
+                       else {3: (12, -19), 5: (24, 2), 10: (21, -12)})
+            ax.annotate(f'PC{k}', (k, val), xytext=offsets[k], textcoords='offset points',
                         fontsize=8, ha='center', arrowprops={'arrowstyle': '-', 'lw': .45})
         ax.set(xlabel='Principal component', ylabel=label, xlim=(0, 51))
         ax.grid(axis='y', alpha=.2)

@@ -1,6 +1,6 @@
 # Chicken SV–environment workflow
 
-**[现行主图 Fig. 1–4](figures_current/)** · [复现与目录说明](figures/) · [补充图与历史图](figures/supplement/) · [迁移验收](docs/figure_integration/)。Fig. 1–2 使用冻结 GEA 设计。Fig. 3B–G 和 Fig. 4A–G 仅展示 1,505 只的 Chr1:1–10 Mb pilot。Fig. 3A 与正式全基因组 Fig. 3–4 待完成。
+**[现行论文图 Fig. 1–5](figures_current/)** · [复现与目录说明](figures/) · [补充图与历史图](figures/supplement/) · [v2 数据、验收和缺项](docs/scientific_figure_v2.md)。Fig. 1–2 使用冻结 GEA 队列。Fig. 3–5 的关联、精细尺度和预测结果来自 1,505 只的 Chr1:1–10 Mb pilot。Fig. 3A 的正式全基因组 Circos 接口已提供，正式全基因组统计待定。
 
 **当前正式面板：[1505只冻结面板](final_panel/README.md)，84个环境组、79,200条完整SV记录。后续分析使用 `final_panel/run.json`。旧 `pilot/` 为历史1484只试跑。**
 
@@ -22,7 +22,7 @@
 
 - [SV–环境扩展算法](extended/README.md)接入单环境 LFMM2、K 敏感性、偏秩与 RDA 阈值敏感性、同方向跨方法支持和空间随机森林。核心偏 RDA、联合 LFMM2、偏秩相关与核岭流程继续使用同一冻结输入。
 - [环境—个体—基因型核对](audit/README.md)汇总冻结 1,505 只、QC 1,523 只登记及全范围／窗口两套验收。
-- [论文与汇报图组](publication/README.md)提供采用现行 Fig. 1–4 的英文示范论文和中文阶段汇报 PPT，以及补充图的复现入口。
+- [论文图组](publication/README.md)提供插入现行 Fig. 1–5 的英文示范稿及补充图复现入口。
 
 ### 审核与入组
 
@@ -82,7 +82,7 @@ python3 figures/render_main.py --figures 1 3 --out runs/current_plots
 python3 figures/render.py --run pilot/results --audit pilot/environment_audit --out runs/chr1_diagnostics
 ```
 
-`SV_RENDER_FIGURES=main` 在验证完成的正式统计运行后重绘 Fig. 1–2，或在与归档 Chr1 pilot 一致的试跑完成后重绘 Fig. 1–4。Fig. 2 和 4B 需要设置 `SV_WORLDCLIM_RASTERS`。原 `SV_RENDER_FIGURES=1` 继续绘制本次运行的补充与诊断图。
+`SV_RENDER_FIGURES=main` 在验证完成的正式统计运行后重绘 Fig. 1–2，或在与归档 Chr1 pilot 一致的试跑完成后重绘 Fig. 1–5 的论文版。Fig. 2 和 4B 需要设置 `SV_WORLDCLIM_RASTERS`。原 `SV_RENDER_FIGURES=1` 继续绘制本次运行的补充与诊断图。
 
 ### 全面板核对与本地输入准备
 
@@ -110,7 +110,7 @@ bash status.sh runs/panel_analysis
 | [pilot/](pilot/) | 10 Mb 替代 ID 的 GT-only BCF 和索引、两张冻结模型输入表、1,488 个体的环境对照、审核及参考输出 |
 | [pilot/results/](pilot/results/) | 首次实测的全部 12 阶段结果，包含全位点关联、排序载荷和 ML 留出预测 |
 | [pilot/environment_audit/](pilot/environment_audit/) | 1,534 个保留个体的分型与环境对照、83 个代理点、50 个暂挂、223 个上游排除及证据核对 |
-| [figures/](figures/) · [figures_current/](figures_current/) | 现行 Fig. 1–4、Fig. 5 预留、共享库和补充图 |
+| [figures/](figures/) · [figures_current/](figures_current/) | 现行 Fig. 1–5、共享库和补充图 |
 | [preflight/](preflight/) | 31 个后补 call 的全面板核对、严格共有位点和本地 BCF 组装 |
 | [scripts/](scripts/) | `freeze_curated_window.py` 生成试跑输入，`prepare.py` 计算 PCA 和方法矩阵，`models.R` 运行偏 RDA/LFMM2，`partial_correlation.py` 运行偏相关，`ml_predict.py` 运行机器学习，`workflow.py` 调度和验收 |
 | [configs/run.template.json](configs/run.template.json) | 正式配置。路径相对于 JSON 所在目录。使用已对齐的联合 BCF/VCF、每个体一行的样本 TSV 和每环境组一行的气候 TSV |

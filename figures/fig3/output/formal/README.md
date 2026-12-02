@@ -6,7 +6,7 @@ Formal associations are pending. The release contains the GRCg7b BCF contig-leng
 python figures/fig3/scripts/formal_circos.py /path/to/approved_formal_artifact --out /path/to/new/fig3A
 ```
 
-The input manifest must specify `panel_id`, `scope=formal_genome_wide`, `kind=observed`, `assembly=GRCg7b`, `coordinate_system=vcf_1_based_inclusive`, `bcf_sha256`, `alpha`, `model_configuration`, `p_definition`, `q_family`, `robust_candidate_rule`, and SHA-256 entries for both compressed TSVs below. Before release the analyst must certify the source ALT mapping and the model-specific causal scope.
+The input manifest must specify `panel_id`, `scope=formal_genome_wide`, `kind=observed`, `assembly=GRCg7b`, `coordinate_system=vcf_1_based_inclusive`, `bcf_sha256`, `alpha`, `model_configuration`, `p_definition`, `q_family`, `robust_candidate_rule`, and SHA-256 entries for both compressed TSVs below. The renderer compares the identity of every ALT, graph record, chromosome, anchor, endpoint and index with the digest derived from the frozen BCF. Statistical scope and candidate selection rules are reviewed before release.
 
 | File | Required TSV columns |
 |---|---|

@@ -195,7 +195,7 @@ def analyze(out, loco, bcftools):
         for suffix in ('scores.tsv', 'eigen.tsv'):
             f = f'loco_{label}_{suffix}'
             (out / f).write_bytes((loco / f).read_bytes())
-    for name in ('loco_receipt.json', 'grcg7b_contigs.tsv'):
+    for name in ('loco_receipt.json', 'grcg7b_contigs.tsv', 'grcg7b_alt_identity.json'):
         (out / name).write_bytes((loco / name).read_bytes())
     path = out / 'config_and_validation.json'
     path.write_text(json.dumps({'status': 'PASS', 'scope': SCOPE, 'subgroup_individuals': len(subgroup),

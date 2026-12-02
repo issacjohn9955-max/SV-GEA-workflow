@@ -2,3 +2,4 @@
 *.bcf binary
 *.tsv whitespace=-blank-at-eol
 *.csi binary
+*.svg whitespace=-blank-at-eol

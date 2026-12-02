@@ -13,6 +13,8 @@ class Panel:
     scope: str
     stem: Path
     slide: Path | None = None
+    vector: bool = True
+    revision: bool = False
 
     @property
     def png(self):
@@ -26,6 +28,41 @@ class Panel:
     def svg(self):
         return self.stem.with_suffix(".svg")
 
+
+V2_PANELS = {
+    1: (
+        ("A · Global proxy map", "Fig1A_world"), ("A · China proxy map", "Fig1A_china"),
+        ("D · Whole-genome SV PCA", "Fig1D_genome_pca"), ("D · Subgroup Chr1-excluded PCA", "Fig1D_subgroup_loco"),
+        ("E · Explained variance", "Fig1E_explained_variance"),
+    ),
+    2: (
+        *((f"A · {e} climate gradient", f"Fig2A_{e}") for e in ("BIO3", "BIO15", "BIO18", "WIND", "SRAD")),
+        ("B · Climate by population", "Fig2B_stratified"), ("C · Spearman correlations", "Fig2C_spearman"),
+        ("D · Climate and explicit design VIF", "Fig2D_design_vif"),
+        ("E · Extreme groups and sample sizes", "Fig2E_extreme_groups"), ("F · Environmental PCA", "Fig2F_environment_pca"),
+        ("F · Geographic coverage by category", "Fig2F_group_coverage"),
+    ),
+    3: (
+        *((f"B · {e} LFMM2 pilot scan", f"Fig3B_{e}") for e in ("BIO3", "BIO15", "BIO18", "WIND", "SRAD")),
+        ("H · Candidate evidence matrix", "Fig3H_candidate_evidence"),
+        ("I · Subgroup and structure sensitivity", "Fig3I_subgroup_sensitivity"),
+    ),
+    4: (
+        ("D/F · Frequency and LD denominators", "Fig4DF_frequency_ld_support"),
+        ("E · Candidate influence diagnostics", "Fig4E_influence"),
+        ("G · Abdominal-fat ATAC-seq context", "Fig4G_atac_context"),
+    ),
+    5: (
+        ("A · Spatial nested cross-validation", "Fig5A_spatial_design"),
+        ("B · Climate prediction skill", "Fig5B_performance"),
+        ("C · Observed and OOF predicted climate", "Fig5C_oof"),
+        ("D · Incremental value of SV features", "Fig5D_incremental_value"),
+        ("E · Spatial residuals", "Fig5E_residual_maps"),
+        ("E · Block errors and denominators", "Fig5E_block_errors"),
+        ("E · Holdout sensitivity", "Fig5E_holdout_sensitivity"),
+        ("F · Foldwise feature eligibility", "Fig5F_eligibility"),
+    ),
+}
 
 CLIMATE_PANELS = (
     ("A · BIO3", "A_bio3"), ("A · BIO15", "A_bio15"), ("A · BIO18", "A_bio18"),
@@ -62,9 +99,9 @@ def panels(figures=FIGURES):
     ):
         yield Panel(1, label, "frozen_gea", cohort / "paper" / stem, cohort / "ppt" / f"{stem}.png")
     for label, stem in CLIMATE_PANELS:
-        yield Panel(2, label, "frozen_gea", figures / "fig2/output" / stem)
+        yield Panel(2, label, "frozen_gea", figures / "fig2/output" / stem, vector=False)
     for label, stem in ASSOCIATION_PANELS:
-        yield Panel(3, label, "pilot_chr1_10mb_1505", figures / "fig3/output/pilot" / stem)
+        yield Panel(3, label, "pilot_chr1_10mb_1505", figures / "fig3/output/pilot" / stem, vector=False)
     with (FIGURES / "fig4/data/candidate_registry.tsv").open() as stream:
         candidates = list(csv.DictReader(stream, delimiter="\t"))
     directories = {path.name[4]: path.name for path in (FIGURES / "fig4").glob("fig4?_*")}
@@ -75,6 +112,12 @@ def panels(figures=FIGURES):
             for label, stem in entries:
                 yield Panel(4, f"{key} · {label}", "pilot_chr1_10mb_1505",
                             folder / stem, folder / f"{stem}_ppt.png")
+
+    for number, rows in V2_PANELS.items():
+        folder = figures / f"fig{number}" / ("output" if number == 5 else "output/v2")
+        scope = "frozen_gea" if number in (1, 2) else "pilot_chr1_10mb_1505"
+        for label, stem in rows:
+            yield Panel(number, label, scope, folder / "paper" / stem, revision=True)
 
 
 def relative_to_repo(path):

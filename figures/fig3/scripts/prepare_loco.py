@@ -16,6 +16,7 @@ from figures.shared.contract import FIGURES, GEA_CLASSIFICATION, ROOT
 sys.path.insert(0, str(ROOT / 'scripts'))
 from prepare import pca, query_bcf
 from restore_panel_data import restore
+from formal_circos import marker_identity
 
 
 def progress(n, label):
@@ -61,6 +62,10 @@ def prepare(out, bcftools):
                 if 'length' in attrs:
                     contigs.append((attrs['ID'], int(attrs['length'])))
         pd.DataFrame(contigs, columns=['chrom', 'length']).to_csv(out / 'grcg7b_contigs.tsv', sep='\t', index=False)
+        (out / 'grcg7b_alt_identity.json').write_text(json.dumps({
+            'bcf_sha256': manifest['files'][name]['sha256'], 'alt_columns': len(markers),
+            'alt_identity_sha256': marker_identity(markers),
+        }, indent=2) + '\n')
         progress(2, 'ALT_dosage_decoded')
         scores, eigen, keep = pca(dose)
         ref = pd.read_csv(FIGURES / 'fig1/data/genome_pca/final1505_genome_PC1_PC10.tsv', sep='\t')
