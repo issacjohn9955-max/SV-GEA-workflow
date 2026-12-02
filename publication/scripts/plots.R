@@ -42,7 +42,7 @@ draw_geo <- function(china=FALSE, blocks=FALSE) {
   par(mar=c(2.5,2.8,2,.25))
   limx <- if (china) c(72,137) else c(-180,180)
   limy <- if (china) c(15,55) else c(-49,69)
-  plot(NA,xlim=limx,ylim=limy,xlab="Longitude",ylab="Latitude",xaxs="i",yaxs="i",asp=1)
+  plot(NA,xlim=limx,ylim=limy,xlab="Longitude",ylab="Latitude",xaxs="i",yaxs="i",asp=if(china) 1 else NA)
   map <- jsonlite::fromJSON("figures/assets/world_countries_110m.geojson",simplifyVector=FALSE)$features
   ring <- function(coords) {
     a <- do.call(rbind,lapply(coords,unlist))

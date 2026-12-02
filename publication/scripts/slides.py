@@ -43,6 +43,14 @@ notes = [
     '外层留出 34 个空间区块，每个环境组作为一个预测单元。',
     '在相同外层区块做非线性对照，仅用训练组筛选 SV 特征。',
 ]
+atlas = [
+    ("全球英文名标注图", "01_global_named"),
+    ("西南地区英文名标注图", "02_southwest_named"),
+    ("西部和西北地区英文名标注图", "03_west_named"),
+    ("南部和东部地区英文名标注图", "04_east_south_named"),
+    ("北部和东北地区英文名标注图", "05_north_named"),
+]
+atlas_note = "引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。"
 assert len(notes)==len(rows)
 text=['---','title: "鸡结构变异与环境关联"','subtitle: "冻结队列 · 10 Mb试跑 · 可复用分析与制图"','date: "2026-12-02"','---','']
 for title,note in slides:
@@ -51,4 +59,86 @@ for i,(title,note) in enumerate(main,1):
     text += [f'## 主图 {i} · {title}','',note,'',f'![](../examples/main/Figure_{i:02d}.png){{width=8.9in}}','']
 for row,note in zip(rows,notes):
     text += [f"## {row['id'][:2]} · {row['title']}",'',note,'',f"![](../examples/panels/{row['id']}.png){{height=4.25in}}",'']
+for title,name in atlas:
+    text += [f'## {title}','',atlas_note,'',f'![](../examples/atlas/{name}.png){{height=4.25in}}','']
 (pub/'slides/phase_report_zh.md').write_text('\n'.join(text).rstrip()+'\n')
+
+# Native editable objects and one figure per slide, on a 16:9 canvas.
+import struct
+from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.dml.color import RGBColor
+from pptx.util import Inches, Pt
+
+deck = Presentation()
+deck.slide_width, deck.slide_height = Inches(13.333), Inches(7.5)
+NAVY, TEAL, SLATE, FAINT, WHITE = ('15283E','287E8E','536A7D','EDF4F7','FFFFFF')
+
+
+def box(slide, x, y, w, h, color):
+    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,*(Inches(n) for n in (x,y,w,h)))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = RGBColor.from_string(color)
+    shape.line.fill.background()
+    return shape
+
+
+def label(slide, x, y, w, h, text, size, color=NAVY, bold=False):
+    shape = slide.shapes.add_textbox(*(Inches(n) for n in (x,y,w,h)))
+    frame = shape.text_frame
+    frame.margin_left = frame.margin_right = Inches(0)
+    frame.word_wrap = True
+    paragraph = frame.paragraphs[0]
+    run = paragraph.add_run()
+    run.text = text
+    run.font.name = 'Noto Sans CJK SC'
+    run.font.size = Pt(size)
+    run.font.bold = bold
+    run.font.color.rgb = RGBColor.from_string(color)
+    return shape
+
+
+def picture(slide, path, x, y, w, h):
+    with path.open('rb') as stream:
+        width,height = struct.unpack('>II',stream.read(24)[16:24])
+    r = min(w/width,h/height)
+    a,b = width*r,height*r
+    slide.shapes.add_picture(str(path),Inches(x+(w-a)/2),Inches(y+(h-b)/2),width=Inches(a),height=Inches(b))
+
+
+def frame(title, section):
+    slide = deck.slides.add_slide(deck.slide_layouts[6])
+    box(slide,0,0,13.333,.09,TEAL)
+    label(slide,.40,.19,11.9,.30,section,11,TEAL,True)
+    label(slide,.40,.52,12.6,.60,title,28,NAVY,True)
+    box(slide,.4,7.13,12.53,.016,FAINT)
+    label(slide,.40,7.16,9,.28,'鸡 SV–环境关联     1,505 只共同分析 · 10 Mb 试跑',9,SLATE)
+    label(slide,12.35,7.16,.55,.28,str(len(deck.slides)),9,SLATE)
+    return slide
+
+
+cover = deck.slides.add_slide(deck.slide_layouts[6])
+box(cover,0,0,13.333,7.5,NAVY)
+box(cover,.49,1.31,.15,2.26,TEAL)
+label(cover,.9,1.39,11.5,1.1,'鸡结构变异与环境关联',38,WHITE,True)
+label(cover,.92,2.65,11.4,.65,'冻结队列 · 10 Mb 试跑 · 可复用分析与制图',22,'BCE0E4')
+label(cover,.92,5.91,11.4,.45,'2026-12-02  /  阶段汇报',14,WHITE)
+for index,(title,note) in enumerate(slides,1):
+    slide=frame(title,'分析概览')
+    box(slide,.42,1.76,12.49,3.9,FAINT)
+    label(slide,.77,2.08,11.66,3.0,note,24,NAVY)
+for i,(title,note) in enumerate(main,1):
+    slide=frame(title,f'主图 {i} / 5')
+    label(slide,.42,1.11,12.4,.46,note,13,SLATE)
+    picture(slide,pub/f'examples/main/Figure_{i:02d}.png',.40,1.60,12.50,5.38)
+for index,(row,note) in enumerate(zip(rows,notes),1):
+    slide=frame(row['title'],f'主图 {row["main"]}  ·  分图 {index:02d}')
+    picture(slide,pub/'examples/panels'/f"{row['id']}.png",.38,1.30,8.87,5.7)
+    box(slide,9.48,1.51,3.35,4.05,FAINT)
+    label(slide,9.72,1.77,2.89,.48,'读图说明',17,TEAL,True)
+    label(slide,9.72,2.39,2.88,2.86,note,17,NAVY)
+for title,name in atlas:
+    slide=frame(title,'补充地图')
+    label(slide,.42,1.11,12.4,.46,atlas_note,13,SLATE)
+    picture(slide,pub/'examples/atlas'/f'{name}.png',.40,1.62,12.50,5.38)
+deck.save(pub/'slides/phase_report_zh.pptx')

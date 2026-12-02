@@ -187,3 +187,33 @@ VIF 对组或个体层显式模型设计计算。虚线标记 VIF = 5。
 在相同外层区块做非线性对照，仅用训练组筛选 SV 特征。
 
 ![](../examples/panels/23_forest.png){height=4.25in}
+
+## 全球英文名标注图
+
+引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。
+
+![](../examples/atlas/01_global_named.png){height=4.25in}
+
+## 西南地区英文名标注图
+
+引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。
+
+![](../examples/atlas/02_southwest_named.png){height=4.25in}
+
+## 西部和西北地区英文名标注图
+
+引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。
+
+![](../examples/atlas/03_west_named.png){height=4.25in}
+
+## 南部和东部地区英文名标注图
+
+引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。
+
+![](../examples/atlas/04_east_south_named.png){height=4.25in}
+
+## 北部和东北地区英文名标注图
+
+引线连接英文品种或原登记代码与环境代理坐标。同坐标多品种共用一处点位。
+
+![](../examples/atlas/05_north_named.png){height=4.25in}
