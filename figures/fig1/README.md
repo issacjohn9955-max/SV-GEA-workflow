@@ -1,6 +1,6 @@
 # Figure 1 独立图件
 
-按论文从队列地理分布到样本组成的顺序展示。每张图独立存放，包含 600 dpi PNG、PDF、SVG。两套图件共用 [R 源码](scripts/)。整个 Figure 1 包含地图、两种选育群体数量图和两种地方鸡及其他鸡群数量图。每个队列都有论文和 PPT 两种样式。
+按论文从队列地理分布到样本组成的顺序展示。每张图独立存放，包含 600 dpi PNG、PDF、SVG。两套图件共用 [R 源码](scripts/)。整个 Figure 1 包含地图、两种选育群体数量图和两种地方鸡及其他鸡群数量图。既有 PPT 版式存于历史输出，当前发布以论文图为准。
 
 | 图件 | 冻结 GEA 论文版 | 冻结 GEA PPT 版 | QC 论文版 | QC PPT 版 |
 | --- | --- | --- | --- | --- |
@@ -35,3 +35,20 @@ Rscript figures/fig1/scripts/render_fig1.R runs/fig1
 ```
 
 视觉参考为历史世界地形图与中国详情图，以及 Yuan 等在地区群体制图中的信息层级。分类可编辑表和原名称对照表位于 `data/`。[历史地图一](https://github.com/issacjohn9955-max/Figures/blob/main/world_distribution_map/fig_china_real_world_china.png) · [历史地图二](https://github.com/issacjohn9955-max/Figures/blob/main/world_distribution_map/fig_world_distribution_relief.png) · [Yuan 等论文](https://doi.org/10.24272/j.issn.2095-8137.2025.592) · [样本审核](https://github.com/issacjohn9955-max/SV-environment-audit)
+
+## v2 · Proxy maps and genomic structure
+
+- [独立全球和中国代理地图、PCA 与解释率图](../../figures_current/fig1/)。区域地图按组内样本数选取最多八个标注，引线连接到环境代理点。标签为该代理点登记中人数最多的展示名称，完整清单仍使用基线输出。地图采用经纬度等距显示，投影面积不用于定量比较。点面积与组样本数成比例。
+- [全基因组 PC1–PC10](data/genome_pca/final1505_genome_PC1_PC10.tsv)来自[参数审查](../../docs/parameter_review_20261202/WHOLE_GENOME_PCA_SUMMARY.json)，通过冻结 BCF 独立重算并校验。[PCA 验证](validation/v2_pca.json)列出得分和特征值一致性与输入散列。
+- 全基因组 79,200 条图记录展开为 79,173 个 ALT 列。参与 PCA 的 78,427 列满足至少两个成功分型且剂量方差非零。每个 ALT 按实际二倍体或单倍体 GT 的 ALT 拷贝数计算剂量，按可用剂量均值和总体标准差进行标准化。缺失值在标准化空间填 0。使用标准化样本 Gram 矩阵的精确特征分解。未应用 LD 剪枝或 MAF 阈值。
+- 同一坐标轴分别显示全队列 PC1–PC2、PC1–PC3、PC2–PC3，及突出显示中国地方鸡的全队列投影。补充的[子群 PCA](../fig3/data/v2/loco_chinese_indigenous_scores.tsv)在 1,326 只地方鸡中用 63,618 个变异 ALT 单独拟合，并排除整个 Chr1。两个 PCA 的得分尺度与轴方向由各自拟合定义。
+- 前 3、5、10 个全基因组 PC 分别解释 5.97%、7.78%、10.54%。这些标注用于比较结构校正配置。参数选择结合 Fig. 3 的结构敏感性与模型目的。
+- 地图边界来源及正式审图状态见[共享素材记录](../shared/assets/)。所有点表示用于提取气候值的区域代理坐标。B/C 两种替代版式及旭日图完整品种索引继续纳入交付。
+
+```bash
+python figures/fig1/scripts/plot_structure.py --out runs/fig1-v2
+```
+
+**中文图注。** A，世界与中国附近的气候代表点，点面积表示环境组样本量，标注来自审核后的登记名称。B，选育群体品种组成。C，地方鸡与其他群体的地区和品种构成，完整清单见随图索引。D，全基因组 SV PCA 及中国地方鸡投影，独立子群图使用排除 Chr1 后单独拟合的轴。E，前 50 个 PC 的单轴与累计解释率，标出候选校正配置。
+
+**English caption.** A, World and China-region climate proxies with circle area proportional to group sample size and labels from the reviewed registry. B, Composition of selected breeds. C, Region and breed composition of indigenous and other populations, with the complete breed index retained. D, Genome-wide SV score planes and the projection of Chinese indigenous chickens, with a separate subgroup fit from markers outside Chr1. E, Component and cumulative proportions of variance explained for the first 50 PCs, with markers at candidate adjustment dimensions.

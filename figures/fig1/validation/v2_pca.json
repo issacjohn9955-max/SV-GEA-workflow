@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "samples": 1505,
+  "components": 10,
+  "score_gram_matches_eigenvalues": true,
+  "sha256": {
+    "figures/fig1/data/genome_pca/final1505_genome_PC1_PC10.tsv": "f1de6d12426a3d4aa28b6e629f759ff7a2d98ca039bed3451e61661acf6b8972",
+    "docs/parameter_review_20261202/final1505_genome_pca_all_eigenvalues.tsv": "a37a01ac687f5bef437f5aa4e6d0bfd5d8b55acfd8b1fcfcef64d96895a7dbaf",
+    "final_panel/samples.tsv": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4",
+    "figures/fig1/output/gea/data/individual_classification.tsv": "faccacaf665736a909e8c806fcf933e282aa9edaf01c8a4d1c9160471011ff69",
+    "figures/fig3/data/v2/loco_chinese_indigenous_scores.tsv": "cbb80fe91b3568c65efcdf232272dc456496915da6e8fe137c7dcb0a37d12b66",
+    "figures/fig3/data/v2/loco_chinese_indigenous_eigen.tsv": "0795eec724cdd808d1b4f6ae77a3ada7adf7eed2f1bd206a90e541ca73d7b4d4"
+  }
+}

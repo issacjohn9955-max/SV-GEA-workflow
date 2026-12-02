@@ -6,7 +6,9 @@ here <- dirname(scripts)
 root <- normalizePath(file.path(here,"../.."))
 out <- if(length(args)) args[1] else file.path(here,"output")
 cohorts <- if(length(args)>1) args[2] else c("gea","qc")
-stopifnot(all(cohorts %in% c("gea","qc")),capabilities("cairo"))
+styles <- if(length(args)>2) args[3] else "paper"
+if (identical(styles,"all")) styles <- c("paper","ppt")
+stopifnot(all(styles %in% c("paper","ppt")),all(cohorts %in% c("gea","qc")),capabilities("cairo"))
 source(file.path(scripts,"prepare_fig1_data.R"))
 source(file.path(scripts,"theme.R"))
 source(file.path(scripts,"plot_fig1a_map.R"))
@@ -32,7 +34,7 @@ for(cohort in cohorts) {
   folder <- file.path(out,cohort)
   d <- prepare_fig1(root,here,folder,cohort)
   subtitle <- cohort_note(d$data,cohort)
-  for(style in c("paper","ppt")) {
+  for(style in styles) {
     dest <- file.path(folder,style)
     save_plot(file.path(dest,"Fig1A"),"Fig1A_map",260,266,
       function() plot_distribution(d,relief,geo,style,subtitle))
