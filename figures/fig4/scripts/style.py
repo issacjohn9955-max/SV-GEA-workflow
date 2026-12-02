@@ -41,7 +41,7 @@ def grid(ax, axis="y"):
 def export(panel, key, name, profile, draw):
     folder = panel / "output" / ("preview" if profile == "preview" else "pilot") / key
     folder.mkdir(parents=True, exist_ok=True)
-    for mode in (("paper",) if profile == "preview" else PROFILE):
+    for mode in (PROFILE if profile == "all" else ("paper",)):
         scale, size = PROFILE[mode]
         with plt.rc_context({"font.size": size, "axes.titlesize": size * 1.12}):
             fig = draw(scale, mode)

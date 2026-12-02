@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "series": "GSE255760",
+  "inputs": {
+    "GSE255760_RAW.tar": {
+      "bytes": 5693440,
+      "sha256": "32cb53bc4f7795ce6795313086d2123255e397d23eb8a5615f25d07bae38a7fd",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255760/suppl/GSE255760_RAW.tar"
+    },
+    "GSE255760_series_matrix.txt.gz": {
+      "bytes": 2338,
+      "sha256": "3cb0e900381ebe78096e007743f42c96b013817439f26d6768441aa0d909b3d0",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE255nnn/GSE255760/matrix/GSE255760_series_matrix.txt.gz"
+    }
+  },
+  "nearby_context_bp": 20000,
+  "assay": "ATAC-seq",
+  "samples": [
+    "GSM8079067",
+    "GSM8079068",
+    "GSM8079069",
+    "GSM8079070",
+    "GSM8079071",
+    "GSM8079072"
+  ],
+  "coordinates": "Converted 1-based closed deleted bases to 0-based half-open; no lift-over",
+  "context": "Six deposited peak sets of abdominal fat from FL/LL. Counts are descriptive and tissue-specific.",
+  "derived_sha256": {
+    "atac_nearby_peaks": "633972a9ede070e406f6044f66eaa4398ab21a58c5a4b56a6cf5b9ebc0bd7af4",
+    "atac_overlap_summary": "a1667da45ac2bad29fb35350902f336f8edc175848b23988f66bff4e0f2f793a",
+    "atac_sources": "87588dee65c819446e8e3374e4a02f9b77837c588dacb857e7469709a45ae37a"
+  }
+}

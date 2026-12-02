@@ -245,7 +245,7 @@ def entry(panel, render):
     parser.add_argument("--rasters", type=Path, default=os.getenv("SV_WORLDCLIM_RASTERS"))
     parser.add_argument("--out", type=Path, default=HERE, help="Parent of the panel output directories")
     parser.add_argument("--bcftools", default="bcftools")
-    parser.add_argument("--profile", choices=["all", "preview"], default="all")
+    parser.add_argument("--profile", choices=["paper", "all", "preview"], default="paper")
     args = parser.parse_args()
     panel = args.out / panel.name
     data = Pilot(args.bcftools)

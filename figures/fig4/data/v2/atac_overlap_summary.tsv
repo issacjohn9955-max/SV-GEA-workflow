@@ -1,0 +1,19 @@
+locus	accession	sample	tissue	peaks_within_20kb	peaks_overlapping_deletion
+SV000001443_A1	GSM8079067	FL_1	Abdominal fat tissue	0	0
+SV000000026_A1	GSM8079067	FL_1	Abdominal fat tissue	1	0
+SV000001444_A1	GSM8079067	FL_1	Abdominal fat tissue	0	0
+SV000001443_A1	GSM8079068	FL_2	Abdominal fat tissue	1	0
+SV000000026_A1	GSM8079068	FL_2	Abdominal fat tissue	1	0
+SV000001444_A1	GSM8079068	FL_2	Abdominal fat tissue	1	0
+SV000001443_A1	GSM8079069	FL_3	Abdominal fat tissue	0	0
+SV000000026_A1	GSM8079069	FL_3	Abdominal fat tissue	2	0
+SV000001444_A1	GSM8079069	FL_3	Abdominal fat tissue	0	0
+SV000001443_A1	GSM8079070	LL_1	Abdominal fat tissue	0	0
+SV000000026_A1	GSM8079070	LL_1	Abdominal fat tissue	1	0
+SV000001444_A1	GSM8079070	LL_1	Abdominal fat tissue	0	0
+SV000001443_A1	GSM8079071	LL_2	Abdominal fat tissue	0	0
+SV000000026_A1	GSM8079071	LL_2	Abdominal fat tissue	1	0
+SV000001444_A1	GSM8079071	LL_2	Abdominal fat tissue	0	0
+SV000001443_A1	GSM8079072	LL_3	Abdominal fat tissue	0	0
+SV000000026_A1	GSM8079072	LL_3	Abdominal fat tissue	1	0
+SV000001444_A1	GSM8079072	LL_3	Abdominal fat tissue	0	0

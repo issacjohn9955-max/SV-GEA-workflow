@@ -1,0 +1,13 @@
+# Fig. 4G functional resource audit
+
+Access date for this extension is 2026-12-02. Coordinates use GRCg7b, RefSeq GCF_016699485.2, and chromosome accession NC_052532.1. VCF coordinates are 1-based inclusive. BED coordinates are 0-based half-open. The overlap audit applies the conversion to the verified deletion spans with the VCF anchor excluded. The retained output describes deposited tissue data, annotation intervals and the scope of candidate overlaps.
+
+| Resource | Assembly and material | Status |
+|---|---|---|
+| RefSeq v106, RepeatMasker, Ensembl Regulation 2026-08 | GRCg7b assembly, gene annotations, repeat alignments, integrated regulatory features | Present in original Fig. 4G. See the [reference and checksum inventory](data/annotations/sources.tsv) and [Ensembl file, release and license](data/annotations/ensembl_regulation_source.tsv). |
+| GEO GSE255760, GSM8079067–GSM8079072 | GRCg7b abdominal fat narrowPeak tracks, three FL and three LL peak sets | Downloaded, byte-verified, checksummed, intersected without liftover. [Primary study](https://doi.org/10.1038/s41467-024-53692-6) · [files, use terms and metadata](data/v2/atac_sources.tsv) · [overlap counts](data/v2/atac_overlap_summary.tsv) |
+| Ensembl Regulation epigenomes 2026-08 | GRCg7b developmental and adult tissues, includes ATAC-seq, H3K27ac and H3K4me3 | Source experiments identified. Individual experiment peak matrices and coordinate/replicate QC remain pending. Integrated regulatory annotations are already in use. [Source data and accessions](https://regulation.ensembl.org/2026-08/source_data/gallus_gallus) |
+| GSE158430 abdominal-fat ChIP-seq | Public reads referenced by the GRCg7b multi-omics reanalysis | Candidate overlaps with independently verified assembly-matched H3K27ac/H3K4me3 peak files remain pending. [NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158430) · [primary GRCg7b reanalysis](https://doi.org/10.1038/s41467-024-53692-6) |
+| ChickenGTEx pilot | Tissue expression and QTLs from 28 tissues, mapping release based on GRCg6a | Requires cross-release gene matching for expression and verified unique allele/interval conversion for positional QTL overlap. A direct eQTL for these SV alleles has not been established. [Primary atlas paper](https://doi.org/10.1038/s41588-025-02155-9) · [data and version](https://zenodo.org/records/14902956) |
+
+ATAC overlap counts describe the six submitted peak sets; the lack of direct overlap is specific to these datasets and tissue. The track uses the study-deposited calls, preserving reported study group labels. Functional annotations do not establish allelic perturbation or adaptive causality.

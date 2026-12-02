@@ -87,6 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=HERE)
     parser.add_argument("--bcftools", default="bcftools")
+    parser.add_argument("--profile", choices=["paper", "all"], default="paper")
     args = parser.parse_args()
     data = Pilot(args.bcftools)
     pairs = data.candidates
@@ -102,13 +103,16 @@ def main():
                 stems = stems[:1]
             if letter == "G" and not (HERE / "data" / "annotations" / "ensembl_regulation_2026-08.tsv").is_file():
                 stems = stems[:1]
-            expected = {f"{stem}{suffix}" for stem in stems for suffix in (".png", ".pdf", ".svg", "_ppt.png")}
+            suffixes = (".png", ".pdf", ".svg") + (("_ppt.png",) if args.profile == "all" else ())
+            expected = {f"{stem}{suffix}" for stem in stems for suffix in suffixes}
             require({f.name for f in folder.iterdir()} == expected, f"Missing or extra outputs in {folder}")
             files = {}
             for stem in stems:
                 png, slide = folder / f"{stem}.png", folder / f"{stem}_ppt.png"
                 pdf, svg = folder / f"{stem}.pdf", folder / f"{stem}.svg"
-                sizes = {"paper": image_size(png, 600), "ppt": image_size(slide, 200)}
+                sizes = {"paper": image_size(png, 600)}
+                if args.profile == "all":
+                    sizes["ppt"] = image_size(slide, 200)
                 info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
                 require(re.search(r"^Pages:\s+1$", info, re.M) and
                         any(locus in "".join(element.itertext()) for element in ET.parse(svg).iter(SVG + "text")),

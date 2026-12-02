@@ -14,7 +14,7 @@
 | F · 局部 LD | [全队列](fig4F_local_LD/output/pilot/SV000001443_A1__BIO18/ld_all.png) · [中国地方鸡](fig4F_local_LD/output/pilot/SV000001443_A1__BIO18/ld_chinese_indigenous.png) | [F 目录](fig4F_local_LD/) |
 | G · 断点与功能注释 | [断点](fig4G_SV_architecture/output/pilot/SV000001443_A1__BIO18/architecture.png) · [调控邻域](fig4G_SV_architecture/output/pilot/SV000001443_A1__BIO18/regulatory_context.png) | [G 目录](fig4G_SV_architecture/) |
 
-每个面板的 `output/pilot/<locus>__<ENV>/` 包含 600 dpi PNG、单页 PDF、带可编辑文字的 SVG 和独立字号及尺寸的 `_ppt.png`。SVG 地图底图为内嵌栅格。
+每个面板的 `output/pilot/<locus>__<ENV>/` 包含 600 dpi PNG、单页 PDF、带可编辑文字的 SVG 。旧版 `_ppt.png` 作为归档保留。SVG 地图底图为内嵌栅格。
 
 ## 候选与解释
 
@@ -59,4 +59,25 @@ python "$fig4/scripts/utils/regulatory.py" /path/to/Gallus_gallus.bGalGal1.mat.b
 python "$fig4/scripts/utils/registry.py" --extended /path/to/extended_pilot
 ```
 
-上述准备命令用于从源文件重建已附带的注释摘录及扩展模型数据，常规重绘直接使用已核验的摘录。参考资料使用范围限于本图局部区间和派生表。全部论文和 PPT 版本见[当前 Fig. 4 入口](../../figures_current/fig4/)。格式、绘图数据与视觉复核见[验收记录](validation/visual_review.md)。
+上述准备命令用于从源文件重建已附带的注释摘录及扩展模型数据，常规重绘直接使用已核验的摘录。参考资料使用范围限于本图局部区间和派生表。现行论文版本见[当前 Fig. 4 入口](../../figures_current/fig4/)。格式、绘图数据与视觉复核见[验收记录](validation/visual_review.md)。
+
+## v2 · Candidate support and observed functional context
+
+基线 A–G、五个候选组合、RefSeq v106、RepeatMasker 与 Ensembl 2026-08 调控注释保持可追溯。
+
+- A/B 区域图使用 GRCg7b 的 VCF anchors、真实缺失区间和参考序列核验。统计窗口边缘的外部区间标记为覆盖不足。B 两种气候代理地图保留。
+- C/D 新增[逐组判读分母](data/v2/candidate_group_denominators.tsv)、ALT 拷贝、实际倍性与缺失率，并与 Fig. 3 的候选偏秩方向及高影响组连通。频率区间以空间块重采样 4,000 次，块内保留整组以及实际倍性计数，报告在已有组集合上的 pooled 比例变化。单组和单品种保留估计和判读分母，缺乏家系相关性模型时省略独立等位拷贝置信区间。
+- E [影响范围](output/v2/paper/Fig4E_influence.pdf)相对于保留所有组的偏秩。与既有 PC/K 和单环境对联合 LFMM2 结果并读，偏秩 ρ 和 LFMM2 标准化 β 使用各自量纲。
+- F [各 LD 对的分母摘要](data/v2/ld_pair_support.tsv)从成对完整剂量估计 Pearson r²。变异性不足时 r² 未定义，分母仍保留。比较全队列 1,505 只与中国地方鸡 1,326 只。重复环境组合使用同一物理位点的 LD 证据。
+- G [实测腹脂 ATAC-seq](data/v2/atac_sources.tsv)使用 GSE255760 六个 GRCg7b 峰集。三个缺失区间均无直接峰重叠，三个位点均有 20 kb 内的近邻峰。资料提供组织及剖面范围内的注释依据。FL/LL 的测序组别来源与每一峰集的散列均可核对。[外部资源与缺项](functional_sources.md)记录 ChIP、组织表达和 eQTL 的状态。
+
+```bash
+bash figures/fig4/scripts/fetch_geo_atac.sh runs/geo-atac
+bash figures/fig4/scripts/status_geo_atac.sh runs/geo-atac
+python figures/fig4/scripts/prepare_atac.py --source runs/geo-atac
+python figures/fig4/scripts/plot_support.py --out runs/fig4-v2
+```
+
+**中文图注。** A，区域关联与参考序列、基因和窗口边界。B，代理点的 ALT 频率与判读支持。C，原始气候梯度及偏秩调整的组层关联。D，组别、基因型和品种频率，补充 pooled 的空间块区间。E，参数及环境组删除敏感性。F，全队列和中国地方鸡的 ALT 剂量 LD，报告成对有效样本。G，真实缺失断点、注释与 GRCg7b 腹脂 ATAC 峰的邻域。
+
+**English caption.** A, Regional associations, reference sequence, genes and limits of the pilot. B, ALT frequencies and call support at representative coordinates. C, Observed climate gradients and adjusted group-level rank associations. D, Group, genotype and breed frequencies with pooled block-bootstrap intervals. E, Adjustment and omission sensitivity. F, Pairwise ALT dosage LD and called sample sizes in the full cohort and the Chinese indigenous subset. G, Reviewed deletion breakpoints and nearby GRCg7b abdominal-fat ATAC-seq peaks.
