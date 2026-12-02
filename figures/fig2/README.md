@@ -25,3 +25,20 @@ python3 figures/fig2/scripts/plot_fig2.py --rasters /path/to/worldclim-5m-tiffs 
 Derived group values, extremes and Pearson/Spearman matrices are in `data/`. The province GeoJSON comes from the reference figure library. The map uses longitude/latitude coordinates; its global extent includes all representative points and does not represent equal areas.
 
 [Source and output checksums](validation/SHA256SUMS) · [Climate extraction validation](validation/raster_validation.json) · [All exports](../../figures_current/fig2/)
+
+## v2 · Climate maps and group-level structure
+
+[新版面板](../../figures_current/fig2/)包括使用同一范围、经纬度投影及代理点样式的五张 WorldClim 图。WorldClim 2.1 为 1970–2000 常年值、5 弧分。所有 84 个代理点通过独立重提。风速取十二个月平均。太阳辐射取十二个月平均后除以 86.4，以 W/m² 表示。缺失编码不参与色阶估计，月平均要求 12 个月均有效。各变量使用全球有效栅格的第 2 与第 98 百分位配色，超界像素保留端点颜色。精确阈值见[核验记录](validation/v2_worldclim_render.json)。底图边界待正式审图。
+
+[环境 PCA](data/v2/)对 84 个环境组等权，五气候变量以组间样本标准差标准化后作精确 SVD。载荷为变量与得分的相关系数，biplot 中箭头放大 2.5 倍便于显示。类别以组内超过半数的审核分类确定。组内构成和按类别覆盖可查[得分表](data/v2/scores.tsv)。相关及分布使用环境组作为观察单位。VIF 图区分纯气候设计与显式 PC3、经纬度协变量的组层和个体层设计，后者的完整表含所有项与 PC 配置。极端组的登记名称、样本数与坐标代理来源见[极端组追踪表](data/v2/extremes.tsv)。极端组是气候分布的描述性统计。
+
+Fig. 2G 等待完整的候选变量目录及筛选记录。已验证的五种气候指标用于当前分析，完整选优所需的候选输入及预先确定的标准仍有缺项。
+
+```bash
+python figures/fig2/scripts/plot_climate_maps.py --rasters "$SV_WORLDCLIM_RASTERS" --out runs/fig2-v2
+python figures/fig2/scripts/plot_climate_structure.py --out runs/fig2-v2
+```
+
+**中文图注。** A，五气候变量的常年栅格及环境代理点。B，环境组的气候分布及按审核类别分层的雨云图。C，Pearson 与 Spearman 环境相关。D，纯气候与显式协变量设计的 VIF。E，每气候变量高低各三组，标明组号与样本量。F，84 组的气候主成分、变量载荷、解释率及类别覆盖。
+
+**English caption.** A, Long-term climate surfaces and representative environment coordinates. B, Group-level climate distributions and raincloud plots stratified by audited population category. C, Pearson and Spearman climate correlations. D, Variance inflation factors for climate-only and explicit covariate designs. E, Three lowest and three highest groups per climate variable with group IDs and chicken counts. F, Climate principal components, loadings, explained variance and category coverage among the 84 groups.

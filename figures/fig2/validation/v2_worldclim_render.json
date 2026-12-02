@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "point_audit": {
+    "worldclim": "2.1, 1970-2000, 5 arcminutes",
+    "individual_rows": 84,
+    "coordinate_groups": 84,
+    "distinct_raster_cells": 84,
+    "groups_passing_all_five": 84,
+    "groups_failing": 0,
+    "abs_tolerance": 0.0001,
+    "max_absolute_error": {
+      "bio3": 4.9804690149812814e-08,
+      "bio15": 2.2656250564523361e-07,
+      "bio18": 0.0,
+      "wind": 4.688898824767307e-09,
+      "srad": 4.938271729315602e-07
+    }
+  },
+  "bounds": [
+    -93,
+    153,
+    -10,
+    69
+  ],
+  "projection": "plate carree",
+  "missing": "GDAL nodata, -9999 and values smaller than -1e25. Monthly averages require all 12 values.",
+  "style": "Color scales use global finite P2/P98 without changing values or frozen point exposure.",
+  "panels": {
+    "bio3": {
+      "raster_layers": [
+        "bio_3"
+      ],
+      "min_color": 14.019606246948243,
+      "max_color": 84.26969085693358,
+      "color_percentiles_global_valid_cells": [
+        2,
+        98
+      ],
+      "units": "index",
+      "monthly_mean_divisor": 1,
+      "unit_conversion_divisor": 1
+    },
+    "bio15": {
+      "raster_layers": [
+        "bio_15"
+      ],
+      "min_color": 15.008131217956542,
+      "max_color": 187.76519775390625,
+      "color_percentiles_global_valid_cells": [
+        2,
+        98
+      ],
+      "units": "CV (%)",
+      "monthly_mean_divisor": 1,
+      "unit_conversion_divisor": 1
+    },
+    "bio18": {
+      "raster_layers": [
+        "bio_18"
+      ],
+      "min_color": 0.0,
+      "max_color": 692.0,
+      "color_percentiles_global_valid_cells": [
+        2,
+        98
+      ],
+      "units": "mm",
+      "monthly_mean_divisor": 1,
+      "unit_conversion_divisor": 1
+    },
+    "wind": {
+      "raster_layers": [
+        "wind_01",
+        "wind_02",
+        "wind_03",
+        "wind_04",
+        "wind_05",
+        "wind_06",
+        "wind_07",
+        "wind_08",
+        "wind_09",
+        "wind_10",
+        "wind_11",
+        "wind_12"
+      ],
+      "min_color": 1.0809999704360962,
+      "max_color": 9.577394847869853,
+      "color_percentiles_global_valid_cells": [
+        2,
+        98
+      ],
+      "units": "m/s",
+      "monthly_mean_divisor": 12,
+      "unit_conversion_divisor": 1
+    },
+    "srad": {
+      "raster_layers": [
+        "srad_01",
+        "srad_02",
+        "srad_03",
+        "srad_04",
+        "srad_05",
+        "srad_06",
+        "srad_07",
+        "srad_08",
+        "srad_09",
+        "srad_10",
+        "srad_11",
+        "srad_12"
+      ],
+      "min_color": 86.60107421875,
+      "max_color": 255.29319763183594,
+      "color_percentiles_global_valid_cells": [
+        2,
+        98
+      ],
+      "units": "W/m\u00b2",
+      "monthly_mean_divisor": 12,
+      "unit_conversion_divisor": 86.4
+    }
+  }
+}

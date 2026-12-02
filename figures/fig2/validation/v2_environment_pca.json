@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "groups": 84,
+  "blocks": 34,
+  "n_variables": 5,
+  "category_counts": {
+    "Chinese indigenous": 75,
+    "Selected breeds": 4,
+    "Junglefowl taxa": 4,
+    "Other domestic breeds": 1
+  },
+  "variance_sum": 4.999999999999999
+}

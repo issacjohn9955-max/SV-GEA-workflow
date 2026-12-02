@@ -1,0 +1,31 @@
+environment	tail	group	value	category	n_samples	reviewed_names	coordinate_evidence
+bio3	low	E092	22.288681	Chinese indigenous	26	Lindian	沿用既有品种/地区代表点
+bio3	low	E091	22.37714576721191	Chinese indigenous	20	Wenling	沿用既有品种/地区代表点
+bio3	low	E090	23.23552513122559	Chinese indigenous	10	Yandang	沿用既有品种/地区代表点
+bio3	high	E011	73.25019836425781	Junglefowl taxa	4	Sri Lanka junglefowl	省级代理（用户指定）
+bio3	high	E034	52.8326645	Chinese indigenous	8	White-feathered Chahua	沿用既有品种/地区代表点
+bio3	high	E035	52.5954666	Chinese indigenous	11	Banna Gamefowl	沿用既有品种/地区代表点
+bio15	low	E002	9.22260284	Selected breeds	47	Rhode Island Red	沿用既有品种/地区代表点
+bio15	low	E004	12.785143852233888	Junglefowl taxa	10	Green junglefowl; Grey junglefowl; Sri Lanka junglefowl	相关饲养区域代理，具体历史农场未确认
+bio15	low	E001	12.841238975524902	Selected breeds	34	White Rock	城市区域代理；WWR6只为用户指定归并
+bio15	high	E078	134.424637	Chinese indigenous	44	Beijing You	沿用既有品种/地区代表点
+bio15	high	E092	118.670532	Chinese indigenous	26	Lindian	沿用既有品种/地区代表点
+bio15	high	E066	107.737755	Chinese indigenous	20	Shanxi Bian	沿用既有品种/地区代表点
+bio18	low	E015	11.0	Chinese indigenous	6	Turpan Gamefowl	沿用既有品种/地区代表点
+bio18	low	E009	19.0	Chinese indigenous	20	Hotan	沿用既有品种/地区代表点
+bio18	low	E012	77.0	Chinese indigenous	20	Baicheng You	沿用既有品种/地区代表点
+bio18	high	E072	950.0	Chinese indigenous	26	Huiyang Bearded	沿用既有品种/地区代表点
+bio18	high	E014	884.0	Chinese indigenous	20	Chentang Black	沿用既有品种/地区代表点
+bio18	high	E047	850.0	Chinese indigenous	20	Yunnan Daweishan	沿用既有品种/地区代表点
+wind	low	E025	0.9107500066359838	Junglefowl taxa	7	Red junglefowl (gallus); Red junglefowl (spadiceus)	城市/区域级
+wind	low	E034	1.12258334	Chinese indigenous	8	White-feathered Chahua	沿用既有品种/地区代表点
+wind	low	E035	1.18091668	Chinese indigenous	11	Banna Gamefowl	沿用既有品种/地区代表点
+wind	high	E003	5.77583329	Selected breeds	5	Cornish	沿用既有品种/地区代表点
+wind	high	E002	4.55989581	Selected breeds	47	Rhode Island Red	沿用既有品种/地区代表点
+wind	high	E090	3.790721674760183	Chinese indigenous	10	Yandang	沿用既有品种/地区代表点
+srad	low	E004	115.09066358024693	Junglefowl taxa	10	Green junglefowl; Grey junglefowl; Sri Lanka junglefowl	相关饲养区域代理，具体历史农场未确认
+srad	low	E003	123.621721	Selected breeds	5	Cornish	沿用既有品种/地区代表点
+srad	low	E045	139.853395	Chinese indigenous	19	Shimian Caoke	沿用既有品种/地区代表点
+srad	high	E011	225.3954475308642	Junglefowl taxa	4	Sri Lanka junglefowl	省级代理（用户指定）
+srad	high	E025	211.2548225308642	Junglefowl taxa	7	Red junglefowl (gallus); Red junglefowl (spadiceus)	城市/区域级
+srad	high	E059	197.147955	Chinese indigenous	33	Wenchang	沿用既有品种/地区代表点
