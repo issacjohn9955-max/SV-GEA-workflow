@@ -33,6 +33,7 @@ bash publication/render_all.sh final_panel_pilot/results runs/extended_pc3 runs/
 ### 论文和汇报
 
 - [英文示范稿 DOCX](manuscript/manuscript_en.docx)与[英文 Markdown 源](manuscript/manuscript_en.md)均插入五张实测示例主图，采用 *Poultry Science* 原创论文的组织方式。全文保留作者、伦理、资助和数据登陆号等待填字段。[期刊作者指南](https://www.poultryscience.org/viewdocument/poultry-science-guide-for-authors)
+- [示范论文参考文献](manuscript/references/README.md)汇总正文引用与本地阅读库，并附 DOI、BibTeX 和逐篇许可。
 - [中文阶段汇报 PPTX](slides/phase_report_zh.pptx)使用五张主图、全部 23 张分图与五张英文全名地图。可修改[汇报源文本](slides/phase_report_zh.md)或[生成脚本](scripts/slides.py)。
 - 替换文稿引用的示例图后运行 `bash publication/build_documents.sh`，使用 Pandoc 重建 Word，并由 Python 的 python-pptx 重建 16:9 PowerPoint。替换图时同步更新摘要、统计值、方法设置和图注。结果稿当前对应 10 Mb，正式全范围结果仍待运行。
 
