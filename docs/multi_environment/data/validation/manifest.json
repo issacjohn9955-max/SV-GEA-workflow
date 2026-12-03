@@ -1,0 +1,20 @@
+{
+  "scope": "DIAGNOSTIC_EXPLORATORY",
+  "production": false,
+  "uncomputed_coverage_policy": "implicit p=1",
+  "observed_family_alt": 384,
+  "cross_environment_total": 13440,
+  "methods_are_separate_families": true,
+  "outputs_sha256": {
+    "pc_k_diagnostics.tsv": "7376ad28d88237914cba361eaaa7cc773fa577f3c5b4f67da4f29a1bf702b33d",
+    "observed_diagnostics.tsv": "856c37babb877a87c5b6e943240b49e3698cc346084a270ecbb5638eedb904ae",
+    "qq_points.tsv.gz": "0d16812a45a8c9b051af08c1bc0e572ed4214ad6e3341dedf03fc2bbc19c9898",
+    "environment_decisions.tsv": "d5de2d616181d9200a8e45a06440eb1457557886f37079e974f4abc809483cf7",
+    "effect_stability.tsv.gz": "3afd505b5f120da1c4188396b2ae2d2b63d2cadf3b4ec4eb5dadc9fec7f97b95",
+    "simulation_replicates.tsv.gz": "596c888ba744b4a448c47fb905d62449711ee4b98af9bf377e315de5d27ba3d2",
+    "exploratory_candidates.tsv": "edeb870a22f65929786d7fe6b7d7175cd550a1701b2bfe3525e2e2b5d3a2158d",
+    "working_decision.json": "23c8b57d872a53864a2fca70dc3767ba134569d9c09b0d1329bb4853283bb700",
+    "simulation_summary.tsv.gz": "10b33a1dce9938f73fa6d230270ba1b391788818d3ad7f423604651505f7b4f6",
+    "associations.tsv.gz": "6fab923a7abd4ed9f8edf5862bda6bbca87670b55602e91d57b671a1efd0f05a"
+  }
+}

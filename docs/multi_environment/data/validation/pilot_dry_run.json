@@ -1,0 +1,22 @@
+{
+  "config": "7534c8c5a48f919ac7ad891f39e6e03cf388ed589c54e357a1deece160a1b814",
+  "inputs": {
+    "groups.tsv": "32f1c172bf25dc170d8a6fcf2d5970566167f34de12f9a8f611ed058bb12fc28",
+    "variables.tsv": "602bdd5e9b1338cc9b9bbc64e87ffa3b5d5349de0a2de714838a302304286ed5",
+    "individual_design.tsv": "5a39ff262423e364a6195848f2c71a83a7b1a6958133b55e2187a24f816788b1",
+    "group_design.tsv": "704e7d0a56a055481f1ef7b46ab1e0384d85c55239de482b1b739a6b7c859374",
+    "pca_markers.tsv": "aa76790fa4e4ce8ca66cd9848fbf236d4b106dd5034abb22defd1f80f88c7fa1",
+    "allele_audit.tsv.gz": "1daa9c473ef506c62f7b270a27ce60fe9bc0c68323af4c739fa1b29774688f33",
+    "dosage.npy": "edc438649690527ea7936311680f08e71c20facd45bfaec3fa0a88085c14b349",
+    "missingness_by_sample.tsv": "a124be7dcbf20dd7def81fa57443c647cddba7e887188a1d6bc60f19afe40e26"
+  },
+  "mode": "pilot",
+  "scope": "PILOT_EXPLORATORY",
+  "source": {
+    "run.py": "ab35531f93b7562a86146ef3aa07a398a7e16adf9b4b5f183df785e093ac4440",
+    "scan.py": "7aab7870c208aa48bd715629f75ff5c1e8aaf7ce63ef12886d100b1bf616f700",
+    "methods.py": "2866e3818e92ff4ecaf30e6e72a432c61dc9c40c8f074504fb8c81cf85b5e636",
+    "lfmm_diagnostics.py": "0711a9859a75fdc4e6c9777f4ba97a5d74da2b074b436c6ca1bc3b5f5b7885f0"
+  },
+  "production": false
+}

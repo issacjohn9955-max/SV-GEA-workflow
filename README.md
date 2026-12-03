@@ -148,3 +148,7 @@ Use `SV_PREPARE_ONLY=1 bash start.sh CONFIG OUTPUT` to check the model inputs an
 ## Workflow development v2
 
 The [scientific validation](docs/workflow_development_v2/), [portable preflight](deployment/) and [stage manuscript and slides](publication/deliverables/workflow_development_v2/) summarize work on genotype calling, locus-wise inference and spatial calibration. Production GEA is pending. See the [decision record](deployment/acceptance.json) for the open statistical gates.
+
+## Multi-environment discovery and validation
+
+The [35-factor WorldClim release](docs/multi_environment/) retains the frozen cohort and adds per-environment marginal inference, shared PC/K diagnostics and scoped discovery evidence. See the [multi-environment batch and deployment guide](multi_environment/) for validated restart, policy and output contracts.

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "environment_version": "wc21_5m_35_v1",
+  "panel_sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+  "work_spec": [5, 20],
+  "sensitivity_specs": [[5, 18], [5, 22], [5, 8], [5, 10], [10, 20], [5, 0]],
+  "pilot_chromosomes": ["1", "5", "10", "22"],
+  "pilot_alt_per_chromosome": 96,
+  "validation_replicates": 84,
+  "marker_seed": 487101,
+  "simulation_seed": 48153019,
+  "production_ready": false
+}

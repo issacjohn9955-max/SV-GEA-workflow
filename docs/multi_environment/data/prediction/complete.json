@@ -1,0 +1,15 @@
+{
+  "groups": 84,
+  "blocks": 34,
+  "targets": [
+    "bio1",
+    "bio15",
+    "bio18",
+    "wind_coldest",
+    "srad_wettest",
+    "vapr_driest",
+    "elev"
+  ],
+  "prediction_rows": 4116,
+  "metrics_sha256": "d2a23e3d7ac33ebd17fcdff0cb94d909a7adc633737fad024ed3170636b23ae8"
+}

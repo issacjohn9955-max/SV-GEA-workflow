@@ -35,7 +35,7 @@ def marker_identity(markers):
     return h.hexdigest()
 
 
-def validate(markers, stats, contigs, alpha):
+def validate(markers, stats, contigs, alpha, environments=ENV):
     if not set(MARKER_COLUMNS) <= set(markers) or not set(STAT_COLUMNS) <= set(stats):
         raise ValueError('Required marker or association fields are missing.')
     if (not 0 < alpha < 1 or markers.locus.duplicated().any() or contigs.chrom.duplicated().any()
@@ -50,8 +50,8 @@ def validate(markers, stats, contigs, alpha):
             or not markers.end.ge(markers.position).all() or not markers.end.le(lengths).all()
             or not (markers.locus.str.extract(r'_A(\d+)$')[0].astype(float) == markers.alt_index).all()):
         raise ValueError('Invalid one-based GRCg7b coordinates or ALT index.')
-    if (not stats.locus.isin(markers.locus).all() or set(stats.environment) != set(ENV)
-            or len(stats) != len(markers) * len(ENV)
+    if (not stats.locus.isin(markers.locus).all() or set(stats.environment) != set(environments)
+            or len(stats) != len(markers) * len(environments)
             or not stats.status.isin(['tested', 'untested']).all()
             or not stats.robust_candidate.isin([True, False]).all()):
         raise ValueError('Each ALT–environment combination requires one test or explicit untested status.')
@@ -63,7 +63,7 @@ def validate(markers, stats, contigs, alpha):
     return stats.merge(markers, on='locus', validate='many_to_one')
 
 
-def build(markers, joined, contigs, alpha, note):
+def build(markers, joined, contigs, alpha, note, tracks=ENV):
     autosomes = contigs.chrom.str.fullmatch(r'\d+')
     regular = contigs[autosomes | contigs.chrom.isin(['Z', 'W'])].copy()
     regular['sort'] = regular.chrom.map(lambda chrom: int(chrom) if chrom.isdigit() else 100 if chrom == 'Z' else 101)
@@ -104,20 +104,21 @@ def build(markers, joined, contigs, alpha, note):
     mapped['score'] = -np.log10(mapped.p.clip(lower=np.finfo(float).tiny))
     maximum = max(1, mapped.score.max()) if len(mapped) else 1
     theta_circle = np.linspace(0, 2*np.pi, 300)
-    for i, env in enumerate(ENV):
+    colors = plt.get_cmap("tab10")
+    for i, env in enumerate(tracks):
         sub = mapped[mapped.environment.eq(env)]
         floor = .70 - .12*i
         ax.plot(theta_circle, np.full(300, floor), color='#d8e1e6', lw=.45)
         radii = floor+.09*sub.score/maximum
         sig = sub.q.le(alpha)
         ax.scatter(sub.angle[~sig], radii[~sig], s=.7, color='#80929d', alpha=.23, linewidth=0, rasterized=True)
-        ax.scatter(sub.angle[sig], radii[sig], s=5, color=CLIMATE[env], alpha=.75, linewidth=0)
+        ax.scatter(sub.angle[sig], radii[sig], s=5, color=CLIMATE.get(env,colors(i % 10)), alpha=.75, linewidth=0)
         robust = sub.robust_candidate.astype(bool)
         ax.scatter(sub.angle[robust], radii[robust], s=15, facecolors='none', edgecolors='#192a31', lw=.55)
     ax.text(.5, .5, 'GRCg7b', transform=ax.transAxes, ha='center', va='center', fontsize=9, weight='bold')
     heading(fig, 'Genome-wide SV–environment associations',
             f'{note} · Outer tracks: chromosome, ALT density and SV type')
-    fig.text(.5, .058, 'Association tracks, outside to inside: ' + ', '.join(e.upper() for e in ENV)
+    fig.text(.5, .058, 'Association tracks, outside to inside: ' + ', '.join(e.upper() for e in tracks)
              + f'  ·  Color: q ≤ {alpha:g}  ·  Open ring: robust candidate',
              ha='center', fontsize=8, color=MUTED)
     fig.text(.5, .035, f'Maximum association-track scale: −log₁₀(P) = {maximum:.2f} · '
@@ -126,7 +127,7 @@ def build(markers, joined, contigs, alpha, note):
     return fig
 
 
-def formal(folder, out):
+def formal(folder, out, tracks=None):
     receipt = json.loads((folder / 'manifest.json').read_text())
     acceptance = json.loads((ROOT / 'deployment/acceptance.json').read_text())
     if acceptance.get('state') != 'accepted' or not acceptance.get('model_configuration_sha256'):
@@ -152,13 +153,20 @@ def formal(folder, out):
     markers, assoc, contigs = read(folder / 'markers.tsv.gz'), read(folder / 'associations.tsv.gz'), read(EXPECTED_CONTIGS)
     if len(markers) != 79_173 or markers.chrom.nunique() < 20:
         raise ValueError('Expected the complete genome-wide ALT catalog with explicit untested rows.')
-    joined = validate(markers, assoc, contigs, receipt['alpha'])
+    environments = receipt.get('environments', list(ENV))
+    if (not 1 <= len(environments) <= 40 or len(set(environments)) != len(environments)
+            or (len(environments) > len(ENV) and acceptance.get('environments') != environments)):
+        raise ValueError('The complete environment family must be declared and approved.')
+    tracks = list(tracks or receipt.get('circos_tracks', environments[:5]))
+    if not 1 <= len(tracks) <= 5 or len(set(tracks)) != len(tracks) or not set(tracks) <= set(environments):
+        raise ValueError('Select one to five distinct tracks from the approved environment family.')
+    joined = validate(markers, assoc, contigs, receipt['alpha'], environments)
     expected = json.loads(EXPECTED_ALT_IDENTITY.read_text())
     if expected['bcf_sha256'] != reference_bcf or marker_identity(markers) != expected['alt_identity_sha256']:
         raise ValueError('Formal ALT identifiers, graph record IDs and GRCg7b anchors differ from the frozen BCF.')
     if joined[joined.status.eq('tested')].chrom.nunique() < 20:
         raise ValueError('Analysis tests do not cover the genome-wide scope.')
-    save(build(markers, joined, contigs, receipt['alpha'], receipt['p_definition']),
+    save(build(markers, joined, contigs, receipt['alpha'], receipt['p_definition'], tracks),
          out / 'paper', 'Fig3A_formal_circos')
 
 
@@ -166,5 +174,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('formal_results', type=Path)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--tracks', nargs='+', help='Display one to five approved environments per page')
     args = parser.parse_args()
-    formal(args.formal_results, args.out)
+    formal(args.formal_results, args.out, args.tracks)

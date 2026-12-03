@@ -1,0 +1,12 @@
+{
+  "working_pc": 5,
+  "working_k": 20,
+  "counts": {
+    "supports_work_spec": 20,
+    "additional_sensitivity": 12,
+    "no_reliable_screened_spec": 3
+  },
+  "sim_alt": 384,
+  "replicates": 84,
+  "formal_production_ready": false
+}

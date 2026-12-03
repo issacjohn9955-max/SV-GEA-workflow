@@ -1,0 +1,15 @@
+{
+  "environments": 35,
+  "groups": 84,
+  "individuals": 1505,
+  "markers": 30177,
+  "observed_alt": 384,
+  "reps": 84,
+  "chromosomes": [
+    "1",
+    "5",
+    "10",
+    "22"
+  ],
+  "simulation_alt": 384
+}

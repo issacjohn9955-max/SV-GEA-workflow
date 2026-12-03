@@ -43,9 +43,10 @@ def structural_grams(dose, audit, marker_index):
     return gram,grams,sizes
 
 
-def covariance_tests(design,y,clusters,kernel,retained_groups):
+def covariance_tests(design,y,clusters,kernel,retained_groups,n_exposures=5):
     q, beta, influence, residual = fit(design,y)
-    adjusted=cr2_weights(q,influence[1:6],clusters)
+    exposure=slice(1,1+n_exposures)
+    adjusted=cr2_weights(q,influence[exposure],clusters)
     score=np.stack([adjusted[:,i,clusters==i]@residual[clusters==i]
                     for i in range(len(retained_groups))],axis=1)
     projected=adjusted@q
@@ -60,7 +61,7 @@ def covariance_tests(design,y,clusters,kernel,retained_groups):
             variance=np.sum(score*(k@score),axis=1)
             vk=k@moment
         df=np.trace(vk,axis1=1,axis2=2)**2/np.einsum("ijk,ikj->i",vk,vk)
-        p,b,half,_=estimates(beta[1:6],variance,df[:,None])
+        p,b,half,_=estimates(beta[exposure],variance,df[:,None])
         yield model,p,b,half,df
 
 

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/data/shine_work/51_SV_parameter_freeze_20261202/multi_environment/run.py", line 497, in <module>
+    main()
+    ~~~~^^
+  File "/data/shine_work/51_SV_parameter_freeze_20261202/multi_environment/run.py", line 421, in main
+    approval=check_production(args.config,args.receipt,args.authorize_production)
+  File "/data/shine_work/51_SV_parameter_freeze_20261202/multi_environment/run.py", line 59, in check_production
+    raise ValueError("Production requires explicit authorization and a reviewed destination receipt")
+ValueError: Production requires explicit authorization and a reviewed destination receipt
