@@ -15,7 +15,6 @@ from figures.shared.v2 import MUTED, heading, save
 
 STAT_COLUMNS = ['locus', 'environment', 'p', 'q', 'status', 'robust_candidate']
 MARKER_COLUMNS = ['locus', 'chrom', 'position', 'end', 'record_id', 'alt_index', 'sv_type']
-FORMAL_ID = 'chicken_sv_gea_1505_20261202'
 EXPECTED_CONTIGS = FIGURES / 'fig3/data/v2/grcg7b_contigs.tsv'
 EXPECTED_ALT_IDENTITY = EXPECTED_CONTIGS.with_name('grcg7b_alt_identity.json')
 IDENTITY_COLUMNS = ['locus', 'chrom', 'position', 'end', 'record_id', 'alt_index']
@@ -129,9 +128,17 @@ def build(markers, joined, contigs, alpha, note):
 
 def formal(folder, out):
     receipt = json.loads((folder / 'manifest.json').read_text())
-    lock = json.loads((ROOT / 'final_panel/manifest.json').read_text())
+    acceptance = json.loads((ROOT / 'deployment/acceptance.json').read_text())
+    if acceptance.get('state') != 'accepted' or not acceptance.get('model_configuration_sha256'):
+        raise ValueError('Formal Circos is blocked pending the production statistical decision.')
+    version = acceptance.get('genotype_version')
+    if version not in ('final_panel', 'final_panel_imputed_v1'):
+        raise ValueError('Unsupported reviewed genotype version.')
+    lock = json.loads((ROOT / version / 'manifest.json').read_text())
     bcf = lock['files']['genotypes.gt.bcf']['sha256']
-    if (receipt.get('panel_id') != FORMAL_ID or receipt.get('scope') != 'formal_genome_wide'
+    reference_bcf = lock.get('source_sha256', bcf)
+    if (receipt.get('panel_id') != lock['panel_id'] or receipt.get('scope') != 'formal_genome_wide'
+            or receipt.get('production_config_sha256') != acceptance['model_configuration_sha256']
             or receipt.get('kind') != 'observed' or receipt.get('assembly') != 'GRCg7b'
             or receipt.get('coordinate_system') != 'vcf_1_based_inclusive'
             or receipt.get('bcf_sha256') != bcf
@@ -147,7 +154,7 @@ def formal(folder, out):
         raise ValueError('Expected the complete genome-wide ALT catalog with explicit untested rows.')
     joined = validate(markers, assoc, contigs, receipt['alpha'])
     expected = json.loads(EXPECTED_ALT_IDENTITY.read_text())
-    if expected['bcf_sha256'] != bcf or marker_identity(markers) != expected['alt_identity_sha256']:
+    if expected['bcf_sha256'] != reference_bcf or marker_identity(markers) != expected['alt_identity_sha256']:
         raise ValueError('Formal ALT identifiers, graph record IDs and GRCg7b anchors differ from the frozen BCF.')
     if joined[joined.status.eq('tested')].chrom.nunique() < 20:
         raise ValueError('Analysis tests do not cover the genome-wide scope.')
