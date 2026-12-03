@@ -1,0 +1,37 @@
+{
+  "version": "wc21_5m_35_v1",
+  "normal_period": "1970\u20132000",
+  "resolution_arcmin": 5,
+  "individuals": 1505,
+  "groups": 84,
+  "blocks": 34,
+  "environments": 35,
+  "missing_group_values": 0,
+  "rasters": 80,
+  "max_absolute_difference_for_original_five": {
+    "bio3": 4.9804690149812814e-08,
+    "bio15": 2.2656250564523361e-07,
+    "bio18": 0.0,
+    "wind": 4.688898824767307e-09,
+    "srad": 4.938271729315602e-07
+  },
+  "quarter_rule": "all 12 circular windows; mean tavg or sum prec; earliest start on exact ties",
+  "sha256": {
+    "clustering.tsv": "77cab386c6bde7fb9a37faa42878badc587959d09e53e00b49f03e7b132a2297",
+    "environment_pca.tsv": "5e3cfabfe2779f8aef62021bd94b91b2cbe452b47e806e1458ecbcedd1855a55",
+    "environment_pca_loadings.tsv": "f59543dbe87d48e12d91c78f683d8aab1355a2c493f2ac842b6bd4decc9df2f7",
+    "environment_pve.tsv": "22c0228da0ce8f78c18b4225ab3c917f17418269c99fb4c41fa72224ecbf31c0",
+    "environment_qc.tsv": "c3c3d8a7bf30049e4896aef83469128782237b85d1303f2defa5598745b22325",
+    "groups.tsv": "32f1c172bf25dc170d8a6fcf2d5970566167f34de12f9a8f611ed058bb12fc28",
+    "individual.tsv": "0a32e484a818e307a8fb22dfd867ec12e78fee10a807c33414465baf21ca4ffc",
+    "pc_pearson.tsv": "2f86a176354c122b60664b74b48a45c4d7d7078538f9301b9adaf9e365d24372",
+    "pc_spearman.tsv": "8f5f93a582667244449d7283d970ca248bee06cfeaef96c2bde5eeaa39a4628d",
+    "pearson.tsv": "c3655c50c724c9a7ccab94a632faf1c7ef552529af453d4b52848f9c70c5876b",
+    "population_gradient.tsv": "337e749f2af5ef19be09d0c9a35f58078e38282f158b559f69f92a8c07a5a99e",
+    "quarters.tsv": "a61070dde9f97f2f2fc4d7a24fb2f3619f4a3c5053be5cc6ac3baaa8059b35c2",
+    "rasters.tsv": "886719b88af49b56f94434a2cff5797416b001961a7b29a53cc215a4332f5816",
+    "spearman.tsv": "218b57b2aa55b4e93708418fa489d48708844b0180cae5e476d06881cf9812a7",
+    "variables.tsv": "602bdd5e9b1338cc9b9bbc64e87ffa3b5d5349de0a2de714838a302304286ed5"
+  },
+  "frozen_environment_sha256": "db17e2883d3f245f4077a60f0bff88dd1557bd206453fd3f77bc79302a78aecd"
+}

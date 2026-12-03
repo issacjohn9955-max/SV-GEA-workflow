@@ -1,0 +1,36 @@
+environment	category	definition	unit	raster	derivation	correlation_cluster
+bio1	temperature	Annual mean temperature	°C	wc2.1_5m_bio_1.tif	published raster cell	14
+bio2	temperature	Mean diurnal range	°C	wc2.1_5m_bio_2.tif	published raster cell	16
+bio3	temperature	Isothermality	%	wc2.1_5m_bio_3.tif	published raster cell	3
+bio4	temperature	Temperature seasonality (SD × 100)	°C × 100	wc2.1_5m_bio_4.tif	published raster cell	8
+bio5	temperature	Maximum temperature of warmest month	°C	wc2.1_5m_bio_5.tif	published raster cell	11
+bio6	temperature	Minimum temperature of coldest month	°C	wc2.1_5m_bio_6.tif	published raster cell	7
+bio7	temperature	Annual temperature range	°C	wc2.1_5m_bio_7.tif	published raster cell	8
+bio8	temperature	Mean temperature of wettest quarter	°C	wc2.1_5m_bio_8.tif	published raster cell	13
+bio9	temperature	Mean temperature of driest quarter	°C	wc2.1_5m_bio_9.tif	published raster cell	7
+bio10	temperature	Mean temperature of warmest quarter	°C	wc2.1_5m_bio_10.tif	published raster cell	11
+bio11	temperature	Mean temperature of coldest quarter	°C	wc2.1_5m_bio_11.tif	published raster cell	7
+bio12	precipitation	Annual precipitation	mm	wc2.1_5m_bio_12.tif	published raster cell	15
+bio13	precipitation	Precipitation of wettest month	mm	wc2.1_5m_bio_13.tif	published raster cell	6
+bio14	precipitation	Precipitation of driest month	mm	wc2.1_5m_bio_14.tif	published raster cell	15
+bio15	precipitation	Precipitation seasonality (coefficient of variation)	%	wc2.1_5m_bio_15.tif	published raster cell	17
+bio16	precipitation	Precipitation of wettest quarter	mm	wc2.1_5m_bio_16.tif	published raster cell	6
+bio17	precipitation	Precipitation of driest quarter	mm	wc2.1_5m_bio_17.tif	published raster cell	15
+bio18	precipitation	Precipitation of warmest quarter	mm	wc2.1_5m_bio_18.tif	published raster cell	6
+bio19	precipitation	Precipitation of coldest quarter	mm	wc2.1_5m_bio_19.tif	published raster cell	15
+wind	wind	Annual mean wind speed	m/s	wc2.1_5m_wind_01..12.tif	unweighted mean of 12 monthly normals	5
+wind_warmest	wind	Wind speed in warmest continuous local quarter	m/s	wc2.1_5m_wind_01..12.tif	mean of three months of local warmest quarter; circular month indexing	5
+wind_coldest	wind	Wind speed in coldest continuous local quarter	m/s	wc2.1_5m_wind_01..12.tif	mean of three months of local coldest quarter; circular month indexing	5
+wind_wettest	wind	Wind speed in wettest continuous local quarter	m/s	wc2.1_5m_wind_01..12.tif	mean of three months of local wettest quarter; circular month indexing	5
+wind_driest	wind	Wind speed in driest continuous local quarter	m/s	wc2.1_5m_wind_01..12.tif	mean of three months of local driest quarter; circular month indexing	5
+srad	srad	Annual mean solar radiation	W/m²	wc2.1_5m_srad_01..12.tif	unweighted mean of 12 monthly normals	4
+srad_warmest	srad	Solar radiation in warmest continuous local quarter	W/m²	wc2.1_5m_srad_01..12.tif	mean of three months of local warmest quarter; circular month indexing	9
+srad_coldest	srad	Solar radiation in coldest continuous local quarter	W/m²	wc2.1_5m_srad_01..12.tif	mean of three months of local coldest quarter; circular month indexing	1
+srad_wettest	srad	Solar radiation in wettest continuous local quarter	W/m²	wc2.1_5m_srad_01..12.tif	mean of three months of local wettest quarter; circular month indexing	10
+srad_driest	srad	Solar radiation in driest continuous local quarter	W/m²	wc2.1_5m_srad_01..12.tif	mean of three months of local driest quarter; circular month indexing	2
+vapr	vapr	Annual mean water vapor pressure	kPa	wc2.1_5m_vapr_01..12.tif	unweighted mean of 12 monthly normals	14
+vapr_warmest	vapr	Water vapor pressure in warmest continuous local quarter	kPa	wc2.1_5m_vapr_01..12.tif	mean of three months of local warmest quarter; circular month indexing	14
+vapr_coldest	vapr	Water vapor pressure in coldest continuous local quarter	kPa	wc2.1_5m_vapr_01..12.tif	mean of three months of local coldest quarter; circular month indexing	7
+vapr_wettest	vapr	Water vapor pressure in wettest continuous local quarter	kPa	wc2.1_5m_vapr_01..12.tif	mean of three months of local wettest quarter; circular month indexing	13
+vapr_driest	vapr	Water vapor pressure in driest continuous local quarter	kPa	wc2.1_5m_vapr_01..12.tif	mean of three months of local driest quarter; circular month indexing	7
+elev	topography	Elevation	m	wc2.1_5m_elev.tif	published raster cell	12

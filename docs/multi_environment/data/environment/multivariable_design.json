@@ -1,0 +1,18 @@
+{
+  "all_factor_count": 35,
+  "all_rank_with_intercept": 36,
+  "all_condition": 82826257.99222898,
+  "nonredundant": [
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad",
+    "bio1",
+    "elev",
+    "bio2",
+    "srad_wettest"
+  ],
+  "nonredundant_rank_with_intercept": 10,
+  "nonredundant_condition": 9.93504397723308
+}
