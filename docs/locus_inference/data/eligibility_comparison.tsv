@@ -1,0 +1,4 @@
+method	total	old_tests	new_tests	retained_from_previous	added_incomplete	previously_eligible_now_gated	net_growth	family_fraction
+LFMM2_CR2	79173	50472	66082	43920	22162	6552	15610	0.8346532277417806
+LFMM2_spatial_500	79173	50472	66082	43920	22162	6552	15610	0.8346532277417806
+group_spatial_GLS	79173	50472	65486	43920	21566	6552	15014	0.8271254089146552

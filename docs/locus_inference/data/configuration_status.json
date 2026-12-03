@@ -1,0 +1,16 @@
+{
+  "status": "DIAGNOSTIC_ONLY_MNAR_FDR_FAILURE",
+  "production_ready": false,
+  "panel": "chicken_sv_gea_1505_sv_only_imputed_v1",
+  "panel_sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+  "pca_working": 5,
+  "pca_sensitivity": 10,
+  "k_comparison_candidates": [18, 20, 22],
+  "k_frozen": null,
+  "structure_markers": 30177,
+  "leading_inference_candidate": "group_spatial_GLS",
+  "candidate_group_gls_alts": 65486,
+  "rda_uses_complete_matrix": true,
+  "beta_unit": "full-cohort standardized climate and diploid ALT dosage",
+  "manuscript_and_presentation_ready": false
+}

@@ -1,0 +1,12 @@
+legacy_status	group_gls_status	ALT
+complete_invariant	no_observed_dosage_variation	689
+included	eligible	43920
+included	low_MAC	2083
+included	sex_chromosome_validation_pending	4469
+incomplete_invariant	no_observed_dosage_variation	57
+incomplete_variable	eligible	21566
+incomplete_variable	few_individuals	8
+incomplete_variable	insufficient_groups_or_blocks	27
+incomplete_variable	low_MAC	462
+incomplete_variable	rank_or_group_df	570
+incomplete_variable	sex_chromosome_validation_pending	5322

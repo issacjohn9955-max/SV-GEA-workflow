@@ -32,4 +32,4 @@ GLS 全零错误率的按重复 Monte Carlo 95% 区间为 2.84%–5.77%，混合
 - [诊断图与图注](../../figures/supplement/spatial_inference/)
 - [批量运行](../../spatial_inference/launch.sh) · [进度看板](../../spatial_inference/status.sh) · [独立数值检查](../../spatial_inference/verify.py)
 
-服务器运行目录为 /data/shine_work/52_SV_spatial_inference_runs，保留时间戳日志和逐重复检查点。输入使用上一轮已经校验的诊断矩阵，BLAS 每进程限单线程。未重跑填充和 PCA。软件恢复记录保留首次全家族分支中的只读索引与作用域错误，最终使用修复后的独立输出目录，完整全家族以 expanded_final 为准。
+服务器运行目录为 /data/shine_work/52_SV_spatial_inference_runs，保留时间戳日志和逐重复检查点。输入使用上一轮已经校验的诊断矩阵，BLAS 每进程限单线程。[运行资源记录](data/runtime.tsv)未重跑填充和 PCA。软件恢复记录保留首次全家族分支中的只读索引与作用域错误，最终使用修复后的独立输出目录，完整全家族以 expanded_final 为准。

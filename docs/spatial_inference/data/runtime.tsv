@@ -1,0 +1,7 @@
+phase	elapsed	peak_rss_kib	exit_status
+screen_v2	0:14.49	597568	0
+holdout	1:26.86	779960	0
+expanded_final	3:39.51	2761004	0
+balanced	0:35.85	663180	0
+fixed_climate_confirm	0:13.45	778784	0
+fixed_climate_full	0:28.43	2337076	0

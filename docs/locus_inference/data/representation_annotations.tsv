@@ -1,0 +1,12 @@
+legacy_status	representation	n_ALT
+complete_invariant	deletion	369
+complete_invariant	insertion	306
+complete_invariant	replacement	14
+included	deletion	34166
+included	insertion	15499
+included	replacement	807
+incomplete_invariant	deletion	3
+incomplete_invariant	insertion	54
+incomplete_variable	deletion	7760
+incomplete_variable	insertion	19980
+incomplete_variable	replacement	215

@@ -140,3 +140,7 @@ Use `SV_PREPARE_ONLY=1 bash start.sh CONFIG OUTPUT` to check the model inputs an
 ## 2026-12-02 SV 自填充与参数复核
 
 [选择性自填充面板](final_panel_imputed_v1/) · [PC5 工作规格及 LFMM2 校准报告](docs/parameter_freeze/) · [论文与投影版诊断图](figures/supplement/parameter_selection/)
+
+## 2026-12-03 空间推断与逐位点缺失诊断
+
+[完整 ALT 空间推断对照](docs/spatial_inference/) · [逐位点缺失感知资格及独立验证](docs/locus_inference/)

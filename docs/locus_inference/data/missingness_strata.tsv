@@ -1,0 +1,273 @@
+phase	mechanism	method	case	missingness	null_calls	nominal_rejections	nominal_null_p05
+expanded	borrowed_actual_masks	group_spatial_GLS	global_null	complete	1071360	47731	0.044551784647550774
+expanded	borrowed_actual_masks	group_spatial_GLS	global_null	0–2.5%	1071360	47974	0.04477859916367981
+expanded	borrowed_actual_masks	group_spatial_GLS	global_null	2.5–10%	1071360	48251	0.0450371490442055
+expanded	borrowed_actual_masks	group_spatial_GLS	global_null	>10%	1070640	48948	0.04571844877830083
+expanded	borrowed_actual_masks	group_spatial_GLS	mixed	complete	1064815	47452	0.04456360964111137
+expanded	borrowed_actual_masks	group_spatial_GLS	mixed	0–2.5%	1065030	47700	0.044787470775471114
+expanded	borrowed_actual_masks	group_spatial_GLS	mixed	2.5–10%	1065027	47960	0.04503172220047003
+expanded	borrowed_actual_masks	group_spatial_GLS	mixed	>10%	1064216	48655	0.04571910213716013
+expanded	complete	group_spatial_GLS	global_null	complete	4284720	190978	0.04457187400810321
+expanded	complete	group_spatial_GLS	global_null	0–2.5%	0	0	
+expanded	complete	group_spatial_GLS	global_null	2.5–10%	0	0	
+expanded	complete	group_spatial_GLS	global_null	>10%	0	0	
+expanded	complete	group_spatial_GLS	mixed	complete	4259088	189850	0.0445752705743577
+expanded	complete	group_spatial_GLS	mixed	0–2.5%	0	0	
+expanded	complete	group_spatial_GLS	mixed	2.5–10%	0	0	
+expanded	complete	group_spatial_GLS	mixed	>10%	0	0	
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	global_null	complete	2160000	95078	0.044017592592592594
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	global_null	0–2.5%	2160000	94169	0.04359675925925926
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	global_null	2.5–10%	2158560	95166	0.044087725150100066
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	global_null	>10%	2158560	94001	0.04354801349047513
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	mixed	complete	2146934	94454	0.043994831699530584
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	mixed	0–2.5%	2147066	93628	0.04360741588754142
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	mixed	2.5–10%	2145689	94598	0.044087470271786826
+expanded_overlap	borrowed_actual_masks	group_spatial_GLS	mixed	>10%	2145599	93411	0.04353609411637496
+expanded_overlap	complete	group_spatial_GLS	global_null	complete	8640000	378020	0.04375231481481481
+expanded_overlap	complete	group_spatial_GLS	global_null	0–2.5%	0	0	
+expanded_overlap	complete	group_spatial_GLS	global_null	2.5–10%	0	0	
+expanded_overlap	complete	group_spatial_GLS	global_null	>10%	0	0	
+expanded_overlap	complete	group_spatial_GLS	mixed	complete	8588160	375730	0.043749767121245994
+expanded_overlap	complete	group_spatial_GLS	mixed	0–2.5%	0	0	
+expanded_overlap	complete	group_spatial_GLS	mixed	2.5–10%	0	0	
+expanded_overlap	complete	group_spatial_GLS	mixed	>10%	0	0	
+missing_holdout	MAR	LFMM2_CR2	global_null	complete	59220	3414	0.05764944275582574
+missing_holdout	MAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_holdout	MAR	LFMM2_CR2	global_null	2.5–10%	88905	5240	0.058939317248748666
+missing_holdout	MAR	LFMM2_CR2	global_null	>10%	88000	4893	0.05560227272727273
+missing_holdout	MAR	LFMM2_CR2	mixed	complete	58684	3378	0.05756253834094472
+missing_holdout	MAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_holdout	MAR	LFMM2_CR2	mixed	2.5–10%	88105	5196	0.05897508654446399
+missing_holdout	MAR	LFMM2_CR2	mixed	>10%	87249	4849	0.055576568212816195
+missing_holdout	MAR	LFMM2_spatial_500	global_null	complete	59220	4290	0.07244174265450862
+missing_holdout	MAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_holdout	MAR	LFMM2_spatial_500	global_null	2.5–10%	88905	6533	0.0734829312187166
+missing_holdout	MAR	LFMM2_spatial_500	global_null	>10%	88000	6156	0.06995454545454545
+missing_holdout	MAR	LFMM2_spatial_500	mixed	complete	58684	4247	0.07237066321314158
+missing_holdout	MAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_holdout	MAR	LFMM2_spatial_500	mixed	2.5–10%	88105	6476	0.07350320640145282
+missing_holdout	MAR	LFMM2_spatial_500	mixed	>10%	87249	6103	0.06994922577909203
+missing_holdout	MAR	group_spatial_GLS	global_null	complete	59220	2668	0.04505234718000675
+missing_holdout	MAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_holdout	MAR	group_spatial_GLS	global_null	2.5–10%	88905	3928	0.04418199201394747
+missing_holdout	MAR	group_spatial_GLS	global_null	>10%	88000	3805	0.04323863636363636
+missing_holdout	MAR	group_spatial_GLS	mixed	complete	58684	2646	0.04508895099175244
+missing_holdout	MAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_holdout	MAR	group_spatial_GLS	mixed	2.5–10%	88105	3889	0.04414051415924181
+missing_holdout	MAR	group_spatial_GLS	mixed	>10%	87249	3776	0.043278432990635995
+missing_holdout	MCAR	LFMM2_CR2	global_null	complete	59220	3414	0.05764944275582574
+missing_holdout	MCAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_holdout	MCAR	LFMM2_CR2	global_null	2.5–10%	88910	5204	0.0585310988640198
+missing_holdout	MCAR	LFMM2_CR2	global_null	>10%	88055	4935	0.05604451763102606
+missing_holdout	MCAR	LFMM2_CR2	mixed	complete	58677	3389	0.05775687236907136
+missing_holdout	MCAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_holdout	MCAR	LFMM2_CR2	mixed	2.5–10%	88122	5165	0.058611924377567466
+missing_holdout	MCAR	LFMM2_CR2	mixed	>10%	87299	4894	0.05606020687522194
+missing_holdout	MCAR	LFMM2_spatial_500	global_null	complete	59220	4290	0.07244174265450862
+missing_holdout	MCAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_holdout	MCAR	LFMM2_spatial_500	global_null	2.5–10%	88910	6552	0.07369249803171747
+missing_holdout	MCAR	LFMM2_spatial_500	global_null	>10%	88055	6206	0.07047867809891545
+missing_holdout	MCAR	LFMM2_spatial_500	mixed	complete	58677	4258	0.07256676380864734
+missing_holdout	MCAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_holdout	MCAR	LFMM2_spatial_500	mixed	2.5–10%	88122	6503	0.0737954199859286
+missing_holdout	MCAR	LFMM2_spatial_500	mixed	>10%	87299	6151	0.07045899723937273
+missing_holdout	MCAR	group_spatial_GLS	global_null	complete	59220	2668	0.04505234718000675
+missing_holdout	MCAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_holdout	MCAR	group_spatial_GLS	global_null	2.5–10%	88910	3996	0.04494432572264087
+missing_holdout	MCAR	group_spatial_GLS	global_null	>10%	88055	3841	0.04362046448242576
+missing_holdout	MCAR	group_spatial_GLS	mixed	complete	58677	2650	0.04516249978696934
+missing_holdout	MCAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_holdout	MCAR	group_spatial_GLS	mixed	2.5–10%	88122	3967	0.045017135335103604
+missing_holdout	MCAR	group_spatial_GLS	mixed	>10%	87299	3803	0.043562927410394164
+missing_holdout	MNAR	LFMM2_CR2	global_null	complete	59220	3414	0.05764944275582574
+missing_holdout	MNAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_holdout	MNAR	LFMM2_CR2	global_null	2.5–10%	135270	12332	0.09116581651511792
+missing_holdout	MNAR	LFMM2_CR2	global_null	>10%	40635	5894	0.1450473729543497
+missing_holdout	MNAR	LFMM2_CR2	mixed	complete	58690	3379	0.057573692281478954
+missing_holdout	MNAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_holdout	MNAR	LFMM2_CR2	mixed	2.5–10%	133855	12211	0.0912255799185686
+missing_holdout	MNAR	LFMM2_CR2	mixed	>10%	40506	5860	0.14466992544314422
+missing_holdout	MNAR	LFMM2_spatial_500	global_null	complete	59220	4290	0.07244174265450862
+missing_holdout	MNAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_holdout	MNAR	LFMM2_spatial_500	global_null	2.5–10%	135270	14396	0.1064241886597176
+missing_holdout	MNAR	LFMM2_spatial_500	global_null	>10%	40635	6580	0.16192937123169682
+missing_holdout	MNAR	LFMM2_spatial_500	mixed	complete	58690	4245	0.07232918725506901
+missing_holdout	MNAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_holdout	MNAR	LFMM2_spatial_500	mixed	2.5–10%	133855	14258	0.10651824735721489
+missing_holdout	MNAR	LFMM2_spatial_500	mixed	>10%	40506	6539	0.16143287414210242
+missing_holdout	MNAR	group_spatial_GLS	global_null	complete	59220	2668	0.04505234718000675
+missing_holdout	MNAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_holdout	MNAR	group_spatial_GLS	global_null	2.5–10%	135270	8908	0.06585347822872772
+missing_holdout	MNAR	group_spatial_GLS	global_null	>10%	40635	3855	0.09486895533407161
+missing_holdout	MNAR	group_spatial_GLS	mixed	complete	58690	2645	0.04506730277730448
+missing_holdout	MNAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_holdout	MNAR	group_spatial_GLS	mixed	2.5–10%	133855	8814	0.06584737215643793
+missing_holdout	MNAR	group_spatial_GLS	mixed	>10%	40506	3833	0.09462795635214537
+missing_holdout	complete	LFMM2_CR2	global_null	complete	236340	13756	0.0582042819666582
+missing_holdout	complete	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_holdout	complete	LFMM2_CR2	global_null	2.5–10%	0	0	
+missing_holdout	complete	LFMM2_CR2	global_null	>10%	0	0	
+missing_holdout	complete	LFMM2_CR2	mixed	complete	234252	13636	0.05821081570274747
+missing_holdout	complete	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_holdout	complete	LFMM2_CR2	mixed	2.5–10%	0	0	
+missing_holdout	complete	LFMM2_CR2	mixed	>10%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	global_null	complete	236340	17252	0.072996530422273
+missing_holdout	complete	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	global_null	2.5–10%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	global_null	>10%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	mixed	complete	234252	17092	0.0729641582569199
+missing_holdout	complete	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	mixed	2.5–10%	0	0	
+missing_holdout	complete	LFMM2_spatial_500	mixed	>10%	0	0	
+missing_holdout	complete	group_spatial_GLS	global_null	complete	236340	10458	0.04424980959634425
+missing_holdout	complete	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_holdout	complete	group_spatial_GLS	global_null	2.5–10%	0	0	
+missing_holdout	complete	group_spatial_GLS	global_null	>10%	0	0	
+missing_holdout	complete	group_spatial_GLS	mixed	complete	234252	10361	0.044230145313593906
+missing_holdout	complete	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_holdout	complete	group_spatial_GLS	mixed	2.5–10%	0	0	
+missing_holdout	complete	group_spatial_GLS	mixed	>10%	0	0	
+missing_holdout	observed	LFMM2_CR2	global_null	complete	118080	6814	0.057706639566395664
+missing_holdout	observed	LFMM2_CR2	global_null	0–2.5%	41040	2302	0.0560916179337232
+missing_holdout	observed	LFMM2_CR2	global_null	2.5–10%	33480	2147	0.06412783751493428
+missing_holdout	observed	LFMM2_CR2	global_null	>10%	37620	2249	0.059782030834662415
+missing_holdout	observed	LFMM2_CR2	mixed	complete	116973	6747	0.05767997743068913
+missing_holdout	observed	LFMM2_CR2	mixed	0–2.5%	40690	2285	0.056156303760137624
+missing_holdout	observed	LFMM2_CR2	mixed	2.5–10%	33208	2129	0.06411105757648759
+missing_holdout	observed	LFMM2_CR2	mixed	>10%	37299	2233	0.05986755677095901
+missing_holdout	observed	LFMM2_spatial_500	global_null	complete	118080	8717	0.07382283197831978
+missing_holdout	observed	LFMM2_spatial_500	global_null	0–2.5%	41040	2922	0.07119883040935672
+missing_holdout	observed	LFMM2_spatial_500	global_null	2.5–10%	33480	2732	0.08160095579450419
+missing_holdout	observed	LFMM2_spatial_500	global_null	>10%	37620	2759	0.07333864965443913
+missing_holdout	observed	LFMM2_spatial_500	mixed	complete	116973	8639	0.07385465021842648
+missing_holdout	observed	LFMM2_spatial_500	mixed	0–2.5%	40690	2900	0.07127058245269108
+missing_holdout	observed	LFMM2_spatial_500	mixed	2.5–10%	33208	2712	0.08166706817634305
+missing_holdout	observed	LFMM2_spatial_500	mixed	>10%	37299	2736	0.07335317300731924
+missing_holdout	observed	group_spatial_GLS	global_null	complete	118080	5197	0.04401253387533875
+missing_holdout	observed	group_spatial_GLS	global_null	0–2.5%	41040	1690	0.04117933723196881
+missing_holdout	observed	group_spatial_GLS	global_null	2.5–10%	33480	1407	0.04202508960573477
+missing_holdout	observed	group_spatial_GLS	global_null	>10%	32040	1457	0.04547440699126092
+missing_holdout	observed	group_spatial_GLS	mixed	complete	116973	5141	0.043950313320167904
+missing_holdout	observed	group_spatial_GLS	mixed	0–2.5%	40690	1675	0.04116490538215778
+missing_holdout	observed	group_spatial_GLS	mixed	2.5–10%	33208	1392	0.04191761021440617
+missing_holdout	observed	group_spatial_GLS	mixed	>10%	31772	1448	0.045574719879138866
+missing_screen	MAR	LFMM2_CR2	global_null	complete	10080	617	0.06121031746031746
+missing_screen	MAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_screen	MAR	LFMM2_CR2	global_null	2.5–10%	15415	891	0.05780084333441453
+missing_screen	MAR	LFMM2_CR2	global_null	>10%	14710	829	0.05635622025832767
+missing_screen	MAR	LFMM2_CR2	mixed	complete	9955	615	0.06177800100452034
+missing_screen	MAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_screen	MAR	LFMM2_CR2	mixed	2.5–10%	15242	880	0.05773520535362813
+missing_screen	MAR	LFMM2_CR2	mixed	>10%	14529	823	0.05664533002959598
+missing_screen	MAR	LFMM2_spatial_500	global_null	complete	10080	738	0.07321428571428572
+missing_screen	MAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_screen	MAR	LFMM2_spatial_500	global_null	2.5–10%	15415	1142	0.07408368472267272
+missing_screen	MAR	LFMM2_spatial_500	global_null	>10%	14710	1078	0.07328348062542488
+missing_screen	MAR	LFMM2_spatial_500	mixed	complete	9955	733	0.07363134103465595
+missing_screen	MAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_screen	MAR	LFMM2_spatial_500	mixed	2.5–10%	15242	1130	0.07413725232909067
+missing_screen	MAR	LFMM2_spatial_500	mixed	>10%	14529	1067	0.07343932824007159
+missing_screen	MAR	group_spatial_GLS	global_null	complete	10080	473	0.046924603174603174
+missing_screen	MAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_screen	MAR	group_spatial_GLS	global_null	2.5–10%	15415	684	0.04437236457995459
+missing_screen	MAR	group_spatial_GLS	global_null	>10%	14710	664	0.0451393609789259
+missing_screen	MAR	group_spatial_GLS	mixed	complete	9955	468	0.047011551983927674
+missing_screen	MAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_screen	MAR	group_spatial_GLS	mixed	2.5–10%	15242	679	0.044547959585356255
+missing_screen	MAR	group_spatial_GLS	mixed	>10%	14529	657	0.045219905017551104
+missing_screen	MCAR	LFMM2_CR2	global_null	complete	10080	617	0.06121031746031746
+missing_screen	MCAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_screen	MCAR	LFMM2_CR2	global_null	2.5–10%	15420	881	0.057133592736705575
+missing_screen	MCAR	LFMM2_CR2	global_null	>10%	14745	815	0.055272973889454055
+missing_screen	MCAR	LFMM2_CR2	mixed	complete	9960	612	0.06144578313253012
+missing_screen	MCAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_screen	MCAR	LFMM2_CR2	mixed	2.5–10%	15227	873	0.05733237013200236
+missing_screen	MCAR	LFMM2_CR2	mixed	>10%	14578	804	0.05515159829880642
+missing_screen	MCAR	LFMM2_spatial_500	global_null	complete	10080	738	0.07321428571428572
+missing_screen	MCAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_screen	MCAR	LFMM2_spatial_500	global_null	2.5–10%	15420	1118	0.07250324254215305
+missing_screen	MCAR	LFMM2_spatial_500	global_null	>10%	14745	1018	0.0690403526619193
+missing_screen	MCAR	LFMM2_spatial_500	mixed	complete	9960	731	0.07339357429718875
+missing_screen	MCAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_screen	MCAR	LFMM2_spatial_500	mixed	2.5–10%	15227	1105	0.0725684639127865
+missing_screen	MCAR	LFMM2_spatial_500	mixed	>10%	14578	1007	0.06907669090410207
+missing_screen	MCAR	group_spatial_GLS	global_null	complete	10080	473	0.046924603174603174
+missing_screen	MCAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_screen	MCAR	group_spatial_GLS	global_null	2.5–10%	15420	691	0.04481193255512322
+missing_screen	MCAR	group_spatial_GLS	global_null	>10%	14745	659	0.04469311631061377
+missing_screen	MCAR	group_spatial_GLS	mixed	complete	9960	468	0.046987951807228916
+missing_screen	MCAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_screen	MCAR	group_spatial_GLS	mixed	2.5–10%	15227	686	0.045051553162146186
+missing_screen	MCAR	group_spatial_GLS	mixed	>10%	14578	648	0.044450541912470845
+missing_screen	MNAR	LFMM2_CR2	global_null	complete	10080	617	0.06121031746031746
+missing_screen	MNAR	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_screen	MNAR	LFMM2_CR2	global_null	2.5–10%	22020	1942	0.08819255222524977
+missing_screen	MNAR	LFMM2_CR2	global_null	>10%	8010	1227	0.15318352059925094
+missing_screen	MNAR	LFMM2_CR2	mixed	complete	9955	614	0.06167754897036665
+missing_screen	MNAR	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_screen	MNAR	LFMM2_CR2	mixed	2.5–10%	21691	1911	0.08810105573740261
+missing_screen	MNAR	LFMM2_CR2	mixed	>10%	7986	1222	0.15301778111695466
+missing_screen	MNAR	LFMM2_spatial_500	global_null	complete	10080	738	0.07321428571428572
+missing_screen	MNAR	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_screen	MNAR	LFMM2_spatial_500	global_null	2.5–10%	22020	2283	0.10367847411444142
+missing_screen	MNAR	LFMM2_spatial_500	global_null	>10%	8010	1372	0.17128589263420724
+missing_screen	MNAR	LFMM2_spatial_500	mixed	complete	9955	730	0.07332998493219488
+missing_screen	MNAR	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_screen	MNAR	LFMM2_spatial_500	mixed	2.5–10%	21691	2241	0.10331473883177354
+missing_screen	MNAR	LFMM2_spatial_500	mixed	>10%	7986	1368	0.17129977460555973
+missing_screen	MNAR	group_spatial_GLS	global_null	complete	10080	473	0.046924603174603174
+missing_screen	MNAR	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_screen	MNAR	group_spatial_GLS	global_null	2.5–10%	22020	1437	0.06525885558583107
+missing_screen	MNAR	group_spatial_GLS	global_null	>10%	8010	808	0.10087390761548065
+missing_screen	MNAR	group_spatial_GLS	mixed	complete	9955	470	0.047212456052235056
+missing_screen	MNAR	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_screen	MNAR	group_spatial_GLS	mixed	2.5–10%	21691	1412	0.06509612281591444
+missing_screen	MNAR	group_spatial_GLS	mixed	>10%	7986	799	0.10005008765339343
+missing_screen	complete	LFMM2_CR2	global_null	complete	40260	2370	0.05886736214605067
+missing_screen	complete	LFMM2_CR2	global_null	0–2.5%	0	0	
+missing_screen	complete	LFMM2_CR2	global_null	2.5–10%	0	0	
+missing_screen	complete	LFMM2_CR2	global_null	>10%	0	0	
+missing_screen	complete	LFMM2_CR2	mixed	complete	39780	2343	0.05889894419306184
+missing_screen	complete	LFMM2_CR2	mixed	0–2.5%	0	0	
+missing_screen	complete	LFMM2_CR2	mixed	2.5–10%	0	0	
+missing_screen	complete	LFMM2_CR2	mixed	>10%	0	0	
+missing_screen	complete	LFMM2_spatial_500	global_null	complete	40260	2943	0.07309985096870343
+missing_screen	complete	LFMM2_spatial_500	global_null	0–2.5%	0	0	
+missing_screen	complete	LFMM2_spatial_500	global_null	2.5–10%	0	0	
+missing_screen	complete	LFMM2_spatial_500	global_null	>10%	0	0	
+missing_screen	complete	LFMM2_spatial_500	mixed	complete	39780	2913	0.07322775263951735
+missing_screen	complete	LFMM2_spatial_500	mixed	0–2.5%	0	0	
+missing_screen	complete	LFMM2_spatial_500	mixed	2.5–10%	0	0	
+missing_screen	complete	LFMM2_spatial_500	mixed	>10%	0	0	
+missing_screen	complete	group_spatial_GLS	global_null	complete	40260	1807	0.04488325881768505
+missing_screen	complete	group_spatial_GLS	global_null	0–2.5%	0	0	
+missing_screen	complete	group_spatial_GLS	global_null	2.5–10%	0	0	
+missing_screen	complete	group_spatial_GLS	global_null	>10%	0	0	
+missing_screen	complete	group_spatial_GLS	mixed	complete	39780	1786	0.04489693313222725
+missing_screen	complete	group_spatial_GLS	mixed	0–2.5%	0	0	
+missing_screen	complete	group_spatial_GLS	mixed	2.5–10%	0	0	
+missing_screen	complete	group_spatial_GLS	mixed	>10%	0	0	
+missing_screen	observed	LFMM2_CR2	global_null	complete	20100	1184	0.05890547263681592
+missing_screen	observed	LFMM2_CR2	global_null	0–2.5%	7080	426	0.06016949152542373
+missing_screen	observed	LFMM2_CR2	global_null	2.5–10%	6420	375	0.05841121495327103
+missing_screen	observed	LFMM2_CR2	global_null	>10%	6480	336	0.05185185185185185
+missing_screen	observed	LFMM2_CR2	mixed	complete	19853	1170	0.058933158716566764
+missing_screen	observed	LFMM2_CR2	mixed	0–2.5%	7007	425	0.060653632082203514
+missing_screen	observed	LFMM2_CR2	mixed	2.5–10%	6343	369	0.058174365442219766
+missing_screen	observed	LFMM2_CR2	mixed	>10%	6397	333	0.052055651086446775
+missing_screen	observed	LFMM2_spatial_500	global_null	complete	20100	1474	0.07333333333333333
+missing_screen	observed	LFMM2_spatial_500	global_null	0–2.5%	7080	537	0.07584745762711864
+missing_screen	observed	LFMM2_spatial_500	global_null	2.5–10%	6420	479	0.07461059190031152
+missing_screen	observed	LFMM2_spatial_500	global_null	>10%	6480	443	0.0683641975308642
+missing_screen	observed	LFMM2_spatial_500	mixed	complete	19853	1453	0.07318793129501838
+missing_screen	observed	LFMM2_spatial_500	mixed	0–2.5%	7007	533	0.07606679035250463
+missing_screen	observed	LFMM2_spatial_500	mixed	2.5–10%	6343	472	0.07441273845183667
+missing_screen	observed	LFMM2_spatial_500	mixed	>10%	6397	437	0.0683132718461779
+missing_screen	observed	group_spatial_GLS	global_null	complete	20100	905	0.045024875621890545
+missing_screen	observed	group_spatial_GLS	global_null	0–2.5%	7080	296	0.04180790960451977
+missing_screen	observed	group_spatial_GLS	global_null	2.5–10%	6420	277	0.043146417445482865
+missing_screen	observed	group_spatial_GLS	global_null	>10%	5580	232	0.04157706093189964
+missing_screen	observed	group_spatial_GLS	mixed	complete	19853	894	0.04503097768599204
+missing_screen	observed	group_spatial_GLS	mixed	0–2.5%	7007	294	0.04195804195804196
+missing_screen	observed	group_spatial_GLS	mixed	2.5–10%	6343	272	0.042881917073939776
+missing_screen	observed	group_spatial_GLS	mixed	>10%	5505	226	0.0410535876475931
