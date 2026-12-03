@@ -1,0 +1,118 @@
+{
+  "scope": "EXPLORATORY_VALIDATION",
+  "production": false,
+  "formal_statistical_acceptance": false,
+  "genotype_version": "final_panel_imputed_v1",
+  "environment_version": "wc21_5m_35_v1",
+  "work_spec": [
+    5,
+    10
+  ],
+  "config_sha256": "9803d5a816f5c604da56dc0c900972726cb88c481c6ec563427877cd705b2c10",
+  "input_manifest_sha256": "f25b559f359a996ae880727a855a0af4be63bdcd0f16ba4deba8a285b370bbad",
+  "environments": [
+    "bio1",
+    "bio2",
+    "bio3",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio7",
+    "bio8",
+    "bio9",
+    "bio10",
+    "bio11",
+    "bio12",
+    "bio13",
+    "bio14",
+    "bio15",
+    "bio16",
+    "bio17",
+    "bio18",
+    "bio19",
+    "wind",
+    "wind_warmest",
+    "wind_coldest",
+    "wind_wettest",
+    "wind_driest",
+    "srad",
+    "srad_warmest",
+    "srad_coldest",
+    "srad_wettest",
+    "srad_driest",
+    "vapr",
+    "vapr_warmest",
+    "vapr_coldest",
+    "vapr_wettest",
+    "vapr_driest",
+    "elev"
+  ],
+  "chromosomes": [
+    "1",
+    "5",
+    "10",
+    "22"
+  ],
+  "observed_family_alt": 320,
+  "cross_environment_total": 11200,
+  "method_results": [
+    {
+      "method": "LFMM2_derived_OLS",
+      "pc": 5,
+      "k": 10,
+      "path": "results/LFMM2_derived_OLS.PC5.K10.tsv.gz",
+      "sha256": "5a2bf0429b1f00502a7643422308812bb1814ae2acd26acf40627a5ea46e04df",
+      "rows": 11200
+    },
+    {
+      "method": "LFMM2_CR2",
+      "pc": 5,
+      "k": 10,
+      "path": "results/LFMM2_CR2.PC5.K10.tsv.gz",
+      "sha256": "1b3a4aaebbafb62ff2745bad406505153799969501aba532512768d4079766ef",
+      "rows": 11200
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "pc": 5,
+      "k": 10,
+      "path": "results/LFMM2_spatial_500.PC5.K10.tsv.gz",
+      "sha256": "1f86f33ee188db363f41e79dea80edfbf47b4439500b2c8b96fba010bfc79fcb",
+      "rows": 11200
+    },
+    {
+      "method": "partial_rank_nominal",
+      "pc": 5,
+      "k": 0,
+      "path": "results/partial_rank_nominal.PC5.K0.tsv.gz",
+      "sha256": "e7c8a1fc1cf94e58becf3cba5a132dc41f3443b96168456f3a8ae742660c3eba",
+      "rows": 11200
+    },
+    {
+      "method": "group_spatial_GLS",
+      "pc": 5,
+      "k": 10,
+      "path": "results/group_spatial_GLS.PC5.K10.tsv.gz",
+      "sha256": "2474527029048a84667e1660a8246c593838f740ecaf5ceefd999bbd9e2b634a",
+      "rows": 11165
+    },
+    {
+      "method": "LFMM2_derived_GC",
+      "pc": 5,
+      "k": 10,
+      "path": "results/LFMM2_derived_GC.PC5.K10.tsv.gz",
+      "sha256": "240fa781932168147de62c3483cf1b1dfb1ab1535bc4c3ea3d2dc7e6a2de851f",
+      "rows": 11200
+    }
+  ],
+  "outputs_sha256": {
+    "associations.tsv.gz": "2474527029048a84667e1660a8246c593838f740ecaf5ceefd999bbd9e2b634a",
+    "alt_inventory.tsv.gz": "5ce1946e421b6727662b7267fedf5da8e04d5708606127d9c45a1a161545c43e",
+    "family_counts.tsv": "e01c3e832101b9cdf842a641f17179fe63c786b912f55a56c742a771c066a0e8",
+    "exploratory_candidates.tsv": "b928fe6340d0d072b97d290192c6f97f34d714afcdb7a8a3a6edc45dd4b45540",
+    "regional_priorities.tsv": "0fa39a9b31a05eb500c44db033749e917d9d7ea7e9de1153daaf26e8c8a5cfcf",
+    "annotation_input.tsv": "a67b2f27a8cb0e569c3d222e6784e38e4e27f2befeaff678df6294f112e497e8",
+    "untested_pairs.tsv.gz": "c2b709057357877c17cf35f479c7830247c1b11d7230ff5b12fcac732da87cf8"
+  },
+  "untestable_policy": "Register in atlas and use implicit P=1 within selected family"
+}

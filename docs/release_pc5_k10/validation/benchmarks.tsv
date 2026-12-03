@@ -1,0 +1,6 @@
+scope	workers	wall_time	peak_rss_KiB_single_process
+4_chromosomes_2_env	1	0:32.83	1162976
+4_chromosomes_2_env	4	0:18.01	1064508
+Chr5_full_BIO3	1	0:29.41	1208532
+BIO3_autosomal	16	2:17.11	1716944
+4_chromosomes_35_env	4	1:31.69	1070880

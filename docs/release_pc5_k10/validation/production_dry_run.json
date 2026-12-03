@@ -1,0 +1,56 @@
+{
+  "status": "preflight_ok",
+  "stage": "gea",
+  "requested_mode": "production",
+  "work_spec": [
+    5,
+    10
+  ],
+  "environments": 35,
+  "inputs_verified": 15,
+  "available": {
+    "cpu": 88,
+    "memory_bytes": 243047075840,
+    "free_bytes": 133751824384
+  },
+  "workers": 16,
+  "host_sha256": "d8c9f335235be7a805c83e216e6e885ad30bb679a1204192f22f0c68eb4acfa3",
+  "identity": {
+    "config_sha256": "9803d5a816f5c604da56dc0c900972726cb88c481c6ec563427877cd705b2c10",
+    "inputs": "f25b559f359a996ae880727a855a0af4be63bdcd0f16ba4deba8a285b370bbad",
+    "mode": "production",
+    "scope": "PRODUCTION_EXPLORATORY",
+    "engineering_release": "workflow-exploratory-production-v1",
+    "formal_statistical_acceptance": false,
+    "production_authorization": "blocked_development_host",
+    "source": {
+      "release_common.py": "8cd45b61fa591b5f3d03b35a0a3ed54d717292cb87f090470a71dd001c2b2c6d",
+      "main.py": "f80c94018758bac7cea80d28105a591a56ef8b42523b07e2738fec91e0ecba55",
+      "marginal.py": "9df4963098a09d9d2fd1711ca9d55ec13d2a707034c44b95b191b37782f2ab7f",
+      "run.py": "83fe823a149c0dae55740bdec3298dbabe4a70d0bc320d824bd38cedd207f571",
+      "scan.py": "7aab7870c208aa48bd715629f75ff5c1e8aaf7ce63ef12886d100b1bf616f700",
+      "lfmm_diagnostics.py": "0711a9859a75fdc4e6c9777f4ba97a5d74da2b074b436c6ca1bc3b5f5b7885f0",
+      "methods.py": "2866e3818e92ff4ecaf30e6e72a432c61dc9c40c8f074504fb8c81cf85b5e636"
+    }
+  },
+  "software": {
+    "python": "3.14.7",
+    "python_packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.1",
+      "scikit-learn": "1.9.1",
+      "Pillow": "12.3.0"
+    },
+    "R": [
+      "R version 4.5.3 (2026-03-11) ",
+      "vegan 2.7.6 ",
+      "permute 0.9.10"
+    ],
+    "bcftools": [
+      "bcftools 1.24",
+      "Using htslib 1.23.1"
+    ]
+  }
+}

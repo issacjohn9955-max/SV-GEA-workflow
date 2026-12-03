@@ -1,0 +1,2 @@
+PASS: 98 nested holdout audits, held-out perturbation, 1680 baseline predictions, 175 metric rows and 60 paired contrasts.
+PASS: formal Circos valid mapping and rendering fixture; invalid coordinates, missing keys and pilot scope rejected.

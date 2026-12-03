@@ -1,0 +1,4 @@
+[2026-12-03T16:56:00+08:00] FAIL 5/bio15 test-only single-shard failure
+[2026-12-03T16:56:00+08:00] DONE 5/bio3 5 rows 0.57 s
+[2026-12-03T16:56:01+08:00] DONE 5/bio15 5 rows 0.59 s
+PASS: 35 ordered exposures, PC5/K10, complete ALT mapping, multi-worker equivalence, independent missing-mask fits, LOCO, fault isolation/resumption, FDR, conditional RDA, Fig. 1–5 and risk flags.

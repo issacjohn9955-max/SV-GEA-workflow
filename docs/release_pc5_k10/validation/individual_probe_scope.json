@@ -1,0 +1,9 @@
+{
+  "scope": "48 Chr5 ALT; fixed true climates; continuous genotype response; no formal acceptance",
+  "pc": 5,
+  "k": 10,
+  "replicates": 64,
+  "production": false,
+  "seed": 96115320,
+  "summary_sha256": "860fe5b8e52f8f1b006f2d5c0fcf1f097733344ebaea1f7d4c73751e197f27a0"
+}

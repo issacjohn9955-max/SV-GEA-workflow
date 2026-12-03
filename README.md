@@ -1,5 +1,8 @@
 # Chicken SV–environment workflow
 
+**Current release.** For a new PC5/K10 multi-environment run, start with the [exploratory production guide](release_workflow/) and [engineering acceptance](docs/release_pc5_k10/). The earlier workflows below describe historical runs.
+
+
 **[现行论文图 Fig. 1–5](figures_current/)** · [复现与目录说明](figures/) · [补充图与历史图](figures/supplement/) · [v2 数据、验收和缺项](docs/scientific_figure_v2.md)。Fig. 1–2 使用冻结 GEA 队列。Fig. 3–5 的关联、精细尺度和预测结果来自 1,505 只的 Chr1:1–10 Mb pilot。Fig. 3A 的正式全基因组 Circos 接口已提供，正式全基因组统计待定。
 
 **当前正式面板：[1505只冻结面板](final_panel/README.md)，84个环境组、79,200条完整SV记录。后续分析使用 `final_panel/run.json`。旧 `pilot/` 为历史1484只试跑。**
@@ -152,3 +155,7 @@ The [scientific validation](docs/workflow_development_v2/), [portable preflight]
 ## Multi-environment discovery and validation
 
 The [35-factor WorldClim release](docs/multi_environment/) retains the frozen cohort and adds per-environment marginal inference, shared PC/K diagnostics and scoped discovery evidence. See the [multi-environment batch and deployment guide](multi_environment/) for validated restart, policy and output contracts.
+
+## Frozen PC5/K10 exploratory production release
+
+For new work use [the release workflow](release_workflow/) and [frozen master configuration](release_workflow/config.json). The release supports separately authorized exploratory production on a destination server and preserves statistical risk labels. Older K5/K20 settings belong to archived analyses. The [Chinese validation report](docs/release_pc5_k10/) records the engineering tests and remaining scientific limitations.

@@ -1,0 +1,55 @@
+{
+  "chromosomes": [
+    "1",
+    "5",
+    "10",
+    "22"
+  ],
+  "environments": [
+    "bio1",
+    "bio2",
+    "bio3",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio7",
+    "bio8",
+    "bio9",
+    "bio10",
+    "bio11",
+    "bio12",
+    "bio13",
+    "bio14",
+    "bio15",
+    "bio16",
+    "bio17",
+    "bio18",
+    "bio19",
+    "wind",
+    "wind_warmest",
+    "wind_coldest",
+    "wind_wettest",
+    "wind_driest",
+    "srad",
+    "srad_warmest",
+    "srad_coldest",
+    "srad_wettest",
+    "srad_driest",
+    "vapr",
+    "vapr_warmest",
+    "vapr_coldest",
+    "vapr_wettest",
+    "vapr_driest",
+    "elev"
+  ],
+  "specs": [
+    [
+      5,
+      10
+    ]
+  ],
+  "registered_alt": 320,
+  "jobs": 140,
+  "family_order_sha256": "d2c9eb92cc409998fdce2cd8ed857b82bb31ca9bd69a36a18e248c7e7063ebb3",
+  "scope": "EXPLORATORY_VALIDATION"
+}
