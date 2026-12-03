@@ -1,0 +1,13 @@
+id	file	scope	source
+cohort	figures/fig1/output/v2/paper/Fig1A_world.png	Observed cohort, representative geography	figures/fig1/README.md
+composition	figures/fig1/output/gea/paper/Fig1B_bar/Fig1B_bar.png	Observed GEA cohort	figures/fig1/README.md
+pca	figures/supplement/parameter_selection/pc_selection/paper/genomewide_pca.png	Observed selective SV panel	docs/parameter_freeze/README.md
+climate	figures/fig2/output/v2/paper/Fig2F_environment_pca.png	Observed 84-group climate design	figures/fig2/README.md
+correlation	figures/fig2/output/v2/paper/Fig2C_spearman.png	Observed 84-group climate design	figures/fig2/README.md
+imputation	figures/supplement/parameter_selection/imputation/paper/imputation_validation.png	Masking validation	docs/parameter_freeze/imputation_protocol.md
+eligibility	figures/supplement/locus_inference/locus_inference_paper.png	Observed locus eligibility and diagnostic validation	docs/locus_inference/README.md
+spatial	figures/supplement/spatial_inference/gls_validation_paper.png	Historical simulations	docs/spatial_inference/README.md
+validation	figures/supplement/workflow_development_v2/validation_paper.png	New observed, simulation and SNP validation panels	figures/supplement/workflow_development_v2/README.md
+manhattan	figures/fig3/output/v2/paper/Fig3B_BIO18.png	Observed historical Chr1 10 Mb pilot	figures/fig3/README.md
+candidate	figures/fig4/output/v2/paper/Fig4DF_frequency_ld_support.png	Observed historical Chr1 10 Mb pilot	figures/fig4/README.md
+prediction	figures/fig5/output/paper/Fig5D_incremental_value.png	Observed historical Chr1 10 Mb prediction validation	figures/fig5/README.md

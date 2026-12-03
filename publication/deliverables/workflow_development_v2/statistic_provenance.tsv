@@ -1,0 +1,21 @@
+statistic	value	scope	source
+QC and analysis	1523 / 1505	Observed frozen cohort	docs/parameter_freeze/data/cohort.json
+Groups / blocks	84 / 34	Observed frozen cohort	final_panel/manifest.json
+Records / ALT	79200 / 79173	Observed panel and original ALT audit	docs/workflow_development_v2/data/raw_summary.json
+Missing GT	3802450	Original diploid sample × record cells	docs/workflow_development_v2/data/raw_call_evidence.tsv
+Accepted accuracy / NRC / coverage	96.90% / 93.29% / 14.86%	Accepted artificial masking, accuracy conditional on acceptance	docs/parameter_freeze/data/independent_gate.tsv
+Accepted fills	54344	Originally unresolved GT, selective panel	final_panel_imputed_v1/manifest.json
+Complete case and locus counts	50472 / 66082 / 65486	Old complete and variable / individual / group GLS	docs/locus_inference/data/eligibility_comparison.tsv
+Missingness with PC1	-0.952	Individual original GT missingness	docs/workflow_development_v2/data/raw_summary.json
+Chromosome sex audit	7900 Z / 2102 W	All sex chromosome ALT	docs/workflow_development_v2/data/sex_alt_scope.tsv
+Raw FORMAT check	59926 missing GT	500 raw records on 1,5,22,Z,W	docs/workflow_development_v2/data/targeted_missing_format.tsv
+Effect direction sensitivity	1.50% / 12.65% / 33.33% / 45.41%	Odds ratio 2 per SD, four strata from lowest to highest observed missingness	docs/workflow_development_v2/data/pattern_summary.tsv
+Fixed full-family FDR and power	3.80% / 3.56%	Historical 50,472 ALT fixed-climate mixed simulation	docs/spatial_inference/data/method_summary.tsv
+Actual-mask vs MNAR FDR	3.52% / 12.38%	Historical locus-wise group GLS scenarios	docs/locus_inference/data/missing_validation.tsv
+Independent IPW	1.39% MAR / 21.30% MNAR	72 fixed-climate repetitions, mixed FDR	docs/workflow_development_v2/data/holdout_summary.tsv
+PC/K and covariance	See source table	Complete simulated responses only, 334 ALT per climate	docs/workflow_development_v2/data/holdout_summary.tsv
+PC5 to PC10	1.3804 → 1.7031	Historical partial RDA held-out MSE	docs/parameter_freeze/data/pc_decision.json
+SNP pilot	271 matched / 37599 masked GT	Chr1 1–10 Mb five-fold dosage trial	docs/workflow_development_v2/data/snp_pilot.tsv
+Pilot RDA	0.160 / 0.085 / 0.105	Chr1 1–10 Mb global permutation P, PC3/5/10	final_panel_pilot/RESULTS.md
+Prediction pilot	5.57 → 4.44	BIO3 held-out MAE, geography to geography+SV	figures/fig5/README.md
+Observed IPW	815 incomplete ALT	Matched group design, estimated weights, no outcome-selection	docs/workflow_development_v2/data/ipw_observed_summary.tsv

@@ -1,0 +1,12 @@
+target	location	required_INPUT	status
+[PRODUCTION_RESULT_PENDING]	Manuscript Abstract, Results, Discussion, Conclusions; PPT 27–29	Reviewed production manifest with complete test-family outputs and model receipt	pending
+[FINAL_CANDIDATE_COUNT]	Manuscript formal Results and abstract; PPT 24–25	Per-environment family sizes, BH results and prespecified evidence grades	pending
+[FIG3_FORMAL_MANHATTAN_PENDING]	Manuscript Fig. 3; PPT 24	Genome-wide eligible ALT and raw/adjusted results, model, panel hashes, environment-specific thresholds	pending
+[FIG4_FORMAL_EVIDENCE_PENDING]	Manuscript Fig. 4; PPT 25	Authorized candidate-level counts, sensitivity, LD, architecture and evidence-linked annotation	pending
+[FIG5_PRODUCTION_PREDICTION_PENDING]	Manuscript Fig. 5; PPT 26	Out-of-fold baseline and incremental models with training tags and representative test groups	pending
+[AUTHOR_NAMES_AND_AFFILIATIONS]	Manuscript title page	Author order, affiliations and contributions	pending
+[CORRESPONDING_AUTHOR_AND_CONTACT]	Manuscript title page	Approved contact and affiliation	pending
+[ACCESSIONS_AND_APPROVALS]	Manuscript Data, software and declarations	Confirmed data accessions, ethics and permission details	pending
+[FUNDING]	Manuscript declarations	Funding statements and identifiers	pending
+[AUTHOR_CONTRIBUTIONS]	Manuscript declarations	Approved author contributions	pending
+[COMPETING_INTERESTS]	Manuscript declarations	Approved competing-interests statement	pending

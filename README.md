@@ -144,3 +144,7 @@ Use `SV_PREPARE_ONLY=1 bash start.sh CONFIG OUTPUT` to check the model inputs an
 ## 2026-12-03 空间推断与逐位点缺失诊断
 
 [完整 ALT 空间推断对照](docs/spatial_inference/) · [逐位点缺失感知资格及独立验证](docs/locus_inference/)
+
+## Workflow development v2
+
+The [scientific validation](docs/workflow_development_v2/), [portable preflight](deployment/) and [stage manuscript and slides](publication/deliverables/workflow_development_v2/) summarize work on genotype calling, locus-wise inference and spatial calibration. Production GEA is pending. See the [decision record](deployment/acceptance.json) for the open statistical gates.
