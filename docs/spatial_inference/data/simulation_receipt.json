@@ -1,0 +1,162 @@
+{
+  "screen_v2": {
+    "settings": {
+      "size": 1500,
+      "reps": 96,
+      "seed": 127902,
+      "marker_seed": 19365,
+      "pc": 5,
+      "k": 20,
+      "mode": "cross_chromosome",
+      "source_sha256": "0d2eb1bd78c922c896645f287a96c3deae496d1ba3b3b63f854aae2cecd1277c"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 1510,
+      "training_alts": 7010,
+      "phase": "cross_chromosome",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 19365
+    }
+  },
+  "holdout": {
+    "settings": {
+      "size": 6300,
+      "reps": 288,
+      "seed": 19127802,
+      "marker_seed": 449912,
+      "pc": 5,
+      "k": 20,
+      "group_cap": 0,
+      "mode": "cross_chromosome",
+      "source_sha256": "b2786583aab7202ab5677949dde9bd821df481ddf6a073dbd2e8a9d6732ffae0"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 6310,
+      "training_alts": 7010,
+      "phase": "cross_chromosome",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 449912
+    }
+  },
+  "expanded_final": {
+    "settings": {
+      "size": 0,
+      "reps": 144,
+      "seed": 90115232,
+      "marker_seed": 19365,
+      "pc": 5,
+      "k": 20,
+      "group_cap": 0,
+      "mode": "in_sample",
+      "source_sha256": "2cc74c7d1b54fb55dd466c3469e80dd363b410e28bd305532c8f9c99328af885"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 50472,
+      "training_alts": 50472,
+      "phase": "in_sample",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 19365
+    }
+  },
+  "balanced": {
+    "settings": {
+      "size": 6300,
+      "reps": 144,
+      "seed": 2009322,
+      "marker_seed": 508727,
+      "pc": 5,
+      "k": 20,
+      "group_cap": 8,
+      "mode": "cross_chromosome",
+      "source_sha256": "b2786583aab7202ab5677949dde9bd821df481ddf6a073dbd2e8a9d6732ffae0"
+    },
+    "denominators": {
+      "n_individuals": 654,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 8,
+      "tested_alts": 6310,
+      "training_alts": 7010,
+      "phase": "cross_chromosome",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 508727
+    }
+  },
+  "fixed_climate": {
+    "settings": {
+      "reps": 144,
+      "seed": 2519217,
+      "scenario": "fixed climate outcome simulation"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 6310,
+      "training_alts": 7010,
+      "phase": "cross_chromosome",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 951022
+    }
+  },
+  "fixed_climate_confirm": {
+    "settings": {
+      "reps": 576,
+      "seed": 61472063,
+      "scenario": "fixed climate outcome simulation",
+      "source_sha256": "7c8bb268db5341a42a3af95e806fbd5ebd1cbb9ec2d403a2528e24082310ffd6"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 6310,
+      "training_alts": 7010,
+      "phase": "cross_chromosome",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 951022
+    }
+  },
+  "fixed_climate_full": {
+    "settings": {
+      "reps": 144,
+      "seed": 51291068,
+      "size": 0,
+      "mode": "in_sample",
+      "scenario": "fixed climate outcome simulation",
+      "source_sha256": "8234b0b5a6cb98451cebdc3e2b1407beb089b9e9ab856780568907da133b3d2a"
+    },
+    "denominators": {
+      "n_individuals": 1505,
+      "n_groups": 84,
+      "smallest_group": 4,
+      "largest_group": 47,
+      "tested_alts": 50472,
+      "training_alts": 50472,
+      "phase": "in_sample",
+      "pc": 5,
+      "k": 20,
+      "marker_seed": 951022
+    }
+  }
+}
