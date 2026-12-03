@@ -1,0 +1,10 @@
+{
+  "calls": "/data/shine_work/53_SV_locus_inference_runs/inputs",
+  "design": "/data/shine_work/51_SV_parameter_freeze_runs/diagnostic_inputs",
+  "markers": "/data/shine_work/51_SV_parameter_freeze_runs/structure/pca_markers.tsv",
+  "reps": 48,
+  "seed": 317906,
+  "marker_seed": 784732,
+  "per_chrom": 90,
+  "code_sha256": "8e97536222052634c8c4af9349f230bd1bb1e476ca0dfb9c3fbe49fd48654631"
+}

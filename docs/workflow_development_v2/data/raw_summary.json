@@ -1,0 +1,66 @@
+{
+  "formats": [
+    "##FORMAT=<ID=GT,Number=1,Type=String,Description=\"Genotype\">",
+    "##FORMAT=<ID=AD,Number=R,Type=Integer,Description=\"Allelic depths for the ref and alt alleles in the order listed\">",
+    "##FORMAT=<ID=MAD,Number=1,Type=Integer,Description=\"Minimum site allele depth\">",
+    "##FORMAT=<ID=DP,Number=1,Type=Integer,Description=\"Read Depth\">",
+    "##FORMAT=<ID=GL,Number=G,Type=Float,Description=\"Genotype Likelihood, log10-scaled likelihoods of the data given the called genotype for each possible genotype generated from the reference and alternate alleles given the sample ploidy\">",
+    "##FORMAT=<ID=GQ,Number=1,Type=Integer,Description=\"Genotype Quality, the Phred-scaled probability estimate of the called genotype\">",
+    "##FORMAT=<ID=GP,Number=1,Type=Float,Description=\"Genotype Probability, the log-scaled posterior probability of the called genotype\">",
+    "##FORMAT=<ID=XD,Number=1,Type=Float,Description=\"eXpected Depth, background coverage as used for the Poisson model\">",
+    "##FORMAT=<ID=FT,Number=1,Type=String,Description=\"Original single-sample FILTER; retained without additional masking\">",
+    "##FORMAT=<ID=SQ,Number=1,Type=Float,Description=\"Original single-sample site QUAL\">"
+  ],
+  "total_alt": 79173,
+  "reported_exclusion": {
+    "included": 50472,
+    "incomplete_variable": 27955,
+    "complete_invariant": 689,
+    "incomplete_invariant": 57
+  },
+  "snp": [
+    {
+      "file": "genotype.vcf.gz",
+      "samples": 200,
+      "exact_analysis_ids": 0,
+      "matched_identity_rows": 185,
+      "reference": []
+    },
+    {
+      "file": "qc.vcf.gz",
+      "samples": 200,
+      "exact_analysis_ids": 0,
+      "matched_identity_rows": 185,
+      "reference": []
+    },
+    {
+      "file": "snp_scaffold_all.vcf.gz",
+      "samples": 403,
+      "exact_analysis_ids": 0,
+      "matched_identity_rows": 271,
+      "reference": [
+        "##reference=file:///public/home/cwd/raw_data/00_Ref_TERef/7b_genome.fa"
+      ]
+    }
+  ],
+  "individual_missing_pearson": {
+    "PC1": -0.9517479682095041,
+    "PC2": -0.018897272460229236,
+    "PC3": 0.030413391826078173,
+    "PC4": 0.03894350895606381,
+    "PC5": 0.0613094495378894,
+    "PC6": 0.11042155660429225,
+    "PC7": 0.15312943233049328,
+    "PC8": 0.07364708123435787,
+    "PC9": 0.007225565980544399,
+    "PC10": -0.006043899885753706,
+    "bio3": -0.17751102515516415,
+    "bio15": 0.06976484250827811,
+    "bio18": -0.0879619714971931,
+    "wind": -0.12367737690728181,
+    "srad": -0.02978411193716799,
+    "lon": 0.20666858208874506,
+    "lat": 0.014378216483862085
+  },
+  "production": false
+}

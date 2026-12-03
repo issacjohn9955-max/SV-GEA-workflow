@@ -1,0 +1,7 @@
+[2026-12-03T14:09:36+08:00] START prepared
+[2026-12-03T14:09:36+08:00] Validated 112 samples and 28 environment groups; reading genotype calls.
+[2026-12-03T14:09:36+08:00] Read 160 ALT columns; computing PCA and group frequencies.
+[2026-12-03T14:09:36+08:00] Writing method inputs: LFMM2 149 ALT columns; RDA 159 ALT columns.
+112 individuals, 28 groups, LFMM2 149 loci, RDA 159 loci
+[2026-12-03T14:09:36+08:00] DONE prepared
+[2026-12-03T14:09:36+08:00] PREPARED 1/12

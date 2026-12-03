@@ -1,0 +1,10 @@
+{
+  "region": "1:1-10000000",
+  "matched_samples": 271,
+  "snp_after_qc": 4000,
+  "sv_candidate_count": 140,
+  "folds": 5,
+  "seed": 638173,
+  "target": "original_observed_GT",
+  "production": false
+}

@@ -7,3 +7,7 @@ Do not generate, maintain, or synchronize manuscript drafts (Markdown/DOCX) or p
 ## 2026-12-02 consolidated deliverable
 
 The owner authorized one English reference manuscript and one Chinese research presentation for the SV genotype, PC, and LFMM2 K parameter-freeze study. Start those documents only after all three scientific stages, the joint sensitivity review, and figure acceptance have passed. Future manuscript or presentation releases require a new explicit request. Continue maintaining the reference library and the paper and presentation exports of scientific figures.
+
+## Workflow development v2 consolidated snapshot
+
+The owner authorized an English working manuscript and a Chinese research presentation for this R&D milestone. Deliver both after the feasible validation work, with unresolved scientific gates clearly reported and production sections reserved. This instruction supersedes the earlier document gate for this release only. This server remains restricted to development, pilot and validation work. Production GEA requires a separate server, explicit owner authorization and a reviewed statistical release. Keep the historical backup read-only and leave future Office updates request-driven.
