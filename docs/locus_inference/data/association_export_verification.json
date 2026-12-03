@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "uses_existing_fits": true,
+  "production_ready": false,
+  "rows": 1187595,
+  "families": [
+    {
+      "method": "LFMM2_CR2",
+      "environment": "bio3",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_CR2",
+      "environment": "bio15",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_CR2",
+      "environment": "bio18",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_CR2",
+      "environment": "wind",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_CR2",
+      "environment": "srad",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "environment": "bio3",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "environment": "bio15",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "environment": "bio18",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "environment": "wind",
+      "n_tests": 66082
+    },
+    {
+      "method": "LFMM2_spatial_500",
+      "environment": "srad",
+      "n_tests": 66082
+    },
+    {
+      "method": "group_spatial_GLS",
+      "environment": "bio3",
+      "n_tests": 65486
+    },
+    {
+      "method": "group_spatial_GLS",
+      "environment": "bio15",
+      "n_tests": 65486
+    },
+    {
+      "method": "group_spatial_GLS",
+      "environment": "bio18",
+      "n_tests": 65486
+    },
+    {
+      "method": "group_spatial_GLS",
+      "environment": "wind",
+      "n_tests": 65486
+    },
+    {
+      "method": "group_spatial_GLS",
+      "environment": "srad",
+      "n_tests": 65486
+    }
+  ],
+  "previous_p_and_q_exactly_reproduced": true,
+  "sample_order_and_groups_verified": true,
+  "gls_sites_with_fewer_individuals_after_group_threshold": 3657,
+  "gls_max_individuals_lost_to_group_threshold": 36,
+  "server_exports": {
+    "association_diagnostics.tsv.gz": {
+      "bytes": 69473228,
+      "sha256": "2656c9f42da512b4e75b03e43b2fb1842664f02f7fcb073441347191f4418a7e"
+    },
+    "eligibility.tsv.gz": {
+      "bytes": 1253618,
+      "sha256": "3b3429b0cb8182bc8ceb27657fbc2f72e238cfc80030eee6ee1698b3c32825c3"
+    }
+  }
+}

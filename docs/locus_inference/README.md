@@ -59,11 +59,25 @@ MNAR 下，GLS 全零错误率为 **14.72%**，CR2 和个体空间协方差的�
 
 ## 复现与下一步
 
-服务器运行目录为 /data/shine_work/53_SV_locus_inference_runs。保留完整有效掩码、每阶段日志、逐重复检查点、探索性关联输出和逐位点效应界限。66,082 个个体法候选对应 17,753 个染色体内掩码，49,610 个 ALT 与至少另一个位点共享掩码。服务器实扫约 2 分 45 秒，独立压力测试约 3 分 31 秒。[批处理统计](data/mask_batching.tsv) · [实测资源记录](data/runtime.tsv)运行脚本复用 [上一轮校验输入](../parameter_freeze/reproduction.md) 和[冻结面板](../../final_panel_imputed_v1/)。
+服务器运行目录为 /data/shine_work/53_SV_locus_inference_runs。保留完整有效掩码、每阶段日志、逐重复检查点、探索性关联输出和逐位点效应界限。66,082 个个体法候选对应 17,753 个染色体内掩码，49,610 个 ALT 与至少另一个位点共享掩码。服务器实扫约 2 分 45 秒，独立压力测试约 3 分 31 秒。[批处理统计](data/mask_batching.tsv) · [实测资源记录](data/runtime.tsv)
+
+运行脚本复用 [上一轮校验输入](../parameter_freeze/reproduction.md) 和[冻结面板](../../final_panel_imputed_v1/)。
 
 1. [prepare.py](../../locus_inference/prepare.py) 从已校验的 GT 和接纳填充记录重建 ALT 剂量、计数与倍性。
-2. [scan.py](../../locus_inference/scan.py) 读取已冻结 PC 得分和 PCA 标记，构建逐染色体独立 Gram，计算资格并对每个环境应用同族 BH。
+2. [diagnostic_inputs.py](../../parameter_selection/diagnostic_inputs.py) 的 `locus-wise` 入口读取已冻结的 PC 得分和 PCA 标记，调用 [scan.py](../../locus_inference/scan.py) 构建逐染色体独立 Gram。同一方法及环境对全部可检验 ALT 做一次 BH。
 3. [validate.py](../../locus_inference/validate.py) 做 4 染色体压力实验，[expanded.py](../../locus_inference/expanded.py) 扩展真实掩码。按[运行收据](data/simulation_receipt.json)复用相同样本、参数和种子。
 4. [missingness.py](../../locus_inference/missingness.py) 和 [bounds.py](../../locus_inference/bounds.py) 评估实测可用度和基因型依赖选择下的稳健性。[图件](../../figures/supplement/locus_inference/)提供审阅版本。
+
+缺失感知入口支持从已完成的染色体检查点直接导出，复用已经验收的拟合。导出包含效应、标准误、t 统计量、自由度、区间、P 值、探索性 q 值及家族分母。GLS 另记录实际进入拟合组的个体数和判读等位基因数。以下命令使用独立输出目录：
+
+```bash
+python3 parameter_selection/diagnostic_inputs.py locus-wise \
+  --calls /data/shine_work/53_SV_locus_inference_runs/inputs \
+  --legacy /data/shine_work/51_SV_parameter_freeze_runs/diagnostic_inputs \
+  --from-checkpoints /data/shine_work/53_SV_locus_inference_runs/scan \
+  --output /data/shine_work/53_SV_locus_inference_runs/diagnostic_export
+```
+
+首次拟合时提供 `--pca-markers`，并可用 `--pc` 和 `--k` 指定诊断规格。历史完整位点入口继续用于对照。实际进入 GLS 的个体数在 3,657 个 ALT 上低于位点总判读人数，单个位点最多相差 36 只。15 个家族的 P 值与 q 值通过逐条对照。[家族及数值一致性检查](data/association_export_verification.json)。
 
 [分阶段后台运行入口](../../locus_inference/launch.sh)复用重试、时间戳日志和逐染色体或逐重复断点。[只读进度看板](../../locus_inference/status.sh)可挂到 tmux。逐位点检验已成为 workflow 的诊断入口。生产启用仍需验证观测缺失机制、预指定缺失敏感性规则，并在合并家族中确认错误率和效应恢复。当前以 PC5 作为工作规格，PC10 作为后续敏感性规格，K=18、20、22 作为后续候选。没有启动新的正式 PC × K 选择。

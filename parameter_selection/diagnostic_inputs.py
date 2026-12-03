@@ -1,4 +1,4 @@
-"""Prepare one shared set of model inputs for the PC and K comparisons."""
+"""Prepare legacy complete-case inputs or run locus-wise inference diagnostics."""
 import argparse
 import json
 import sys
@@ -13,7 +13,16 @@ from prepare import write_diagnostics, make_group_frequencies, query_bcf
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    args_list = sys.argv[1:]
+    if args_list[:1] == ["locus-wise"]:
+        sys.path.insert(0, str(REPO))
+        from locus_inference.scan import main as locuswise_main
+        locuswise_main(args_list[1:])
+        return
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use 'locus-wise --help' for candidate tests that retain partially called ALT features.",
+    )
     for key in ("panel", "pca", "metadata", "output"):
         parser.add_argument(f"--{key}", type=Path, required=True)
     args = parser.parse_args()
@@ -38,6 +47,8 @@ def main():
     frequencies = make_group_frequencies(
         dose, ploidy, samples.group.to_numpy(), groups.index, settings["min_called_per_group"]
     )
+    # Historical complete-family comparison. The locus-wise path above fits
+    # different individual sets and does not use this flag for candidate tests.
     complete_individual = np.isfinite(dose).all(axis=0)
     complete_group = np.isfinite(frequencies).all(axis=0)
     keep_i = complete_individual & (np.var(dose, axis=0) > 1e-12)
