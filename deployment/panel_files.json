@@ -1,0 +1,26 @@
+{
+  "genotypes.gt.bcf": {
+    "bytes": 50273888,
+    "sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7"
+  },
+  "genotypes.gt.bcf.csi": {
+    "bytes": 245459,
+    "sha256": "cfc11740a32cb4a9fad41eb1a10d47d627da77ba5fbe31842f2e200d0a402f58"
+  },
+  "samples.tsv": {
+    "bytes": 16568,
+    "sha256": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4"
+  },
+  "groups.tsv": {
+    "bytes": 7611,
+    "sha256": "ab381ae38c5069a498dc5ab8006d57c1063f778e32371e3600452a3ccb95ff1e"
+  },
+  "pca_scores.tsv.gz": {
+    "bytes": 699016,
+    "sha256": "f46fb26316e52fe3aeef6741d496229c911734ce94135785d1f85ad825b5f33a"
+  },
+  "pca_marker_index.tsv.gz": {
+    "bytes": 449822,
+    "sha256": "35a1bebe0f5a2de5f66e5e285477c31de35fb2609ece1b55919ef03bd2cdcd39"
+  }
+}

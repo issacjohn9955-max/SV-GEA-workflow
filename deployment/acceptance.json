@@ -1,0 +1,16 @@
+{
+  "state": "blocked",
+  "production_started": false,
+  "genotype_version": "final_panel_imputed_v1",
+  "pc_working": 5,
+  "pc_sensitivity": 10,
+  "k_diagnostic": 20,
+  "k_candidates": [18, 20, 22],
+  "primary_candidate": "group_spatial_GLS",
+  "blockers": [
+    "No independently accepted calibration under plausible genotype-dependent missingness",
+    "Limited detection power with fixed observed climate",
+    "No accepted PC and K combination",
+    "No reviewed production engine wired to a frozen statistical configuration"
+  ]
+}

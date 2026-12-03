@@ -1,0 +1,17 @@
+# Cross-server setup and production readiness
+
+This release supports cross-server integrity checks and development, pilot and validation workflows. Production readiness is **blocked** by the [scientific decision](acceptance.json). The workflow has not started production GEA on the development server. Both background launchers and the direct historical engine enforce the observed-panel fitting policy.
+
+## Reproduce the portable checks
+
+1. Check out this release on the destination server. Run `python scripts/restore_panel_data.py --help` to restore the selected panel from tracked genotype parts or copy the six files in [panel_files.json](panel_files.json) from the authorized source. Use the SHA-256 and size in that manifest to verify the transfer. Keep original and selective panels in distinct directories.
+2. Install the environment in [environment.yml](environment.yml). If using an existing R library, set `SV_R_LIBRARY` to its path. `SV_PYTHON`, `SV_RSCRIPT` and `SV_BCFTOOLS` select executables. Use `SV_THREADS` for the historical launcher. Validation defaults to one BLAS thread per process and `SV_SCREEN_WORKERS` and `SV_HOLDOUT_WORKERS` bound process counts.
+3. Run `python deployment/preflight.py --mode validation --data-root /path/to/panel`. It checks all six files against the manifest, verifies executable discovery and reports visible CPU count and free temporary space. Add `--temp-dir` and `--output` for a persistent receipt. The data root is independently configurable.
+4. Run `python scripts/workflow.py example/run.json /path/to/smoke --prepare-only` on the bundled synthetic fixture. Run the same command with `final_panel_pilot/run.json` to inspect the locked Chr1 pilot, or omit `--prepare-only` for its historical pilot workflow. A complete full-panel preparation can still be explicitly requested with `SV_PREPARE_ONLY=1 bash start_final.sh /path/to/preparation`.
+5. Use the commands in [research validation](../research_v2/README.md) for missingness, parameter and calibration work. Use `python figures/render_main.py --help` for Fig. 1–5 scope-specific rendering. Follow [Fig. 3](../figures/fig3/) for its production-only Circos manifest contract.
+
+`python deployment/preflight.py --mode production` displays the current production blockers and verifies transfer without fitting. `--execute` exits with code 2 even together with `--authorize-production`. This release has no scientifically accepted production engine. A future release must connect the reviewed model, full tested family, versioned receipt and explicit authorization to a production execution path on the destination server. The legacy engine is not that path.
+
+## Transfer of non-repository inputs
+
+The six panel assets are documented with sizes and hashes in the manifest. The output of `research_v2/eligibility.py` can be recomputed from the original ALT catalog, locus audit, individual design and validated eligibility export. The raw original VCF and index, arrays produced from its FORMAT data, sample identity aliases, graph/sequence evidence and the historical SNP VCF are distinct inputs. Use private authorized storage for the alias map. The empirical audits and SNP experiment export aggregates without sample identifiers. Review metadata and access permissions before transferring any sample-level file. `rsync --partial --append-verify` followed by manifest checks supports resumption.

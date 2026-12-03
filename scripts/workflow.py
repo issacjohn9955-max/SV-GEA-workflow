@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 from prepare import PCS, load_config
+from run_policy import assert_legacy_allowed
 
 HERE=Path(__file__).resolve().parent
 
@@ -62,6 +63,7 @@ def software(config):
 
 
 def run(path,out,prepare_only=False):
+    assert_legacy_allowed(path, prepare_only)
     settings=load_config(path)
     out.mkdir(parents=True,exist_ok=True)
     with (out/'workflow.lock').open('a') as lock:
@@ -144,5 +146,12 @@ if __name__=='__main__':
     parser.add_argument('config',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--prepare-only',action='store_true',help='Verify and prepare inputs, then stop before fitting models.')
+    parser.add_argument('--check-run-policy',action='store_true',help='Check launch policy without opening data or output.')
     args=parser.parse_args()
+    if args.check_run_policy:
+        try:
+            assert_legacy_allowed(args.config.resolve(),args.prepare_only)
+        except ValueError as error:
+            parser.exit(2,f'{error}\n')
+        sys.exit(0)
     run(args.config.resolve(),args.output.resolve(),args.prepare_only)
