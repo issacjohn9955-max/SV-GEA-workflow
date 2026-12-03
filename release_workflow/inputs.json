@@ -1,0 +1,122 @@
+{
+  "bcf": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_20261202/final_panel_imputed_v1/genotypes.gt.bcf",
+    "target": "panel/genotypes.gt.bcf",
+    "bytes": 50273888,
+    "sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+    "required": true
+  },
+  "bcf_index": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_20261202/final_panel_imputed_v1/genotypes.gt.bcf.csi",
+    "target": "panel/genotypes.gt.bcf.csi",
+    "bytes": 245459,
+    "sha256": "cfc11740a32cb4a9fad41eb1a10d47d627da77ba5fbe31842f2e200d0a402f58",
+    "required": true
+  },
+  "calls_receipt": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/complete.json",
+    "target": "calls/complete.json",
+    "bytes": 295,
+    "sha256": "1726d8ffb54edbacf459fe17121ee29e0ffa147ff2e435ba05b81d7fa9e0e073",
+    "required": true
+  },
+  "audit": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/allele_audit.tsv.gz",
+    "target": "calls/allele_audit.tsv.gz",
+    "bytes": 1109660,
+    "sha256": "1daa9c473ef506c62f7b270a27ce60fe9bc0c68323af4c739fa1b29774688f33",
+    "required": true
+  },
+  "dosage": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/dosage.npy",
+    "target": "calls/dosage.npy",
+    "bytes": 476621588,
+    "sha256": "edc438649690527ea7936311680f08e71c20facd45bfaec3fa0a88085c14b349",
+    "required": true
+  },
+  "allele_count": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/allele_count.npy",
+    "target": "calls/allele_count.npy",
+    "bytes": 119155493,
+    "sha256": "5d3f436324a7070ebfbf920275a46ac4511420cff37712632a42fd016382efb4",
+    "required": true
+  },
+  "ploidy": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/ploidy.npy",
+    "target": "calls/ploidy.npy",
+    "bytes": 119155493,
+    "sha256": "bc147b3396eec4b20e1a9942bde4a2a741a6decb1464014af84b40cec77024e4",
+    "required": true
+  },
+  "sample_qc": {
+    "root": "data",
+    "source": "/data/shine_work/53_SV_locus_inference_runs/inputs/missingness_by_sample.tsv",
+    "target": "calls/missingness_by_sample.tsv",
+    "bytes": 402872,
+    "sha256": "a124be7dcbf20dd7def81fa57443c647cddba7e887188a1d6bc60f19afe40e26",
+    "required": true
+  },
+  "individual": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_runs/diagnostic_inputs/individual_design.tsv",
+    "target": "design/individual_design.tsv",
+    "bytes": 1604640,
+    "sha256": "5a39ff262423e364a6195848f2c71a83a7b1a6958133b55e2187a24f816788b1",
+    "required": true
+  },
+  "group_pc": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_runs/diagnostic_inputs/group_design.tsv",
+    "target": "design/group_design.tsv",
+    "bytes": 96278,
+    "sha256": "704e7d0a56a055481f1ef7b46ab1e0384d85c55239de482b1b739a6b7c859374",
+    "required": true
+  },
+  "catalog": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_runs/diagnostic_inputs/marker_catalog.tsv.gz",
+    "target": "design/marker_catalog.tsv.gz",
+    "bytes": 16036873,
+    "sha256": "319ae38e0c72f2a5f913f0b974c943aa34af167acf28fe4048ef72122107eb51",
+    "required": true
+  },
+  "markers": {
+    "root": "data",
+    "source": "/data/shine_work/51_SV_parameter_freeze_runs/structure/pca_markers.tsv",
+    "target": "structure/pca_markers.tsv",
+    "bytes": 41668355,
+    "sha256": "aa76790fa4e4ce8ca66cd9848fbf236d4b106dd5034abb22defd1f80f88c7fa1",
+    "required": true
+  },
+  "environment_groups": {
+    "root": "environment",
+    "source": "/data/shine_work/51_SV_parameter_freeze_20261202/docs/multi_environment/data/environment/groups.tsv",
+    "target": "groups.tsv",
+    "bytes": 49151,
+    "sha256": "32f1c172bf25dc170d8a6fcf2d5970566167f34de12f9a8f611ed058bb12fc28",
+    "required": true
+  },
+  "environment_variables": {
+    "root": "environment",
+    "source": "/data/shine_work/51_SV_parameter_freeze_20261202/docs/multi_environment/data/environment/variables.tsv",
+    "target": "variables.tsv",
+    "bytes": 4395,
+    "sha256": "602bdd5e9b1338cc9b9bbc64e87ffa3b5d5349de0a2de714838a302304286ed5",
+    "required": true
+  },
+  "environment_individual": {
+    "root": "environment",
+    "source": "/data/shine_work/51_SV_parameter_freeze_20261202/docs/multi_environment/data/environment/individual.tsv",
+    "target": "individual.tsv",
+    "bytes": 880046,
+    "sha256": "0a32e484a818e307a8fb22dfd867ec12e78fee10a807c33414465baf21ca4ffc",
+    "required": true
+  }
+}

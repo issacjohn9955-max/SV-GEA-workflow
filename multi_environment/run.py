@@ -175,7 +175,7 @@ def group_results(batches, exposure, nuisance, pc,k):
     return results
 
 
-def individual_results(batches,exposure,nuisance):
+def individual_results(batches,exposure,nuisance,pc=5,k=20):
     s=STATE
     results=[]
     for loci,mask,y,local,incidence,avg,use,sets in batches:
@@ -189,17 +189,17 @@ def individual_results(batches,exposure,nuisance):
         p,_,_,_=estimates(b[1],se**2,raw_df)
         cluster=incidence[:,local].argmax(axis=1)
         measured=(len(y),len(local),s["groups"].iloc[local].block.nunique(),float(np.linalg.cond(d)))
-        results.append(result_rows("LFMM2_derived_OLS",5,20,loci,p,b[1],se,raw_df,rank,*measured))
+        results.append(result_rows("LFMM2_derived_OLS",pc,k,loci,p,b[1],se,raw_df,rank,*measured))
         try:
             for method,p,b,ci,df in covariance_tests(d,y,cluster,s["kernel"],local,n_exposures=1):
                 se=ci[0]/t.ppf(.975,df[0])
-                results.append(result_rows(method,5,20,loci,p[0],b[0],se,df[0],rank,*measured))
+                results.append(result_rows(method,pc,k,loci,p[0],b[0],se,df[0],rank,*measured))
         except ValueError as exc:
             if str(exc)!="Cluster leverage prevents CR2 adjustment":
                 raise
         if sets:
             gx=rankdata(avg@exposure[mask])
-            bases=avg@s["explicit"][5][mask]
+            bases=avg@s["explicit"][pc][mask]
             X=np.column_stack((np.ones(len(use)),zscore(rankdata(bases,axis=0))))
             rank=np.linalg.matrix_rank(X)+1
             df=len(use)-rank
@@ -217,7 +217,7 @@ def individual_results(batches,exposure,nuisance):
                 error=ry-rx[:,None]*coef
                 se=np.sqrt(np.sum(error**2,axis=0)/(df*(rx@rx)))
                 p,_,_,_=estimates(coef,se**2,df)
-                results.append(result_rows("partial_rank_nominal",5,0,loci[col],p,coef,se,df,rank,
+                results.append(result_rows("partial_rank_nominal",pc,0,loci[col],p,coef,se,df,rank,
                                           int(np.any(avg>0,axis=0).sum()),len(use),s["groups"].iloc[use].block.nunique(),np.linalg.cond(X)))
     return results
 

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "engineering_release": "workflow-exploratory-production-v1",
+  "development_host_sha256": "d8c9f335235be7a805c83e216e6e885ad30bb679a1204192f22f0c68eb4acfa3",
+  "genotype_version": "final_panel_imputed_v1",
+  "panel_sha256": "b14c4709878387ca275bb631e0889c66e01dc5eeb58e03b229167130d228efe7",
+  "environment_version": "wc21_5m_35_v1",
+  "work_spec": [
+    5,
+    10
+  ],
+  "sensitivity_specs": [
+    [
+      10,
+      10
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      20
+    ]
+  ],
+  "environments": [
+    "bio1",
+    "bio2",
+    "bio3",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio7",
+    "bio8",
+    "bio9",
+    "bio10",
+    "bio11",
+    "bio12",
+    "bio13",
+    "bio14",
+    "bio15",
+    "bio16",
+    "bio17",
+    "bio18",
+    "bio19",
+    "wind",
+    "wind_warmest",
+    "wind_coldest",
+    "wind_wettest",
+    "wind_driest",
+    "srad",
+    "srad_warmest",
+    "srad_coldest",
+    "srad_wettest",
+    "srad_driest",
+    "vapr",
+    "vapr_warmest",
+    "vapr_coldest",
+    "vapr_wettest",
+    "vapr_driest",
+    "elev"
+  ],
+  "conditional_environments": [
+    "bio1",
+    "bio2",
+    "bio3",
+    "bio15",
+    "bio18",
+    "wind",
+    "srad",
+    "elev",
+    "srad_wettest"
+  ],
+  "reference_method": "group_spatial_GLS",
+  "lo_co_latent": true,
+  "geography": [
+    "lon",
+    "lat"
+  ],
+  "risk": {
+    "inference": "exploratory_not_calibrated",
+    "classification_source": "PC5/K10 v3 screen",
+    "priority_environment": [
+      "bio4",
+      "bio9",
+      "bio14"
+    ]
+  },
+  "eligibility": {
+    "min_individuals": 120,
+    "min_groups": 30,
+    "min_blocks": 12,
+    "min_group_residual_df": 20,
+    "min_mac": 10,
+    "min_per_group": 3,
+    "autosomes_only": true
+  },
+  "multiplicity": {
+    "within_environment": "BH",
+    "all_environment": [
+      "BH",
+      "BY"
+    ],
+    "categories": "Holm",
+    "untestable": "P=1"
+  },
+  "pilot": {
+    "chromosomes": [
+      "1",
+      "5",
+      "10",
+      "22"
+    ],
+    "loci_per_chromosome": 80
+  },
+  "sensitivity": {
+    "default_environments": [
+      "bio3",
+      "bio15",
+      "bio18",
+      "wind",
+      "srad"
+    ],
+    "loci_per_chromosome": 80
+  },
+  "conditional": {
+    "permutations": 199,
+    "rda_alt_cap": 1200
+  },
+  "prediction_targets": [
+    "bio1",
+    "bio15",
+    "bio18",
+    "wind_coldest",
+    "srad_wettest",
+    "vapr_driest",
+    "elev"
+  ],
+  "marker_seed": 8289051,
+  "resources": {
+    "worker_cap": 16,
+    "gib_per_worker": 3,
+    "min_disk_gib": {
+      "development": 2,
+      "pilot": 2,
+      "validation": 5,
+      "production": 30
+    }
+  }
+}

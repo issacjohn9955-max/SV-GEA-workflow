@@ -1,0 +1,16 @@
+name: sv-gea-release
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy=2.2
+  - pandas=2.2
+  - scipy=1.15
+  - matplotlib=3.10
+  - scikit-learn=1.6
+  - pillow=11
+  - bcftools=1.22
+  - r-base=4.4
+  - r-vegan=2.6
+  - r-permute=0.9
