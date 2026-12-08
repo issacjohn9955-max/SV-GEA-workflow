@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "features": 3312,
+    "drop": 0,
+    "distance": 116,
+    "blocks": 44128,
+    "norm": 96,
+    "head": 147
+  },
+  "total": 47799,
+  "trainable": 47799,
+  "shapes": {
+    "tokens": [
+      96,
+      64
+    ],
+    "hidden": [
+      96,
+      64,
+      48
+    ],
+    "Q_K_V_each": [
+      96,
+      4,
+      64,
+      12
+    ],
+    "attention_logits": [
+      96,
+      4,
+      64,
+      64
+    ],
+    "classifier_logits": [
+      96,
+      64,
+      3
+    ],
+    "pooled": [
+      96,
+      48
+    ],
+    "ffn_intermediate": [
+      96,
+      64,
+      128
+    ]
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 6,
+  "torch": "2.12.1+cpu"
+}

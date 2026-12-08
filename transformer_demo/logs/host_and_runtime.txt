@@ -1,0 +1,20 @@
+[2026-12-09T02:46:23+08:00] Identified development workstation; host inventory
+danding--Workstation
+CPU(s):                                  88
+Model name:                              Intel(R) Xeon(R) CPU E5-2696 v4 @ 2.20GHz
+Thread(s) per core:                      2
+Socket(s):                               2
+               total        used        free      shared  buff/cache   available
+Mem:           251Gi       8.0Gi       209Gi        25Mi        33Gi       241Gi
+Swap:           30Gi          0B        30Gi
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda3      ext4  473G  326G  124G  73% /
+04:00.0 VGA compatible controller: NVIDIA Corporation GK110GL [Quadro K6000] (rev a1)
+Master inventory entry: master-cwd (distinct host)
+3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]
+CUDA available False
+{'torch': '2.12.1+cpu', 'numpy': '2.5.3', 'pandas': '3.0.5', 'sklearn': '1.9.1', 'scipy': '1.18.1', 'matplotlib': '3.11.1'}
+bcftools 1.24
+Using htslib 1.23.1
+pandoc 2.9.2.1
+WeasyPrint 68.1

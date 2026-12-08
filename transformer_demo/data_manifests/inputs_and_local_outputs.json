@@ -1,0 +1,57 @@
+{
+  "observed_bcf": {
+    "file": "genotypes.gt.bcf",
+    "bytes": 46851591,
+    "sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7"
+  },
+  "samples": {
+    "file": "samples.tsv",
+    "bytes": 16568,
+    "sha256": "e787b8f0644a3de6fcbb41ad69b1a1388be734875762f8c4e86b91aedc59b5d4"
+  },
+  "frozen_groups": {
+    "file": "groups.tsv",
+    "bytes": 7611,
+    "sha256": "ab381ae38c5069a498dc5ab8006d57c1063f778e32371e3600452a3ccb95ff1e"
+  },
+  "climate_groups_35": {
+    "file": "groups.tsv",
+    "bytes": 49151,
+    "sha256": "32f1c172bf25dc170d8a6fcf2d5970566167f34de12f9a8f611ed058bb12fc28"
+  },
+  "climate_dictionary_35": {
+    "file": "variables.tsv",
+    "bytes": 4395,
+    "sha256": "602bdd5e9b1338cc9b9bbc64e87ffa3b5d5349de0a2de714838a302304286ed5"
+  },
+  "population_categories": {
+    "file": "individual_classification.tsv",
+    "bytes": 313259,
+    "sha256": "faccacaf665736a909e8c806fcf933e282aa9edaf01c8a4d1c9160471011ff69"
+  },
+  "panel.npz": {
+    "file": "panel.npz",
+    "bytes": 1056024,
+    "sha256": "8c8b4492ac514e97bef8962e74ddb2aacf9068a5cc2512f9299fe906852d86d0"
+  },
+  "sample_splits.tsv": {
+    "file": "sample_splits.tsv",
+    "bytes": 73516,
+    "sha256": "3d673cc123a9e7b775ad522a75666d33b276056789a47e30349858a59edfb76c"
+  },
+  "variants.tsv.gz": {
+    "file": "variants.tsv.gz",
+    "bytes": 810754,
+    "sha256": "f55a141c37a19b85296d15a6124485873eabe29a69bee88f8767ca6ed485ead8"
+  },
+  "relatedness_screen.tsv": {
+    "file": "relatedness_screen.tsv",
+    "bytes": 119885,
+    "sha256": "e9642e2ae0f04ecb20bba024e2ed25989cc7260cb75a25a820ce7fd3e301e447"
+  },
+  "environment.tsv": {
+    "file": "environment.tsv",
+    "bytes": 48864,
+    "sha256": "bb4397016ceca26d082f7e24de3334e65561245e6c3f72017daa5c6270505f2a"
+  }
+}

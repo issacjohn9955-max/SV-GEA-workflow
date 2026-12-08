@@ -1,0 +1,8 @@
+.venv/
+private/
+__pycache__/
+*.pyc
+*.tmp
+logs/*.pid
+logs/install.log
+checkpoints/*_last.pt

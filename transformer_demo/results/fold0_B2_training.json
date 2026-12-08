@@ -1,0 +1,14 @@
+{
+  "checkpoint": "fold0_B2_best.pt",
+  "best_epoch": 5,
+  "epochs_completed": 5,
+  "device": "cpu",
+  "total_seconds": 20.95237047696719,
+  "parameters": 52083,
+  "python": "3.14.7",
+  "torch": "2.12.1+cpu",
+  "train": 816,
+  "validation": 127,
+  "test": 501,
+  "stopped_early": false
+}

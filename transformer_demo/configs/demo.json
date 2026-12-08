@@ -1,0 +1,22 @@
+{
+  "seed": 20261209,
+  "regions": {"1": 10000000, "5": 10000000, "10": 10000000, "22": null},
+  "context": 64,
+  "hidden": 48,
+  "heads": 4,
+  "layers": 2,
+  "ffn": 128,
+  "dropout": 0.1,
+  "batch": 96,
+  "epochs": 9,
+  "steps": 180,
+  "spatial_epochs": 5,
+  "spatial_steps": 110,
+  "patience": 3,
+  "lr": 0.001,
+  "threads": 6,
+  "bootstrap": 400,
+  "accession_sha256": "c6cc4b3b684968dbd0a933080cfca4c7be07054a340382c0f0e2e38c642a60f7",
+  "accuracy_target": 0.969,
+  "nrc_target": 0.80
+}

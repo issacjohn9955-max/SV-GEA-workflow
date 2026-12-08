@@ -1,0 +1,14 @@
+{
+  "checkpoint": "smoke_main_T1_best.pt",
+  "best_epoch": 2,
+  "epochs_completed": 2,
+  "device": "cpu",
+  "total_seconds": 1.8130722949863411,
+  "parameters": 47799,
+  "python": "3.14.7",
+  "torch": "2.12.1+cpu",
+  "train": 1051,
+  "validation": 227,
+  "test": 227,
+  "stopped_early": false
+}

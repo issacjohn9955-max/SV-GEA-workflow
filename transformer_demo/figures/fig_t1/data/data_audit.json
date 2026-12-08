@@ -1,0 +1,105 @@
+{
+  "records": 79200,
+  "ALT_features_non_reference": 79173,
+  "missing_ALT_records": 37,
+  "multiallelic_records": 6,
+  "sex_or_other_contig_records": 9998,
+  "raw_chr_22": 1009,
+  "region_nonliteral_or_abs_length_lt50": 26,
+  "raw_chr_8": 1079,
+  "raw_chr_29": 367,
+  "raw_chr_33": 370,
+  "raw_chr_12": 891,
+  "raw_chr_20": 878,
+  "raw_chr_17": 855,
+  "raw_chr_28": 1145,
+  "raw_chr_7": 1496,
+  "raw_chr_10": 1320,
+  "raw_chr_15": 486,
+  "raw_chr_13": 740,
+  "raw_chr_16": 1682,
+  "raw_chr_6": 1983,
+  "raw_chr_30": 843,
+  "raw_chr_3": 6012,
+  "raw_chr_36": 820,
+  "raw_chr_1": 14737,
+  "raw_chr_9": 986,
+  "raw_chr_27": 848,
+  "raw_chr_35": 1274,
+  "raw_chr_19": 749,
+  "raw_chr_Z": 7901,
+  "raw_chr_31": 833,
+  "raw_chr_5": 2621,
+  "raw_chr_23": 577,
+  "raw_chr_21": 476,
+  "raw_chr_14": 681,
+  "raw_chr_34": 1387,
+  "raw_chr_32": 77,
+  "raw_chr_26": 325,
+  "raw_chr_37": 70,
+  "raw_chr_24": 323,
+  "raw_chr_25": 2124,
+  "raw_chr_2": 11791,
+  "raw_chr_4": 4703,
+  "raw_chr_38": 885,
+  "raw_chr_18": 819,
+  "raw_chr_11": 761,
+  "raw_chr_W": 2097,
+  "raw_chr_39": 179,
+  "samples": 1505,
+  "groups": 84,
+  "blocks": 34,
+  "environment_variables": 35,
+  "frozen_model_environment_variables": 5,
+  "matrix_cells": 119196000,
+  "demo_sites": 3965,
+  "windows": 64,
+  "padding_tokens_per_individual": 131,
+  "observed": 5735800,
+  "missing": 231525,
+  "kinship_screen_sites": 3039,
+  "screen_edges_at_0_177": 3750,
+  "related_edges": 1487,
+  "near_duplicate_edges": 8,
+  "largest_component": 75,
+  "population_counts": {
+    "Chinese indigenous": 1326,
+    "Selected breeds": 129,
+    "Junglefowl taxa": 36,
+    "Other domestic breeds": 14
+  },
+  "splits": {
+    "train": {
+      "samples": 1051,
+      "observed": 4005381
+    },
+    "valid": {
+      "samples": 227,
+      "observed": 867015
+    },
+    "test": {
+      "samples": 227,
+      "observed": 863404
+    }
+  },
+  "spatial_folds": [
+    {
+      "fold": 0,
+      "samples": 501,
+      "blocks": 10,
+      "groups": 28
+    },
+    {
+      "fold": 1,
+      "samples": 502,
+      "blocks": 12,
+      "groups": 26
+    },
+    {
+      "fold": 2,
+      "samples": 502,
+      "blocks": 12,
+      "groups": 30
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+fold	encoder_train_birds	encoder_valid_birds	regression_fit_groups	test_groups	test_birds	test_blocks	excluded_close_relatives
+0	816	127	54	28	501	10	61
+1	794	166	58	26	502	12	43
+2	846	140	53	30	502	12	17

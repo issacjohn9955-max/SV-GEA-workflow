@@ -1,0 +1,15 @@
+b6abb8412ded4b4ff7753cb982810153c4ea6c82a4ab1d0b4b95926c920a96cc  private/stici_official.py
+Tensorflow version 2.14.1
+1051 diploid samples with 64 variants found!
+Removed 3 rows. 904 training samples remaining.
+Epoch 1/4
+37/37 - 24s - loss: 1894.7019 - categorical_accuracy: 0.4450 - val_loss: 1988.9948 - val_categorical_accuracy: 0.5283 - lr: 5.0000e-04 - 24s/epoch - 655ms/step
+Epoch 2/4
+37/37 - 7s - loss: 343.6266 - categorical_accuracy: 0.6599 - val_loss: 1766.7969 - val_categorical_accuracy: 0.5278 - lr: 5.0000e-04 - 7s/epoch - 195ms/step
+Epoch 3/4
+37/37 - 7s - loss: -2.8593e+02 - categorical_accuracy: 0.7050 - val_loss: 1325.6638 - val_categorical_accuracy: 0.5285 - lr: 5.0000e-04 - 7s/epoch - 194ms/step
+Epoch 4/4
+37/37 - 7s - loss: -5.4625e+02 - categorical_accuracy: 0.7118 - val_loss: 960.1339 - val_categorical_accuracy: 0.5567 - lr: 5.0000e-04 - 7s/epoch - 194ms/step
+Imputing chunk 1/1
+10/10 - 1s - 1s/epoch - 114ms/step
+Done! Please find the file at ./private/stici_probe/official/out/ligated_results.tsv.gz

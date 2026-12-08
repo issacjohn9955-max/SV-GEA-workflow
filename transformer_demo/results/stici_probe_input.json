@@ -1,0 +1,9 @@
+{
+  "window": 55,
+  "chromosome": 22,
+  "train": 1051,
+  "test": 227,
+  "masks": 2033,
+  "training_original_missing": 4617,
+  "test_original_missing": 1100
+}

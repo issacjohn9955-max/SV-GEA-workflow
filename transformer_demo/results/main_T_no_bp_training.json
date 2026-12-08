@@ -1,0 +1,14 @@
+{
+  "checkpoint": "main_T_no_bp_best.pt",
+  "best_epoch": 8,
+  "epochs_completed": 9,
+  "device": "cpu",
+  "total_seconds": 178.32921895902837,
+  "parameters": 47683,
+  "python": "3.14.7",
+  "torch": "2.12.1+cpu",
+  "train": 1051,
+  "validation": 227,
+  "test": 227,
+  "stopped_early": false
+}
