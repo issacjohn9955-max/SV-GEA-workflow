@@ -1,0 +1,14 @@
+{
+  "seed": 20261209,
+  "context": 256,
+  "batch": 24,
+  "steps": 180,
+  "epochs": 9,
+  "threads": 33,
+  "ld_neighbors": 8,
+  "ld_shrinkage": 15,
+  "ld_kinship_folds": 3,
+  "min_pair_calls": 80,
+  "small": {"hidden": 48, "ffn": 128},
+  "large": {"hidden": 96, "ffn": 256}
+}

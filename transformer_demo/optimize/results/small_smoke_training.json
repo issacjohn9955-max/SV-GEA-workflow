@@ -1,0 +1,14 @@
+{
+  "parameters": 48836,
+  "updates": 4,
+  "best_epoch": 1,
+  "epochs": 1,
+  "train": 1176,
+  "validation": 102,
+  "test": 227,
+  "tokens": 24576,
+  "panel_sha256": "8c8b4492ac514e97bef8962e74ddb2aacf9068a5cc2512f9299fe906852d86d0",
+  "split_sha256": "4e67f7a3954922f7ba38b4f2fbec4e1c7c7456ebe507ecb68627695c042e1a24",
+  "wall_seconds": 1.1236808479879983,
+  "peak_rss_mib": 616.3046875
+}
