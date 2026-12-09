@@ -1,0 +1,6 @@
+[2026-12-09T12:17:55+08:00] Waiting for small CPU slot
+[2026-12-09T12:18:10+08:00] small_readout attempt 1/3
+[2026-12-09T12:18:23+08:00] small budget 810 validation CE=0.55770
+[2026-12-09T12:18:31+08:00] small budget 1620 validation CE=0.55541
+[2026-12-09T12:18:38+08:00] small budget 2430 validation CE=0.55440
+[2026-12-09T12:18:52+08:00] small_readout complete

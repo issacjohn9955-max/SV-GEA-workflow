@@ -1,0 +1,20 @@
+{
+  "fold": 2,
+  "birds_test": 502,
+  "train": 846,
+  "validation": 140,
+  "blocks_test": 12,
+  "test_masks": 571656,
+  "validation_masks": 162468,
+  "mechanisms": [
+    "random15",
+    "block15"
+  ],
+  "gate_weights": [
+    0.6638241704522664,
+    0.676464255889202,
+    0.6989033783278498,
+    0.626410885421629
+  ],
+  "split_digest": "aa0ed69d05cfaae94fdabd71076a7b27dfb9fb1aac43bc458f70d1a8c7956f7e"
+}

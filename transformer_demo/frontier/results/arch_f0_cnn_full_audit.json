@@ -1,0 +1,23 @@
+{
+  "fold": 0,
+  "groups": 28,
+  "test_birds": 501,
+  "train_birds": 816,
+  "test_blocks": 10,
+  "target_loci": 160,
+  "target_chromosome": 22,
+  "replication_per_scale": 200,
+  "confidence_level": 0.95,
+  "bh_q": 0.1,
+  "held_out_missing_spearman": [
+    0.8932676518883416,
+    -0.2370005473453749,
+    0.3371647509578544
+  ],
+  "residualized_missing_spearman": [
+    -0.19594964422550626,
+    0.18062397372742198,
+    -0.0717022441160372
+  ],
+  "excluded_shared_components": true
+}

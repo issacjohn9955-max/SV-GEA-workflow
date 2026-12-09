@@ -1,0 +1,6 @@
+{
+  "wall_seconds": 13.232126220013015,
+  "train": 816,
+  "steps": 360,
+  "average_batch_ce": 0.5780166453785367
+}

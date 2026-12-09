@@ -1,0 +1,23 @@
+[2026-12-09T12:26:04+08:00] architecture-fold0 attempt 1/3
+[2026-12-09T12:26:16+08:00] arch_f0_attention_half: 90/360 steps
+[2026-12-09T12:26:22+08:00] arch_f0_attention_half: 180/360 steps
+[2026-12-09T12:26:28+08:00] arch_f0_attention_half: 270/360 steps
+[2026-12-09T12:26:35+08:00] arch_f0_attention_half: 360/360 steps
+[2026-12-09T12:26:49+08:00] LOCO calibration on 501 held-out birds / 28 groups, 160 Chr22 SV
+[2026-12-09T12:26:54+08:00] Completed spatial GEA pilot without environment labels in pretraining
+[2026-12-09T12:26:58+08:00] arch_f0_cnn_half: 90/360 steps
+[2026-12-09T12:27:02+08:00] arch_f0_cnn_half: 180/360 steps
+[2026-12-09T12:27:05+08:00] arch_f0_cnn_half: 270/360 steps
+[2026-12-09T12:27:08+08:00] arch_f0_cnn_half: 360/360 steps
+[2026-12-09T12:27:17+08:00] LOCO calibration on 501 held-out birds / 28 groups, 160 Chr22 SV
+[2026-12-09T12:27:22+08:00] Completed spatial GEA pilot without environment labels in pretraining
+[2026-12-09T12:27:44+08:00] LOCO calibration on 501 held-out birds / 28 groups, 160 Chr22 SV
+[2026-12-09T12:27:49+08:00] Completed spatial GEA pilot without environment labels in pretraining
+[2026-12-09T12:27:54+08:00] arch_f0_cnn_full: 90/360 steps
+[2026-12-09T12:27:57+08:00] arch_f0_cnn_full: 180/360 steps
+[2026-12-09T12:28:00+08:00] arch_f0_cnn_full: 270/360 steps
+[2026-12-09T12:28:04+08:00] arch_f0_cnn_full: 360/360 steps
+[2026-12-09T12:28:16+08:00] LOCO calibration on 501 held-out birds / 28 groups, 160 Chr22 SV
+[2026-12-09T12:28:20+08:00] Completed spatial GEA pilot without environment labels in pretraining
+[2026-12-09T12:28:20+08:00] Finished paired architecture/data replication for fold0
+[2026-12-09T12:28:21+08:00] architecture-fold0 complete

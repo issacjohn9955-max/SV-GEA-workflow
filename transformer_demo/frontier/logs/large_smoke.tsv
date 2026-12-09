@@ -1,0 +1,2 @@
+epoch	updates	train_ce	train_masks	val_ce	val_accuracy	lr	seconds	rss_mib	gpu_mib
+1	4	0.5760596626149728	3222	0.5864731669425964	0.7435	0.00059	1.1938249980448745	755.08203125	0.0

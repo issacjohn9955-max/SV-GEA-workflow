@@ -1,0 +1,13 @@
+{
+  "parameters": 49988,
+  "updates": 4,
+  "best_epoch": 1,
+  "train": 1176,
+  "validation": 102,
+  "test": 227,
+  "device": "cpu",
+  "bf16": false,
+  "wall_seconds": 0.8468804879812524,
+  "gpu_mib": 0.0,
+  "rss_mib": 611.3828125
+}

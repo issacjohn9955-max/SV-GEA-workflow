@@ -1,0 +1,23 @@
+[2026-12-09T12:21:48+08:00] scaling-readout attempt 1/3
+[2026-12-09T12:21:54+08:00] Reusing validated large predictions
+[2026-12-09T12:21:54+08:00] small budget 810 validation CE=0.55770
+[2026-12-09T12:21:55+08:00] small budget 1620 validation CE=0.55541
+[2026-12-09T12:21:56+08:00] small budget 2430 validation CE=0.55440
+[2026-12-09T12:21:58+08:00] large budget 810 validation CE=0.55813
+[2026-12-09T12:21:58+08:00] large budget 1620 validation CE=0.55658
+[2026-12-09T12:21:59+08:00] large budget 2430 validation CE=0.55341
+[2026-12-09T12:22:11+08:00] wide budget 810 validation CE=0.55829
+[2026-12-09T12:22:24+08:00] wide budget 1620 validation CE=0.55641
+[2026-12-09T12:22:35+08:00] wide budget 2430 validation CE=0.55357
+[2026-12-09T12:23:43+08:00] Donor: concordance 73.7739%, validation CE 0.58309
+[2026-12-09T12:23:46+08:00] small: concordance 75.3332%, validation CE 0.55436
+[2026-12-09T12:23:49+08:00] Hybrid_small: concordance 75.4905%, validation CE 0.54909
+[2026-12-09T12:23:52+08:00] large: concordance 75.3220%, validation CE 0.55340
+[2026-12-09T12:23:55+08:00] Hybrid_large: concordance 75.5382%, validation CE 0.54789
+[2026-12-09T12:23:59+08:00] wide: concordance 75.3273%, validation CE 0.55355
+[2026-12-09T12:24:02+08:00] Hybrid_wide: concordance 75.5208%, validation CE 0.54841
+[2026-12-09T12:24:05+08:00] Prior_LD8: concordance 75.1238%, validation CE 0.55905
+[2026-12-09T12:24:08+08:00] Prior_hybrid: concordance 75.3952%, validation CE 0.55137
+[2026-12-09T12:24:08+08:00] Finished scaling and held-out comparisons
+[2026-12-09T12:24:09+08:00] scaling-readout complete
+Rendered 9 pages, 714,588 bytes

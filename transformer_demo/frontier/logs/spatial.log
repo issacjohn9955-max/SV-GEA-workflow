@@ -1,0 +1,9 @@
+[2026-12-09T12:16:09+08:00] Waiting for large CPU slot
+[2026-12-09T12:17:09+08:00] Waiting for large CPU slot
+[2026-12-09T12:18:09+08:00] spatial-fill attempt 1/3
+[2026-12-09T12:18:35+08:00] Fold2 spatial fill, epoch 1/4, validation CE=0.55526
+[2026-12-09T12:18:56+08:00] Fold2 spatial fill, epoch 2/4, validation CE=0.55278
+[2026-12-09T12:19:14+08:00] Fold2 spatial fill, epoch 3/4, validation CE=0.55203
+[2026-12-09T12:19:33+08:00] Fold2 spatial fill, epoch 4/4, validation CE=0.55158
+[2026-12-09T12:20:01+08:00] Fold2 spatial fill complete, 571,656 shared masks
+[2026-12-09T12:20:01+08:00] spatial-fill complete
