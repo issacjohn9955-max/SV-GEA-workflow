@@ -236,6 +236,8 @@ def context_audit(context):
 
 
 def main(stage, threads):
+    (ROOT/"private").mkdir(mode=0o700,exist_ok=True)
+    RESULTS.mkdir(exist_ok=True)
     torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
     context = replay()

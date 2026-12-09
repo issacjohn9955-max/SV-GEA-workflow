@@ -5,6 +5,8 @@ if [[ "$(hostname -s)" != danding--Workstation ]]; then
     printf 'Expected the verified development host danding--Workstation\n' >&2
     exit 64
 fi
+mkdir -p scaling/{private,logs,results,reports,figures,checkpoints}
+chmod 700 scaling/private
 source scripts/runtime.sh
 export OMP_NUM_THREADS=33 MKL_NUM_THREADS=33 MKL_DYNAMIC=FALSE OPENBLAS_NUM_THREADS=2 OMP_WAIT_POLICY=PASSIVE KMP_BLOCKTIME=0
 run_one() {
