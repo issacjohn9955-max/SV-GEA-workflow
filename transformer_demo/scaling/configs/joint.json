@@ -1,0 +1,9 @@
+{
+  "seed": 20261209,
+  "epochs": 9,
+  "patience": 3,
+  "threads_per_worker": 33,
+  "validation_windows": 1024,
+  "medium": {"promote": 60, "context": 128, "hidden": 72, "ffn": 192, "batch": 48, "steps": 180},
+  "large": {"promote": 125, "context": 256, "hidden": 96, "ffn": 256, "batch": 32, "steps": 135}
+}

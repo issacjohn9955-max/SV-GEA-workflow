@@ -1,0 +1,62 @@
+[2026-12-09T11:25:15+08:00] large_smoke attempt 1/3
+[2026-12-09T11:25:18+08:00] large_smoke starts at epoch 1, params=181,495, context=256, train/valid/test=1176/102/227, threads=33, affinity=33
+[2026-12-09T11:25:23+08:00] large_smoke epoch 1/1 step 8/8 (100.0%)
+[2026-12-09T11:25:24+08:00] large_smoke epoch 1/1 validation cross-entropy=0.64054, accuracy=0.7060, NRC=0.5116, 6.0s, RSS=1042 MiB
+[2026-12-09T11:25:24+08:00] large_smoke complete
+[2026-12-09T11:25:24+08:00] large attempt 1/3
+[2026-12-09T11:25:27+08:00] large starts at epoch 1, params=181,495, context=256, train/valid/test=1176/102/227, threads=33, affinity=33
+[2026-12-09T11:25:50+08:00] large epoch 1/9 step 30/135 (2.5%)
+[2026-12-09T11:26:13+08:00] large epoch 1/9 step 60/135 (4.9%)
+[2026-12-09T11:26:36+08:00] large epoch 1/9 step 90/135 (7.4%)
+[2026-12-09T11:26:58+08:00] large epoch 1/9 step 120/135 (9.9%)
+[2026-12-09T11:27:10+08:00] large epoch 1/9 step 135/135 (11.1%)
+[2026-12-09T11:27:11+08:00] large epoch 1/9 validation cross-entropy=0.62589, accuracy=0.7199, NRC=0.5185, 104.6s, RSS=1084 MiB
+[2026-12-09T11:27:34+08:00] large epoch 2/9 step 30/135 (13.6%)
+[2026-12-09T11:27:57+08:00] large epoch 2/9 step 60/135 (16.0%)
+[2026-12-09T11:28:19+08:00] large epoch 2/9 step 90/135 (18.5%)
+[2026-12-09T11:28:42+08:00] large epoch 2/9 step 120/135 (21.0%)
+[2026-12-09T11:28:53+08:00] large epoch 2/9 step 135/135 (22.2%)
+[2026-12-09T11:28:55+08:00] large epoch 2/9 validation cross-entropy=0.62443, accuracy=0.7203, NRC=0.5240, 103.7s, RSS=1123 MiB
+[2026-12-09T11:29:18+08:00] large epoch 3/9 step 30/135 (24.7%)
+[2026-12-09T11:29:41+08:00] large epoch 3/9 step 60/135 (27.2%)
+[2026-12-09T11:30:03+08:00] large epoch 3/9 step 90/135 (29.6%)
+[2026-12-09T11:30:26+08:00] large epoch 3/9 step 120/135 (32.1%)
+[2026-12-09T11:30:38+08:00] large epoch 3/9 step 135/135 (33.3%)
+[2026-12-09T11:30:40+08:00] large epoch 3/9 validation cross-entropy=0.62433, accuracy=0.7197, NRC=0.5140, 104.7s, RSS=1174 MiB
+[2026-12-09T11:31:03+08:00] large epoch 4/9 step 30/135 (35.8%)
+[2026-12-09T11:31:26+08:00] large epoch 4/9 step 60/135 (38.3%)
+[2026-12-09T11:31:49+08:00] large epoch 4/9 step 90/135 (40.7%)
+[2026-12-09T11:32:12+08:00] large epoch 4/9 step 120/135 (43.2%)
+[2026-12-09T11:32:23+08:00] large epoch 4/9 step 135/135 (44.4%)
+[2026-12-09T11:32:24+08:00] large epoch 4/9 validation cross-entropy=0.62138, accuracy=0.7217, NRC=0.5240, 104.6s, RSS=1174 MiB
+[2026-12-09T11:32:47+08:00] large epoch 5/9 step 30/135 (46.9%)
+[2026-12-09T11:33:10+08:00] large epoch 5/9 step 60/135 (49.4%)
+[2026-12-09T11:33:33+08:00] large epoch 5/9 step 90/135 (51.9%)
+[2026-12-09T11:33:55+08:00] large epoch 5/9 step 120/135 (54.3%)
+[2026-12-09T11:34:07+08:00] large epoch 5/9 step 135/135 (55.6%)
+[2026-12-09T11:34:09+08:00] large epoch 5/9 validation cross-entropy=0.62120, accuracy=0.7217, NRC=0.5264, 104.5s, RSS=1174 MiB
+[2026-12-09T11:34:32+08:00] large epoch 6/9 step 30/135 (58.0%)
+[2026-12-09T11:34:54+08:00] large epoch 6/9 step 60/135 (60.5%)
+[2026-12-09T11:35:16+08:00] large epoch 6/9 step 90/135 (63.0%)
+[2026-12-09T11:35:39+08:00] large epoch 6/9 step 120/135 (65.4%)
+[2026-12-09T11:35:50+08:00] large epoch 6/9 step 135/135 (66.7%)
+[2026-12-09T11:35:52+08:00] large epoch 6/9 validation cross-entropy=0.62032, accuracy=0.7210, NRC=0.5268, 102.8s, RSS=1174 MiB
+[2026-12-09T11:36:15+08:00] large epoch 7/9 step 30/135 (69.1%)
+[2026-12-09T11:36:38+08:00] large epoch 7/9 step 60/135 (71.6%)
+[2026-12-09T11:37:01+08:00] large epoch 7/9 step 90/135 (74.1%)
+[2026-12-09T11:37:23+08:00] large epoch 7/9 step 120/135 (76.5%)
+[2026-12-09T11:37:35+08:00] large epoch 7/9 step 135/135 (77.8%)
+[2026-12-09T11:37:37+08:00] large epoch 7/9 validation cross-entropy=0.61825, accuracy=0.7234, NRC=0.5342, 104.9s, RSS=1174 MiB
+[2026-12-09T11:38:00+08:00] large epoch 8/9 step 30/135 (80.2%)
+[2026-12-09T11:38:23+08:00] large epoch 8/9 step 60/135 (82.7%)
+[2026-12-09T11:38:46+08:00] large epoch 8/9 step 90/135 (85.2%)
+[2026-12-09T11:39:09+08:00] large epoch 8/9 step 120/135 (87.7%)
+[2026-12-09T11:39:21+08:00] large epoch 8/9 step 135/135 (88.9%)
+[2026-12-09T11:39:22+08:00] large epoch 8/9 validation cross-entropy=0.61802, accuracy=0.7235, NRC=0.5349, 105.2s, RSS=1174 MiB
+[2026-12-09T11:39:45+08:00] large epoch 9/9 step 30/135 (91.4%)
+[2026-12-09T11:40:07+08:00] large epoch 9/9 step 60/135 (93.8%)
+[2026-12-09T11:40:30+08:00] large epoch 9/9 step 90/135 (96.3%)
+[2026-12-09T11:40:53+08:00] large epoch 9/9 step 120/135 (98.8%)
+[2026-12-09T11:41:04+08:00] large epoch 9/9 step 135/135 (100.0%)
+[2026-12-09T11:41:06+08:00] large epoch 9/9 validation cross-entropy=0.61724, accuracy=0.7245, NRC=0.5383, 103.6s, RSS=1174 MiB
+[2026-12-09T11:41:07+08:00] large complete

@@ -1,0 +1,5 @@
+private/
+checkpoints/*_last.pt
+logs/*.pid
+__pycache__/
+*.tmp

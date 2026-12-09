@@ -1,0 +1,18 @@
+{
+  "test_birds": 227,
+  "validation_birds": 102,
+  "test_masks": 691907,
+  "validation_masks": 313955,
+  "mask_mechanisms": [
+    "random05",
+    "random15",
+    "random30",
+    "block15",
+    "structured15"
+  ],
+  "archived_predictions_sha256": "941705a20c1613236131e30eef322dfa10000a74d9c95f81478499c85462473f",
+  "paired_test_mask_sha256": "bd16ca4f9fdb1849a30ae1e467eb5fd5b431151e09e6cd54f1f21afd4dac0602",
+  "validation_mask_sha256": "129c770d67513ec278600659494262c3e3113f270eec5610b5abd129cf2cc030",
+  "independent_of_training": true,
+  "shared_with_v01": true
+}
