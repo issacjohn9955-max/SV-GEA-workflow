@@ -1,0 +1,21 @@
+name: sv_gea_r
+channels:
+  - conda-forge
+dependencies:
+  - r-base>=4.3
+  - r-ggplot2
+  - r-dplyr
+  - r-tidyr
+  - r-data.table
+  - r-sf
+  - r-scatterpie
+  - r-ggrepel
+  - r-patchwork
+  - r-viridis
+  - r-jpeg
+  - r-scales
+  - r-showtext
+  - r-sysfonts
+  - r-ragg
+  - r-jsonlite
+  - r-r.utils

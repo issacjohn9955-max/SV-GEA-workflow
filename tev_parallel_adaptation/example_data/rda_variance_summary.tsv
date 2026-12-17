@@ -1,0 +1,2 @@
+n_individuals	n_loci	imputed_nan_pct	total_inertia	conditional_inertia	constrained_inertia	unconstrained_inertia	conditional_prop	constrained_prop_total	adj_r_squared	fit_seconds
+1505	66082	2.8746	66082.0	5261.541333813992	974.4257264500916	59846.03293973598	0.07962139968242475	0.01474570573605659	0.010531770373713445	2.339

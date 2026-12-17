@@ -1,6 +1,6 @@
 # Chicken SV–environment workflow
 
-**Current release.** For a new PC5/K10 multi-environment run, start with the [exploratory production guide](release_workflow/) and [engineering acceptance](docs/release_pc5_k10/). The earlier workflows below describe historical runs.
+**Current release.** For a new PC5/K10 multi-environment run, start with the [exploratory production guide](release_workflow/) and [engineering acceptance](docs/release_pc5_k10/). For the **full-genome individual-level partial RDA (66,082 SVs), `TEV29` climate-adaptation annotation, cross-regional parallel enrichment, and dual Pure-R / Python publication plotting suite (with bundled example data, sample PDFs, and AI Agent reuse guide)**, see [`tev_parallel_adaptation/`](tev_parallel_adaptation/) and [`docs/tev_parallel_adaptation/`](docs/tev_parallel_adaptation/). The earlier workflows below describe historical runs.
 
 
 **[现行论文图 Fig. 1–5](figures_current/)** · [复现与目录说明](figures/) · [补充图与历史图](figures/supplement/) · [v2 数据、验收和缺项](docs/scientific_figure_v2.md)。Fig. 1–2 使用冻结 GEA 队列。Fig. 3–5 的关联、精细尺度和预测结果来自 1,505 只的 Chr1:1–10 Mb pilot。Fig. 3A 的正式全基因组 Circos 接口已提供，正式全基因组统计待定。
@@ -159,3 +159,13 @@ The [35-factor WorldClim release](docs/multi_environment/) retains the frozen co
 ## Frozen PC5/K10 exploratory production release
 
 For new work use [the release workflow](release_workflow/) and [frozen master configuration](release_workflow/config.json). The release supports separately authorized exploratory production on a destination server and preserves statistical risk labels. Older K5/K20 settings belong to archived analyses. The [Chinese validation report](docs/release_pc5_k10/) records the engineering tests and remaining scientific limitations.
+
+## 2026-12 Individual-Level Partial RDA, TEV29 & Cross-Continental Parallel Adaptation (`tev_parallel_adaptation/`)
+
+- **Reusable Analysis & Dual-Stack Plotting Workflow (Pure-R + Python)**: [tev_parallel_adaptation/](tev_parallel_adaptation/) · [AI Agent Reuse Guide](tev_parallel_adaptation/AGENT_REUSE_GUIDE.md)
+  - Full-genome individual-level Partial RDA (`N = 1,505 × 66,082 SVs`, `Condition(PC1–PC5)`, 7 non-collinear `VIF < 5` climate drivers, 3-level permutation tests, Yuan et al. 2026 outlier calling & Fisher enrichment).
+  - Cross-regional parallel climate convergence classifier (`A1/A2/B/C/D`), `TEV29` annotation/QC tiering, and **Module 1 (7 trans-continental parallel TEVs)** publication-grade **Pure-R (`ggplot2 + sf + scatterpie`, 100% English SCI figures)** & **Python** plotting pipelines with bundled pseudonymous `example_data/` ready to rerun out of the box.
+- **Bundled Sample PDFs, Markdown & Excel Reports**: [docs/tev_parallel_adaptation/](docs/tev_parallel_adaptation/)
+  - [Module 1 Chinese Analysis + Pure-R English SCI Figure Atlas (PDF)](docs/tev_parallel_adaptation/Module1_跨洲平行适应7位点_中文专业解析与R英文图集_20261210.pdf)
+  - [TEV29 Detailed Technical Report (Markdown)](docs/tev_parallel_adaptation/TEV29_气候适应转座子结构变异详细专业解析报告_20261209.md) · [(PDF)](docs/tev_parallel_adaptation/TEV29_气候适应转座子结构变异详细专业解析报告_20261209.pdf) · [(Excel)](docs/tev_parallel_adaptation/TEV29_气候适应转座子结构变异明细表_20261209.xlsx)
+  - [Cross-Regional Parallel Enrichment & Climate Convergence Report (PDF)](docs/tev_parallel_adaptation/TEV29_跨区域平行富集与气候趋同专题分析报告_20261209.pdf)
